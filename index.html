@@ -119,6 +119,8 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 .food-test-stat{display:flex;justify-content:space-between;font-size:12px;margin-top:4px}
 .food-test-stat b{font-family:var(--font-serif)}
 .food-test-verdict{font-size:11.5px;color:var(--text);margin-top:10px;padding-top:10px;border-top:1px solid rgba(18,23,46,.08);line-height:1.5}
+.info-toggle-btn{background:none;border:none;color:var(--green);font-size:10.5px;font-weight:700;cursor:pointer;padding:2px 0 2px 6px;text-decoration:underline}
+.info-detail{font-size:11.5px;color:var(--gray-dark);line-height:1.5;margin-top:4px;padding:8px 10px;background:var(--gray);border-radius:10px}
 .food-test-warning{font-size:11px;color:var(--gray-dark);font-style:italic;margin-top:8px}
 .trend-chart{display:flex;align-items:flex-end;gap:3px;height:70px;padding:0 2px}
 .trend-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
@@ -330,6 +332,9 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 .entry-body{flex:1;min-width:0}
 .entry-type{font-size:10px;background:var(--green-light);color:var(--green);border-radius:20px;padding:2px 7px;display:inline-block;margin-bottom:3px;font-weight:600}
 .entry-food{font-size:14px;font-weight:600;color:var(--text);line-height:1.35}
+.analyze-text-btn{margin-top:7px;background:var(--purple-light);color:var(--purple);border:none;border-radius:12px;padding:7px 11px;font-size:11px;font-weight:700;cursor:pointer;text-align:left;line-height:1.4}
+.analyze-text-btn:disabled{opacity:.6;cursor:default}
+.macro-bars-bulk-btn{display:block;margin-top:6px;background:var(--purple-light);color:var(--purple);border:none;border-radius:10px;padding:7px 11px;font-size:11px;font-weight:700;cursor:pointer}
 .entry-drink{font-size:13px;color:var(--blue);margin-top:2px}
 .entry-meta{display:flex;gap:5px;margin-top:4px;flex-wrap:wrap}
 .entry-tag{font-size:11px;color:var(--gray-dark);display:flex;align-items:center;gap:2px}
@@ -838,6 +843,7 @@ textarea.form-input{min-height:68px;resize:none}
         <div><label class="form-label" style="font-size:10px">Beginn</label><input type="time" class="form-input time-input" id="arbeitBeginn" oninput="saveDayField('arbeitBeginn',this.value);renderTimeline()"></div>
         <div><label class="form-label" style="font-size:10px">Ende</label><input type="time" class="form-input time-input" id="arbeitEnde" oninput="saveDayField('arbeitEnde',this.value);renderTimeline()"></div>
       </div>
+      <input type="text" class="form-input" id="arbeitDetail" placeholder="Details, z.B. Nachtflug, Simulator, Standby…" style="margin-top:8px" oninput="saveDayField('arbeitDetail',this.value)">
     </div>
     <div class="check-block">
       <div class="check-block-label">😓 Stress heute</div>
@@ -962,6 +968,7 @@ textarea.form-input{min-height:68px;resize:none}
   <div class="card" id="macroBarsCard">
     <div class="card-title" style="color:var(--orange)">📊 Heutige Makros</div>
     <div id="macroBarsList"></div>
+    <div id="macroBarsNote" style="font-size:11px;color:var(--gray-dark);margin-top:11px;line-height:1.6"></div>
   </div>
 </div>
 
@@ -1103,6 +1110,15 @@ textarea.form-input{min-height:68px;resize:none}
     </div>
     <button class="btn-primary" style="background:var(--purple)" onclick="generateReport()">📄 Bericht erstellen</button>
     <div id="reportBody" style="margin-top:12px;display:none"></div>
+    <div id="reportChatSection" style="margin-top:14px;display:none">
+      <div style="font-size:11.5px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.3px;margin-bottom:8px">💬 Rückfragen zum Zeitraum</div>
+      <div style="font-size:11px;color:var(--gray-dark);margin-bottom:8px">Frag gezielt nach, um herauszufinden, wie du deine Ernährung optimieren kannst — Ziel: guter Stuhlgang, hohe Energie.</div>
+      <div class="gutty-chat" id="reportChatMessages"></div>
+      <div style="display:flex;gap:7px;margin-top:8px">
+        <input type="text" class="form-input" id="reportChatInput" placeholder="z.B. Warum war mein Stuhlgang am 31.7. so weich?" onkeydown="if(event.key==='Enter')sendReportChatMessage()">
+        <button type="button" class="counter-btn" style="width:44px;height:44px;font-size:17px;flex-shrink:0" onclick="sendReportChatMessage()">➤</button>
+      </div>
+    </div>
   </div>
 
 </div>
@@ -1201,6 +1217,7 @@ textarea.form-input{min-height:68px;resize:none}
         <code>schritte:9200</code> · <code>kalorien:2100</code> (aktiv verbrannt)<br>
         <code>gewicht:78.4</code> (kg) · <code>ruhepuls:54</code> (bpm) · <code>training:45</code> (Min.)<br>
         <code>wach:07:15</code> · <code>bett:23:00</code> (legt/aktualisiert automatisch eine Schlafphase — aus „Schlafanalyse abrufen" in Kurzbefehle: Beginn/Ende der letzten Nacht als HH:MM formatieren. Weitere Phasen trägst du manuell im Schlaf-Bereich ein.)<br>
+        <code>aktivitaet:Joggen:45:mittel</code> (Name:Minuten:Intensität leicht|mittel|intensiv — für automatische Übernahme von Garmin-Workouts, sobald sie in Apple Health synchronisiert sind; per Kurzbefehl-Automatisierung "wenn neues Training in Health erscheint")<br>
         <code>hrv:52</code> (Herzfrequenzvariabilität in ms — <b>Annäherung an Stress</b>, kein echter Garmin-Stress-Wert, siehe Hinweis unten)
       </div>
     </div>
@@ -1211,6 +1228,20 @@ textarea.form-input{min-height:68px;resize:none}
     <div style="margin-top:10px;padding:10px;background:var(--blue-light);border-radius:10px;font-size:12px;color:var(--blue)">
       <b>💡 Ergebnis:</b> Jeden Morgen trägt dein iPhone deine Health-Daten aus Garmin/Apple Health automatisch ins Tagebuch ein — sichtbar in der Karte "📊 Health-Daten heute". Eine numerische 1–5-„Schlafqualität" liefert weder Apple Health noch Garmin standardisiert — dafür bleibt die Skala im Tages-Check ein einziger Tap.
     </div>
+  </div>
+
+  <!-- KALENDER-ABO — Arbeitstyp automatisch aus ICS-Feed erkennen -->
+  <div class="card">
+    <div class="card-title" style="color:var(--orange)">📅 Arbeits-Kalender (Beta)</div>
+    <div style="font-size:12px;color:var(--text);line-height:1.6;margin-bottom:10px">
+      Trag hier die <b>ICS-Abo-Adresse</b> deines Firmenkalenders ein (Flugplan/Dienstplan). Die App versucht, ihn für "heute" auszulesen und "Arbeit heute" automatisch vorzuwählen (Flug-Stichworte → Fliegen, Büro-Stichworte → Büro, usw.).
+    </div>
+    <div style="background:var(--orange-light);border-radius:12px;padding:11px 12px;margin-bottom:10px;font-size:11.5px;color:var(--orange);line-height:1.6">
+      ⚠️ <b>Ehrlicher Hinweis zur Grenze:</b> Browser blockieren aus Sicherheitsgründen oft den direkten Zugriff auf fremde Kalenderserver ("CORS"). Bei vielen Firmenkalendern (v.a. Exchange/Outlook) funktioniert der Abruf deshalb <b>nicht</b> direkt aus der App heraus — das liegt nicht an der App, sondern an der Serverkonfiguration deines Anbieters. Öffentliche Google-Kalender-ICS-Links funktionieren meist. Ein Versuch kostet nichts — falls es fehlschlägt, siehst du eine klare Fehlermeldung statt einer stillen Fehlfunktion.
+    </div>
+    <input type="text" class="form-input" id="calendarIcsUrl" placeholder="https://…/kalender.ics">
+    <button type="button" class="btn-secondary" style="background:var(--orange-light);color:var(--orange);margin-top:8px" onclick="fetchWorkCalendar()">🔄 Kalender abrufen &amp; testen</button>
+    <div id="calendarIcsStatus" style="font-size:11.5px;margin-top:8px;color:var(--gray-dark)"></div>
   </div>
 
   <div class="card">
@@ -1687,6 +1718,7 @@ window.onload=function(){
   renderDay();
   setTimeNow();
   handleURLHealth();   // Automatisierung: Schlaf via Kurzbefehle aus Health/Garmin
+  if(db.profile&&db.profile.calendarIcsUrl) fetchWorkCalendar(true); // leiser Versuch, Arbeit heute automatisch zu erkennen
   updateAiStatus();
   applyBudenofalkVisibility();
   applyBeziehungVisibility();
@@ -1778,6 +1810,16 @@ function handleURLHealth(){
     } else if(metric==='hrv'){
       const v=parseFloat(parts[1]);
       if(!isNaN(v)){ saveDayField('hrv',v); applied.push(`💓 ${v} ms HRV`); }
+    } else if(metric==='aktivitaet'){
+      // Format: aktivitaet:<Name>:<Minuten>:<Intensität leicht|mittel|intensiv>
+      const name=parts[1], mins=parseInt(parts[2]), intensity=parts[3]||'mittel';
+      if(name&&!isNaN(mins)){
+        const d=getTodayData();
+        if(!d.aktivitaet) d.aktivitaet={items:[],text:''};
+        if(!d.aktivitaet.items) d.aktivitaet.items=[];
+        d.aktivitaet.items.push({act:name,min:mins,intensity,time:nowTime()});
+        applied.push(`🏃 ${name} (${mins} Min.) automatisch übernommen`);
+      }
     }
   });
   if(autoSleepStart||autoSleepEnd){
@@ -1792,10 +1834,13 @@ function handleURLHealth(){
     applied.push(`😴 Schlaf ${session.start}–${session.end}`);
   }
   if(applied.length){
+    save();
     renderTagesCheck();
     renderSleep();
     renderHealthStats();
     renderTimeline();
+    renderAktivitaetList();
+    document.querySelectorAll('#aktivitaetChipRow .akt-tile').forEach(c=>c.classList.toggle('selected',(getTodayData().aktivitaet&&getTodayData().aktivitaet.items.some(it=>it.act===c.dataset.act))));
     toast('✅ Health-Daten übernommen: '+applied.join(' · '));
   }
 }
@@ -1822,6 +1867,7 @@ function renderTagesCheck(){
   if(schlafRange){ schlafRange.value=schlafVal; updateRangeDisplay(schlafRange,'schlafQualitaet',schlafVal); }
   document.getElementById('arbeitBeginn').value=d.arbeitBeginn||'';
   document.getElementById('arbeitEnde').value=d.arbeitEnde||'';
+  document.getElementById('arbeitDetail').value=d.arbeitDetail||'';
   if(d.arbeit) applyWork(d.arbeit);
   const stressVal=d.stressLevel||3;
   const stressRange=document.getElementById('stressRange');
@@ -2185,6 +2231,55 @@ function selectWork(btn){
   applyWork(btn.dataset.w);
   saveDayField('arbeit',btn.dataset.w);
 }
+// ── KALENDER-ABO (ICS) — bestmögliche automatische Erkennung des Arbeitstyps ──
+function matchTodayWorkFromICS(icsText,dateKey){
+  const todayStr=(dateKey||todayKey()).replace(/-/g,''); // YYYYMMDD, ICS-übliches Format
+  const events=icsText.split('BEGIN:VEVENT').slice(1);
+  for(const ev of events){
+    const dtMatch=ev.match(/DTSTART[^:]*:(\d{8})/);
+    if(!dtMatch||dtMatch[1]!==todayStr) continue;
+    const summaryMatch=ev.match(/SUMMARY:(.*)/);
+    const summary=summaryMatch?summaryMatch[1].trim():'';
+    const lower=summary.toLowerCase();
+    let label=null;
+    if(/flug|flight|fdp|dienst|duty/.test(lower)) label='Fliegen';
+    else if(/home\s?office|hoffice/.test(lower)) label='Homeoffice';
+    else if(/büro|office|meeting/.test(lower)) label='Büro';
+    else if(/frei|off\b|urlaub|vacation|leave/.test(lower)) label='Frei';
+    if(label) return {label,summary};
+  }
+  return null;
+}
+async function fetchWorkCalendar(silent){
+  const urlInput=document.getElementById('calendarIcsUrl');
+  const url=(urlInput&&urlInput.value||'').trim();
+  const statusEl=document.getElementById('calendarIcsStatus');
+  if(!url){ if(!silent&&statusEl) statusEl.textContent='Bitte zuerst eine ICS-Adresse eintragen.'; return; }
+  db.profile=db.profile||{}; db.profile.calendarIcsUrl=url; save();
+  if(statusEl&&!silent){ statusEl.textContent='⏳ Rufe Kalender ab…'; statusEl.style.color='var(--gray-dark)'; }
+  try{
+    const res=await fetch(url,{mode:'cors'});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    const text=await res.text();
+    const match=matchTodayWorkFromICS(text,todayKey());
+    if(statusEl){
+      statusEl.innerHTML=match
+        ? `✅ Erkannt für heute: <b>${match.label}</b> — "${match.summary.replace(/</g,'&lt;')}"`
+        : `⚠️ Kalender erfolgreich geladen, aber kein passender Eintrag für heute gefunden (oder Stichworte nicht erkannt).`;
+      statusEl.style.color=match?'var(--green)':'var(--gray-dark)';
+    }
+    if(match&&viewKey()===todayKey()){
+      applyWork(match.label);
+      saveDayField('arbeit',match.label);
+      if(!silent) toast('📅 Arbeit heute automatisch erkannt: '+match.label);
+    }
+  }catch(err){
+    if(statusEl){
+      statusEl.innerHTML=`❌ Abruf fehlgeschlagen: ${err.message}. Das ist meist eine CORS-Blockade durch deinen Kalender-Anbieter, nicht durch die App — siehe Hinweis oben.`;
+      statusEl.style.color='var(--red)';
+    }
+  }
+}
 function saveDayField(field,val){
   const d=getTodayData();
   d[field]=val; save();
@@ -2288,7 +2383,7 @@ function renderAktEditor(){
   box.innerHTML=`
     <div class="akt-editor-title">${aktEditorState.act}</div>
     <div class="sub-label">Uhrzeit</div>
-    <input type="time" class="form-input time-input" style="width:120px" value="${aktEditorState.time||''}" oninput="setAktEditorTime(this.value)">
+    <input type="time" class="form-input time-input" style="width:120px" value="${aktEditorState.time||''}" oninput="setAktEditorTime(this.value)" onchange="setAktEditorTime(this.value)">
     <div class="sub-label">Dauer</div>
     <div class="chip-row">${durationChips}</div>
     <input type="number" class="form-input" id="aktEditorCustomMin" placeholder="Minuten…" style="display:${showCustom?'':'none'};margin-top:8px" value="${showCustom&&aktEditorState.min!=null?aktEditorState.min:''}" oninput="setAktEditorCustomMin(this.value)">
@@ -3326,6 +3421,7 @@ function loadProfile(){
   if(p.zeitraum) document.getElementById('profileZeitraum').value=p.zeitraum;
   if(p.currentWeight) document.getElementById('profileCurrentWeight').value=p.currentWeight;
   if(p.targetWeight) document.getElementById('profileTargetWeight').value=p.targetWeight;
+  if(p.calendarIcsUrl) document.getElementById('calendarIcsUrl').value=p.calendarIcsUrl;
   updateCarbTargetDisplay();
   loadDrinkGoals();
   renderNutrientStats();
@@ -3550,24 +3646,25 @@ function onFoodInputChange(el){ showFoodSuggestions(el.value); }
 function showFoodSuggestions(rawValue){
   const box=document.getElementById('foodSuggestions');
   if(!box) return;
+  const allParts=(rawValue||'').split(',').map(p=>p.trim().toLowerCase()).filter(Boolean);
   const lastPart=(rawValue||'').split(',').pop().trim().toLowerCase();
+  const alreadyAdded=lastPart?allParts.slice(0,-1):allParts; // der zuletzt getippte Teil zählt noch nicht als "hinzugefügt"
   const scores=getFoodFrequencyScores();
-  let names=Object.keys(scores);
+  let names=Object.keys(scores).filter(n=>!alreadyAdded.includes(n.toLowerCase()));
   if(lastPart) names=names.filter(n=>n.toLowerCase().includes(lastPart)&&n.toLowerCase()!==lastPart);
   names.sort((a,b)=>scores[b]-scores[a]);
   const matches=names.slice(0,6);
   if(!matches.length){ box.innerHTML=''; return; }
-  box.innerHTML=`<div class="suggestion-label">Häufig genutzt — tippen zum Ersetzen, sonst einfach weitertippen</div>`+matches.map(n=>`<button type="button" class="food-suggestion-chip" onclick="applyFoodSuggestion(${JSON.stringify(n).replace(/"/g,'&quot;')})">${n}</button>`).join('');
+  box.innerHTML=`<div class="suggestion-label">Häufig genutzt — mehrere antippen möglich, sonst einfach weitertippen</div>`+matches.map(n=>`<button type="button" class="food-suggestion-chip" onclick="applyFoodSuggestion(${JSON.stringify(n).replace(/"/g,'&quot;')})">${n}</button>`).join('');
 }
 function applyFoodSuggestion(name){
   const el=document.getElementById('inputFood');
   if(!el) return;
-  let parts=el.value.split(',').map(p=>p.trim()).filter(Boolean);
-  if(!parts.length) parts=[name];
-  else parts[parts.length-1]=name;
-  el.value=parts.join(', ')+', ';
-  const box=document.getElementById('foodSuggestions');
-  if(box) box.innerHTML='';
+  const raw=el.value;
+  const lastCommaIdx=raw.lastIndexOf(',');
+  const prefix=lastCommaIdx===-1?'':raw.slice(0,lastCommaIdx+1).trim()+' ';
+  el.value=prefix+name+', ';
+  showFoodSuggestions(el.value); // Liste bleibt sichtbar (Mehrfachauswahl möglich), statt sich zu leeren
   el.focus();
 }
 function resetFoodSuggestions(){
@@ -3752,10 +3849,10 @@ Ziele:
 - Omega-3: 1–2 g EPA/DHA, täglich${carbLine?'\n'+carbLine:''}
 
 Antworte AUSSCHLIESSLICH mit JSON:
-{"ziele":[{"name":"Protein","geschaetzter_wert":"...","zielwert":"...","erreichung_prozent":Zahl von 0-150,"status":"erreicht|knapp|defizit","fokus_tipp":"max. 5-6 Worte falls knapp/defizit, sonst leerer String"}],"tagesfazit":"max. 1 kurzer Satz, ehrlich und direkt","naechster_tag_fokus":"max. 1 knapper, konkreter Satz für morgen, passend zu größter Lücke heute und den persönlichen Zielen"}`,1700
+{"ziele":[{"name":"Protein","geschaetzter_wert":"...","zielwert":"...","erreichung_prozent":Zahl von 0-150,"status":"erreicht|knapp|defizit","fokus_tipp":"max. 5-6 Worte falls knapp/defizit, sonst leerer String"}],"tagesfazit":"max. 1 kurzer Satz, ehrlich und direkt","tagesfazit_detail":"2-3 Sätze mehr Kontext/Begründung, oder leerer String","naechster_tag_fokus":"max. 1 knapper, konkreter Satz für morgen, passend zu größter Lücke heute und den persönlichen Zielen","naechster_tag_fokus_detail":"2-3 Sätze Begründung, warum genau dieser Fokus, oder leerer String"}`,1700
     );
     db.nutrientTargets=db.nutrientTargets||{};
-    db.nutrientTargets[dateKey]={ziele:parsed.ziele||[],tagesfazit:parsed.tagesfazit||'',naechster_tag_fokus:parsed.naechster_tag_fokus||'',ts:Date.now()};
+    db.nutrientTargets[dateKey]={ziele:parsed.ziele||[],tagesfazit:parsed.tagesfazit||'',tagesfazit_detail:parsed.tagesfazit_detail||'',naechster_tag_fokus:parsed.naechster_tag_fokus||'',naechster_tag_fokus_detail:parsed.naechster_tag_fokus_detail||'',ts:Date.now()};
     save();
     renderNutrientStats();
     renderTagesabschluss();
@@ -3794,14 +3891,17 @@ function renderTagesabschluss(){
   body.style.display='block';
   const statusIcon={erreicht:'✅',knapp:'⚠️',defizit:'❌'};
   const zieleHtml=data.ziele.map(z=>`
-    <div style="display:flex;justify-content:space-between;font-size:12px;padding:6px 0;border-bottom:1px solid var(--gray)">
-      <span>${statusIcon[z.status]||''} ${z.name}</span>
-      <span style="font-weight:700">${z.geschaetzter_wert||'–'}</span>
+    <div style="padding:6px 0;border-bottom:1px solid var(--gray)">
+      <div style="display:flex;justify-content:space-between;font-size:12px">
+        <span>${statusIcon[z.status]||''} ${z.name}</span>
+        <span style="font-weight:700">${z.geschaetzter_wert||'–'}</span>
+      </div>
+      ${z.fokus_tipp?`<div style="font-size:11px;color:var(--gray-dark);margin-top:2px">• ${z.fokus_tipp}</div>`:''}
     </div>`).join('');
   body.innerHTML=`
-    ${data.tagesfazit?`<div style="font-size:12.5px;line-height:1.5;margin-bottom:10px">${data.tagesfazit}</div>`:''}
+    ${data.tagesfazit?`<div style="font-size:12.5px;line-height:1.5;margin-bottom:10px">• ${data.tagesfazit}${buildInfoToggle('ta-fz',data.tagesfazit_detail)}</div>`:''}
     ${zieleHtml}
-    ${data.naechster_tag_fokus?`<div style="background:var(--green-light);border-radius:12px;padding:11px 13px;margin-top:12px;font-size:12.5px;color:var(--green);font-weight:600;line-height:1.5">🎯 Fokus für morgen: ${data.naechster_tag_fokus}</div>`:''}
+    ${data.naechster_tag_fokus?`<div style="background:var(--green-light);border-radius:12px;padding:11px 13px;margin-top:12px;font-size:12.5px;color:var(--green);font-weight:600;line-height:1.5">🎯 Fokus für morgen: ${data.naechster_tag_fokus}${buildInfoToggle('ta-fok',data.naechster_tag_fokus_detail)}</div>`:''}
   `;
 }
 
@@ -3888,6 +3988,19 @@ function renderMacroBars(){
       <div class="macro-bar-track"><div class="macro-bar-fill" style="width:${pct}%;background:${r.color}"></div></div>
     </div>`;
   }).join('');
+  const unanalyzed=(db.entries||[]).filter(e=>e.date===viewKey()&&e.food&&!e.aiAnalysis);
+  const noteEl=document.getElementById('macroBarsNote');
+  if(noteEl){
+    noteEl.innerHTML=unanalyzed.length
+      ? `⚠️ ${unanalyzed.length} Mahlzeit${unanalyzed.length===1?'':'en'} heute noch ohne Nährwert-Schätzung — zählt oben noch nicht mit. <button type="button" class="macro-bars-bulk-btn" onclick="analyzeAllUnanalyzedToday()">🤖 Jetzt alle schätzen</button>`
+      : '';
+  }
+}
+function analyzeAllUnanalyzedToday(){
+  const ids=(db.entries||[]).filter(e=>e.date===viewKey()&&e.food&&!e.aiAnalysis).map(e=>e.id);
+  if(!ids.length) return;
+  toast(`🤖 Analysiere ${ids.length} Mahlzeit${ids.length===1?'':'en'} nacheinander…`);
+  ids.reduce((chain,id)=>chain.then(()=>analyzeTextEntry(id)),Promise.resolve());
 }
 
 function renderNutrientStats(){
@@ -4542,6 +4655,19 @@ function selectAnalysisPeriod(btn){
   renderDailyAnalysis();
 }
 
+// ── Wiederverwendbarer "ℹ️ Mehr"-Umschalter für Analyse-Ausgaben ──
+function buildInfoToggle(uid,detailText){
+  if(!detailText) return '';
+  return `<button type="button" class="info-toggle-btn" onclick="toggleInfoDetail('${uid}')">ℹ️ Mehr</button><div class="info-detail" id="info-${uid}" style="display:none">${detailText}</div>`;
+}
+function toggleInfoDetail(uid){
+  const el=document.getElementById('info-'+uid);
+  const btn=el&&el.previousElementSibling;
+  if(!el) return;
+  const opening=el.style.display==='none';
+  el.style.display=opening?'block':'none';
+  if(btn) btn.textContent=opening?'ℹ️ Weniger':'ℹ️ Mehr';
+}
 function renderDailyAnalysis(){
   const period=currentAnalysisPeriod;
   const {from,to}=getAnalysisRange(period);
@@ -4564,10 +4690,10 @@ function renderDailyAnalysis(){
   const p=rec.result;
   body.innerHTML=`
     <div style="font-size:13px;line-height:1.6;color:var(--text)">
-      <strong>${p.gesamtbewertung||''}</strong>
-      ${p.muster?`<div style="margin-top:6px">🔍 ${p.muster}</div>`:''}
-      ${p.sportziel_tagesfazit?`<div style="margin-top:6px">🏃 ${p.sportziel_tagesfazit}</div>`:''}
-      ${(p.empfehlungen&&p.empfehlungen.length)?`<div style="margin-top:6px">💡 ${p.empfehlungen.map(x=>'• '+x).join('<br>')}</div>`:''}
+      <div><strong>• ${p.gesamtbewertung||''}</strong>${buildInfoToggle('da-ga',p.gesamtbewertung_detail)}</div>
+      ${p.muster?`<div style="margin-top:6px">🔍 ${p.muster}${buildInfoToggle('da-mu',p.muster_detail)}</div>`:''}
+      ${p.sportziel_tagesfazit?`<div style="margin-top:6px">🏃 ${p.sportziel_tagesfazit}${buildInfoToggle('da-sp',p.sportziel_tagesfazit_detail)}</div>`:''}
+      ${(p.empfehlungen&&p.empfehlungen.length)?`<div style="margin-top:6px">💡 ${p.empfehlungen.map(x=>'• '+x).join('<br>')}${buildInfoToggle('da-em',p.empfehlungen_detail)}</div>`:''}
     </div>
     ${stale?'<div style="margin-top:8px;font-size:11px;color:var(--orange)">⚠ Neue Einträge seit letzter Analyse</div>':`<div style="margin-top:8px;font-size:10px;color:var(--gray-dark)">Stand: ${rec.generatedAt}</div>`}`;
   btn.textContent=stale?'🔄 Analyse aktualisieren':'🔄 Erneut analysieren';
@@ -4609,8 +4735,8 @@ async function runDailyAnalysis(){
 
   try{
     const parsed=await callTextAnalysisAPI(
-`Analysiere ${periodLabel} eines Langstrecken-Piloten, der für einen Bergmarathon und Krafttraining trainiert, mit Zöliakie (strikt glutenfrei) und funktionellen Darmbeschwerden (Low-FODMAP-Ernährung). Bewerte anhand der folgenden strukturierten Tracking-Daten (JSON) die Gesamtqualität, erkennbare Muster, Zusammenhang mit gemeldeten Symptomen und den Fit zum Trainingsziel. Gib 1-3 konkrete, umsetzbare Empfehlungen. Nutze wenn hilfreich die Websuche für aktuelle Evidenz. Maximale Kürze: jedes Feld so knapp wie möglich, keine Floskeln, direkt überfliegbar.
-${getZieleContextText()}Antworte AUSSCHLIESSLICH mit JSON: {"gesamtbewertung":"max. 1 kurzer Satz","muster":"max. 1 kurzer Satz oder leerer String","sportziel_tagesfazit":"max. 1 kurzer Satz","empfehlungen":["max. 5-6 Worte","max. 5-6 Worte"]}
+`Analysiere ${periodLabel} eines Langstrecken-Piloten, der für einen Bergmarathon und Krafttraining trainiert, mit Zöliakie (strikt glutenfrei) und funktionellen Darmbeschwerden (Low-FODMAP-Ernährung). Bewerte anhand der folgenden strukturierten Tracking-Daten (JSON) die Gesamtqualität, erkennbare Muster, Zusammenhang mit gemeldeten Symptomen und den Fit zum Trainingsziel. Gib 1-3 konkrete, umsetzbare Empfehlungen. Nutze wenn hilfreich die Websuche für aktuelle Evidenz. Für jedes Hauptfeld gibst du ZWEI Versionen: eine extrem knappe (max. 1 Satz, stichpunktartig, für Überfliegen) und eine "_detail"-Version (2-3 Sätze mit Begründung/Kontext, nur falls es wirklich mehr zu sagen gibt, sonst leerer String).
+${getZieleContextText()}Antworte AUSSCHLIESSLICH mit JSON: {"gesamtbewertung":"max. 1 kurzer Satz","gesamtbewertung_detail":"2-3 Sätze Begründung, oder leerer String","muster":"max. 1 kurzer Satz oder leerer String","muster_detail":"2-3 Sätze, oder leerer String","sportziel_tagesfazit":"max. 1 kurzer Satz","sportziel_tagesfazit_detail":"2-3 Sätze, oder leerer String","empfehlungen":["max. 5-6 Worte","max. 5-6 Worte"],"empfehlungen_detail":"2-3 Sätze Begründung zu den Empfehlungen, oder leerer String"}
 
 Trackingdaten: ${JSON.stringify(summary)}`
     );
@@ -4648,7 +4774,7 @@ function entryHTML(e){
           ${metas.length?`<div class="entry-meta">${metas.join('')}</div>`:''}
           
           ${e.manualItems&&e.manualItems.length?renderManualItemsHTML(e.manualItems):''}
-          ${e.aiAnalysis?(()=>{const p=e.aiAnalysis;const level=p.warnstufe==='hoch'?'high':p.warnstufe==='mittel'?'mid':'low';const label=p.warnstufe==='hoch'?'⚠️ Hoch':p.warnstufe==='mittel'?'⚠ Mittel':'✅ Niedrig';const glevel=p.gluten_risiko==='hoch'?'high':p.gluten_risiko==='mittel'?'mid':'low';const glabel=p.gluten_risiko==='hoch'?'🌾 Hoch':p.gluten_risiko==='mittel'?'🌾 Mittel':'🌾 Niedrig';const fit=p.sportziel_fit?`<div style="font-size:11px;color:var(--gray-dark);margin-top:4px">🏃 ${p.sportziel_fit}</div>`:'';const items=renderFoodItemsHTML(p.lebensmittel);const dist=macroDistributionHTML(p);const korrBadge=p.korrigiert?'<span class="fodmap-badge low">✏️ Korrigiert</span> ':'';return `${items}${dist}<div style="margin-top:5px">${korrBadge}<span class="fodmap-badge ${glevel}" title="${(p.gluten_hinweis||'').replace(/"/g,'&quot;')}">Gluten: ${glabel}</span> <span class="fodmap-badge ${level}" title="${(p.fodmap_hinweis||'').replace(/"/g,'&quot;')}">FODMAP: ${label}</span></div>${fit}`;})():''}
+          ${e.aiAnalysis?(()=>{const p=e.aiAnalysis;const level=p.warnstufe==='hoch'?'high':p.warnstufe==='mittel'?'mid':'low';const label=p.warnstufe==='hoch'?'⚠️ Hoch':p.warnstufe==='mittel'?'⚠ Mittel':'✅ Niedrig';const glevel=p.gluten_risiko==='hoch'?'high':p.gluten_risiko==='mittel'?'mid':'low';const glabel=p.gluten_risiko==='hoch'?'🌾 Hoch':p.gluten_risiko==='mittel'?'🌾 Mittel':'🌾 Niedrig';const fit=p.sportziel_fit?`<div style="font-size:11px;color:var(--gray-dark);margin-top:4px">🏃 ${p.sportziel_fit}</div>`:'';const empf=p.empfehlung?`<div style="font-size:11px;color:var(--gray-dark);margin-top:4px">💡 ${p.empfehlung}</div>`:'';const items=renderFoodItemsHTML(p.lebensmittel);const dist=macroDistributionHTML(p);const korrBadge=p.korrigiert?'<span class="fodmap-badge low">✏️ Korrigiert</span> ':'';return `${items}${dist}<div style="margin-top:5px">${korrBadge}<span class="fodmap-badge ${glevel}" title="${(p.gluten_hinweis||'').replace(/"/g,'&quot;')}">Gluten: ${glabel}</span> <span class="fodmap-badge ${level}" title="${(p.fodmap_hinweis||'').replace(/"/g,'&quot;')}">FODMAP: ${label}</span></div>${fit}${empf}`;})():(e.food?`<button type="button" class="analyze-text-btn" onclick="event.stopPropagation();analyzeTextEntry(${e.id})" id="analyze-btn-${e.id}">🤖 Nährwerte schätzen (zählt sonst nicht in Makros/Auswertung mit)</button>`:'')}
         </div>
         <div class="entry-actions">
           <button class="entry-edit" onclick="toggleEdit(${e.id})" title="Bearbeiten">✏️</button>
@@ -4715,6 +4841,32 @@ function epAddFoodItem(id){
   row.querySelector('.ep-fi-name').focus();
 }
 
+async function analyzeTextEntry(id){
+  if(!getAiKey()){ toast('❗ Bitte zuerst API-Key im Profil hinterlegen'); return; }
+  const entry=(db.entries||[]).find(e=>e.id===id);
+  if(!entry||!entry.food) return;
+  const btn=document.getElementById('analyze-btn-'+id);
+  if(btn){ btn.disabled=true; btn.textContent='🤖 Schätze Nährwerte…'; }
+  try{
+    const parsed=await callTextAnalysisAPI(
+`Du bist ein sporternährungswissenschaftlich versierter Ernährungsassistent in der Tracking-App eines Langstrecken-Piloten, der für einen Bergmarathon trainiert und zusätzlich Krafttraining macht. Er hat Zöliakie (strikt glutenfrei nötig, bereits Spurenkontamination relevant) und funktionelle Darmbeschwerden mit Low-FODMAP-Ernährung.
+${getZieleContextText()}Analysiere folgende, als Text beschriebene Mahlzeit (kein Foto vorhanden — schätze Mengen realistisch anhand der Beschreibung und üblicher Portionsgrößen): "${entry.food}"${entry.drink?` · Getränk: "${entry.drink}"`:''}
+Zerlege die Mahlzeit in ihre einzelnen Lebensmittel/Komponenten und schätze für JEDES einzeln die Menge sowie Makronährstoffe (kcal, Protein, Kohlenhydrate, Fett, Ballaststoffe); ergänze wo sinnvoll erkennbar 1-2 relevante Mikronährstoffe als grobe Schätzung. Nutze die Websuche für aktuelle sporternährungswissenschaftliche/gastroenterologische Evidenz. Maximale Kürze in allen Textfeldern — keine Floskeln, direkt auf den Punkt.
+Antworte AUSSCHLIESSLICH mit einem JSON-Objekt, kein Markdown, kein Text davor/danach, exakt in diesem Format:
+{"lebensmittel":[{"name":"Name des Lebensmittels","menge":"geschätzte Menge, z.B. '150 g'","kalorien":Zahl,"protein_g":Zahl,"kh_g":Zahl,"fett_g":Zahl,"ballaststoffe_g":Zahl_oder_null,"mikros":"max. 2-3 Worte, oder leerer String"}],"beschreibung":"max. 6 Worte Kurzname der Mahlzeit","kalorien_geschaetzt":Summe_aller_kalorien,"protein_g":Summe_protein_g,"kh_g":Summe_kh_g,"fett_g":Summe_fett_g,"sportziel_fit":"max. 1 kurzer Satz zum Trainings-Fit","gluten_risiko":"niedrig|mittel|hoch","gluten_hinweis":"max. 4-5 Worte oder 'Keine erkennbar'","fodmap_hinweis":"max. 4-5 Worte oder 'Keine kritischen Zutaten'","warnstufe":"niedrig|mittel|hoch","empfehlung":"max. 1 kurzer, konkreter Satz falls sinnvoll, sonst leerer String"}
+Wichtig: "kalorien_geschaetzt","protein_g","kh_g","fett_g" müssen die Summe der Werte aus "lebensmittel" sein.`,3500
+    );
+    entry.aiAnalysis=parsed;
+    save();
+    renderToday();
+    renderMacroBars();
+    toast('✅ Nährwerte geschätzt');
+  }catch(err){
+    const msg=err&&err.message==='NO_KEY'?'Kein API-Key im Profil hinterlegt':(err.message||'Unbekannter Fehler');
+    toast('❌ '+msg);
+    if(btn){ btn.disabled=false; btn.textContent='🤖 Nährwerte schätzen (zählt sonst nicht in Makros/Auswertung mit)'; }
+  }
+}
 function toggleEdit(id){
   // Close previously open panel
   if(currentEditId&&currentEditId!==id){
@@ -5080,6 +5232,44 @@ Frage: "${q}"`
   renderGuttyChat();
 }
 
+// ── REPORT-CHAT — Rückfragen zum analysierten Zeitraum, Fokus: Stuhlgang & Energie ──
+function renderReportChat(){
+  const box=document.getElementById('reportChatMessages');
+  if(!box) return;
+  const hist=db.reportChat||[];
+  box.innerHTML=hist.map(m=>`<div class="gutty-msg ${m.role==='user'?'user':'gutty'}">${m.text}</div>`).join('');
+  box.scrollTop=box.scrollHeight;
+}
+async function sendReportChatMessage(){
+  const input=document.getElementById('reportChatInput');
+  const q=input.value.trim();
+  if(!q) return;
+  if(!getAiKey()){ toast('❗ Bitte zuerst API-Key im Profil hinterlegen'); return; }
+  if(!window._lastReport){ toast('❗ Bitte zuerst einen Bericht erstellen'); return; }
+  if(!db.reportChat) db.reportChat=[];
+  db.reportChat.push({role:'user',text:q.replace(/</g,'&lt;')});
+  input.value='';
+  renderReportChat();
+  db.reportChat.push({role:'gutty',text:'🤖 …'});
+  renderReportChat();
+  save();
+  const {from,to,payload}=window._lastReport;
+  const history=(db.reportChat||[]).slice(0,-2).slice(-6).map(m=>`${m.role==='user'?'Nutzer':'Du'}: ${m.text}`).join('\n');
+  try{
+    const raw=await callGuttyChatAPI(
+`Du bist ein sporternährungswissenschaftlich versierter, direkter Ernährungsberater für einen Langstrecken-Piloten mit Zöliakie (strikt glutenfrei) und Low-FODMAP-Ernährung, der für einen Bergmarathon trainiert. Der Nutzer stellt Rückfragen zu seinem bereits erstellten Bericht über den Zeitraum ${from} bis ${to}. Dein Ziel: gemeinsam mit ihm herausfinden, wie er seine Ernährung optimieren kann, damit sein Stuhlgang gut ist und seine Energie hoch ist. Antworte MAXIMAL 2-3 kurze Sätze, konkret und direkt auf die Daten bezogen, keine Floskeln. Nutze die Websuche bei Bedarf für fundierte Antworten.
+${getZieleContextText()}Trackingdaten des Zeitraums (JSON): ${JSON.stringify(payload)}
+${history?'Bisheriger Chatverlauf:\n'+history+'\n':''}Frage: "${q}"`
+    );
+    db.reportChat[db.reportChat.length-1]={role:'gutty',text:raw.replace(/</g,'&lt;')};
+  }catch(err){
+    const msg=err&&err.message==='NO_KEY'?'Kein API-Key im Profil hinterlegt':(err.message||'Unbekannter Fehler');
+    db.reportChat[db.reportChat.length-1]={role:'gutty',text:'❌ '+msg.replace(/</g,'&lt;')};
+  }
+  save();
+  renderReportChat();
+}
+
 // ── BERICHT (frei wählbarer Referenzzeitraum) ────────────────────────────
 function setReportPreset(btn){
   document.querySelectorAll('#reportPresetRow .chip').forEach(c=>c.classList.remove('selected'));
@@ -5136,11 +5326,12 @@ async function generateReport(){
 
   try{
     const parsed=await callTextAnalysisAPI(
-`Erstelle einen strukturierten Ernährungs- und Gesundheitsbericht für einen Langstrecken-Piloten, der für einen Bergmarathon und Krafttraining trainiert, mit Zöliakie (strikt glutenfrei) und funktionellen Darmbeschwerden (Low-FODMAP-Ernährung). Grundlage sind die folgenden Tracking-Daten (JSON) für den Zeitraum ${from} bis ${to}. Nutze die Websuche, um Einschätzungen an aktueller sporternährungswissenschaftlicher und gastroenterologischer Evidenz zu verankern. Maximale Kürze in jedem Feld — je 1 knapper, informationsdichter Satz statt mehrerer, keine Floskeln oder Wiederholungen.
-${getZieleContextText()}Antworte AUSSCHLIESSLICH mit JSON: {"uebersicht":"max. 1 Satz Gesamteinordnung","ernaehrungsmuster":"max. 1 Satz zu Mustern","gluten_fodmap_vorkommnisse":"max. 1 Satz","symptom_korrelation":"max. 1 Satz, falls erkennbar, sonst 'Keine klaren Zusammenhänge erkennbar'","schlaf_stress_trend":"max. 1 Satz","sportziel_fazit":"max. 1 Satz","ziele_fortschritt":"max. 1 Satz, oder leerer String falls keine Ziele hinterlegt sind","empfehlungen":["max. 5-6 Worte","max. 5-6 Worte","max. 5-6 Worte"]}
+`Erstelle einen strukturierten Ernährungs- und Gesundheitsbericht für einen Langstrecken-Piloten, der für einen Bergmarathon und Krafttraining trainiert, mit Zöliakie (strikt glutenfrei) und funktionellen Darmbeschwerden (Low-FODMAP-Ernährung). Grundlage sind die folgenden Tracking-Daten (JSON) für den Zeitraum ${from} bis ${to}. Nutze die Websuche, um Einschätzungen an aktueller sporternährungswissenschaftlicher und gastroenterologischer Evidenz zu verankern. Für jedes Hauptfeld gibst du ZWEI Versionen: eine extrem knappe Hauptversion (max. 1 Satz, stichpunktartig) und eine "_detail"-Version (2-4 Sätze mit mehr Kontext/Begründung/konkreten Beispielen aus den Daten, nur wenn es wirklich mehr zu sagen gibt, sonst leerer String).
+${getZieleContextText()}Antworte AUSSCHLIESSLICH mit JSON: {"uebersicht":"max. 1 Satz Gesamteinordnung","uebersicht_detail":"2-4 Sätze, oder leerer String","ernaehrungsmuster":"max. 1 Satz zu Mustern","ernaehrungsmuster_detail":"2-4 Sätze, oder leerer String","gluten_fodmap_vorkommnisse":"max. 1 Satz","gluten_fodmap_vorkommnisse_detail":"2-4 Sätze, oder leerer String","symptom_korrelation":"max. 1 Satz, falls erkennbar, sonst 'Keine klaren Zusammenhänge erkennbar'","symptom_korrelation_detail":"2-4 Sätze, oder leerer String","schlaf_stress_trend":"max. 1 Satz","schlaf_stress_trend_detail":"2-4 Sätze, oder leerer String","sportziel_fazit":"max. 1 Satz","sportziel_fazit_detail":"2-4 Sätze, oder leerer String","ziele_fortschritt":"max. 1 Satz, oder leerer String falls keine Ziele hinterlegt sind","ziele_fortschritt_detail":"2-4 Sätze, oder leerer String","empfehlungen":["max. 5-6 Worte","max. 5-6 Worte","max. 5-6 Worte"],"empfehlungen_detail":"2-4 Sätze Begründung zu den Empfehlungen, oder leerer String"}
 
 Trackingdaten: ${JSON.stringify(payload)}`, 2200
     );
+    window._lastReportPayload=payload;
     renderReport(parsed,from,to);
     toast('✅ Bericht erstellt');
   }catch(err){
@@ -5151,20 +5342,24 @@ Trackingdaten: ${JSON.stringify(payload)}`, 2200
 
 function renderReport(p,from,to){
   const body=document.getElementById('reportBody');
-  const section=(title,text)=>text?`<div class="report-section"><h4>${title}</h4><p>${text}</p></div>`:'';
-  const empf=(p.empfehlungen&&p.empfehlungen.length)?`<div class="report-section"><h4>💡 Empfehlungen</h4><p>${p.empfehlungen.map(x=>'• '+x).join('<br>')}</p></div>`:'';
+  const section=(title,text,detailKey,uid)=>text?`<div class="report-section"><h4>${title}</h4><p>• ${text}${buildInfoToggle(uid,p[detailKey])}</p></div>`:'';
+  const empf=(p.empfehlungen&&p.empfehlungen.length)?`<div class="report-section"><h4>💡 Empfehlungen</h4><p>${p.empfehlungen.map(x=>'• '+x).join('<br>')}${buildInfoToggle('wb-em',p.empfehlungen_detail)}</p></div>`:'';
   body.innerHTML=`
     <div style="font-size:11px;color:var(--gray-dark);margin-bottom:8px">Zeitraum: ${from} – ${to}</div>
-    ${section('📋 Übersicht',p.uebersicht)}
-    ${section('🍽 Ernährungsmuster',p.ernaehrungsmuster)}
-    ${section('🌾 Gluten/FODMAP-Vorkommnisse',p.gluten_fodmap_vorkommnisse)}
-    ${section('🩺 Symptom-Zusammenhänge',p.symptom_korrelation)}
-    ${section('😴 Schlaf &amp; Stress',p.schlaf_stress_trend)}
-    ${section('🏃 Sportziel-Fazit',p.sportziel_fazit)}
-    ${section('🎯 Fortschritt zu deinen Zielen',p.ziele_fortschritt)}
+    ${section('📋 Übersicht',p.uebersicht,'uebersicht_detail','wb-ue')}
+    ${section('🍽 Ernährungsmuster',p.ernaehrungsmuster,'ernaehrungsmuster_detail','wb-em2')}
+    ${section('🌾 Gluten/FODMAP-Vorkommnisse',p.gluten_fodmap_vorkommnisse,'gluten_fodmap_vorkommnisse_detail','wb-gf')}
+    ${section('🩺 Symptom-Zusammenhänge',p.symptom_korrelation,'symptom_korrelation_detail','wb-sk')}
+    ${section('😴 Schlaf &amp; Stress',p.schlaf_stress_trend,'schlaf_stress_trend_detail','wb-ss')}
+    ${section('🏃 Sportziel-Fazit',p.sportziel_fazit,'sportziel_fazit_detail','wb-sf')}
+    ${section('🎯 Fortschritt zu deinen Zielen',p.ziele_fortschritt,'ziele_fortschritt_detail','wb-zf')}
     ${empf}
     <button class="btn-secondary" onclick="copyReportText()" style="margin-top:4px">📋 Bericht kopieren</button>`;
-  window._lastReport={p,from,to};
+  window._lastReport={p,from,to,payload:window._lastReportPayload};
+  db.reportChat=[];
+  const chatSection=document.getElementById('reportChatSection');
+  if(chatSection) chatSection.style.display='block';
+  renderReportChat();
 }
 
 function copyReportText(){
