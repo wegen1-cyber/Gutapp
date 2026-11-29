@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache, must-revalidate">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -890,7 +891,7 @@ button,input,select,textarea{font-family:var(--oi-font)}
   .header,.screen{max-width:1240px;margin:0 auto}
   .screen.active{column-count:2;column-gap:var(--s5)}
   .screen.active>*{break-inside:avoid}
-  .screen.active>.section-header,.screen.active>.fp-hero,.screen.active>.oi-page-head{column-span:all}
+  .screen.active>.section-header,.screen.active>.fp-hero,.screen.active>.oi-page-head,.screen.active>.ux-sec{column-span:all}
   .fp-hero{grid-template-columns:200px minmax(0,560px)}
   .fp-note{grid-column:1/-1}
   .fp-svg{width:200px;height:200px}
@@ -1396,6 +1397,155 @@ body.core-mode #hiddenToggleCardsZone{display:none!important}
 .gs-kcal .bar i{display:block;height:100%;background:var(--oi-forest,#193D35);border-radius:999px}
 @media (prefers-color-scheme:dark){.bulk-grid input{background:#1B2C27}.bulk-sum{background:rgba(213,239,139,.12)}.gs-kcal .bar i{background:var(--oi-lime,#D5EF8B)}}
 
+.tm-cort{position:absolute;left:0;right:0;bottom:0;height:3px;background:#B0752F}.tm-l-cort{background:#B0752F;height:4px!important}
+.app-upd{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translate(-50%,-140%);z-index:2000;background:var(--oi-forest,#193D35);color:#F7F7F2;border-radius:999px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:transform .35s var(--ease,ease);width:max-content;max-width:calc(100vw - 24px)}.app-upd.show{transform:translate(-50%,0)}.app-upd button{border:none;background:var(--oi-lime,#D5EF8B);color:var(--oi-forest,#193D35);border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
+.ph-head{display:flex;gap:12px;align-items:flex-start;margin:4px 0 10px}
+.ph-head img,.ph-ph{width:64px;height:64px;border-radius:14px;object-fit:cover;flex:0 0 64px;background:rgba(25,61,53,.08)}
+.ph-head>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.ph-head b{font-size:16px}
+.ph-tot{font-size:13px}.ph-tot b{font-size:15px}
+.ph-conf{font-size:11.5px;opacity:.55}
+.ph-meta{display:flex;gap:8px;margin-bottom:10px}
+.ph-meta select,.ph-meta input{font:inherit;font-size:15px;padding:8px 10px;border-radius:10px;border:1px solid rgba(25,61,53,.18);background:var(--oi-surface,#fff);color:inherit}
+.ph-meta select{flex:1}
+.ph-items{background:var(--oi-surface,#fff);border-radius:14px;overflow:hidden}
+.ph-row{display:grid;grid-template-columns:10px 1fr auto 46px 24px;gap:6px 8px;align-items:center;padding:9px 10px;border-bottom:1px solid rgba(25,61,53,.08)}
+.ph-name{border:none;background:transparent;font:inherit;font-size:14.5px;font-weight:600;color:inherit;min-width:0;padding:4px 0}
+.ph-name:focus{outline:none;border-bottom:1px solid var(--oi-sage,#A3B8A8)}
+.ph-g{display:inline-flex;align-items:center;gap:2px;background:rgba(25,61,53,.06);border-radius:999px;padding:2px}
+.ph-g button{width:26px;height:26px;border-radius:50%;border:none;background:transparent;color:inherit;font-size:15px;cursor:pointer}
+.ph-g input{width:42px;border:none;background:transparent;text-align:right;font:inherit;font-size:14px;color:inherit;-moz-appearance:textfield}
+.ph-g input::-webkit-inner-spin-button{display:none}
+.ph-g small{font-size:11px;opacity:.6;margin-right:2px}
+.ph-k{text-align:right;font-weight:600;font-size:14px;display:flex;flex-direction:column;line-height:1.1}.ph-k small{font-size:10px;font-weight:400;opacity:.6}
+.ph-del{border:none;background:none;color:inherit;opacity:.4;cursor:pointer;font-size:13px}
+.ph-mac{grid-column:2/-1;font-size:11.5px;opacity:.6;margin-top:-4px}
+.ph-add{display:block;width:100%;border:none;background:transparent;color:inherit;font:inherit;font-size:13.5px;padding:11px;opacity:.75;cursor:pointer}
+.ph-err{font-size:13.5px;background:rgba(224,122,95,.15);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.ph-warn{font-size:13px;margin-top:10px;color:#B5462F}
+.ph-hint{font-size:12.5px;opacity:.7;margin-top:8px}
+@media (prefers-color-scheme:dark){.ph-items,.ph-meta select,.ph-meta input{background:#1B2C27}}
+
+/* ═════════════ DESIGNSYSTEM v2 – einheitliche Komponenten ═════════════ */
+body.ux-v2{--ux-r-card:20px;--ux-r-ctl:12px;--ux-h:44px;--ux-line:rgba(25,61,53,.10);--ux-line-strong:rgba(25,61,53,.18);--ux-muted:rgba(23,36,32,.62);--ux-fill:rgba(25,61,53,.05)}
+@media (prefers-color-scheme:dark){body.ux-v2{--ux-line:rgba(255,255,255,.08);--ux-line-strong:rgba(255,255,255,.16);--ux-muted:rgba(240,244,240,.62);--ux-fill:rgba(255,255,255,.05)}}
+/* Karten & Titel: eine Farbe, eine Größe */
+.ux-v2 .card{border-radius:var(--ux-r-card)}
+.ux-v2 .card-title{font-size:16px!important;font-weight:600!important;letter-spacing:-.01em;color:inherit!important;gap:8px}
+.ux-v2 .card-title .ico{opacity:.85}
+.ux-v2 .oi-small,.ux-v2 .gh-sub{color:var(--ux-muted);line-height:1.5}
+/* Buttons */
+.ux-v2 .btn-primary,.ux-v2 .btn-secondary{min-height:var(--ux-h);border-radius:var(--ux-r-ctl)!important;font-size:15px!important;font-weight:600!important;transition:transform .12s ease,background .15s ease,box-shadow .15s ease}
+.ux-v2 .btn-primary:active,.ux-v2 .btn-secondary:active,.ux-v2 .cap-pri:active,.ux-v2 .cap-sec:active{transform:scale(.98)}
+.ux-v2 .btn-secondary{background:var(--ux-fill)!important;border:1px solid var(--ux-line)!important;color:inherit!important}
+@media (hover:hover){.ux-v2 .btn-secondary:hover{background:rgba(25,61,53,.09)!important}.ux-v2 .btn-primary:hover{filter:brightness(1.08)}}
+/* Eingaben: 16 px (kein iOS-Zoom), gleiche Höhe, klarer Fokus */
+.ux-v2 .form-input,.ux-v2 select,.ux-v2 textarea,.ux-v2 input[type=number],.ux-v2 input[type=time],.ux-v2 input[type=date],.ux-v2 input[type=text],.ux-v2 input[type=password]{font-size:16px;border-radius:var(--ux-r-ctl)}
+.ux-v2 .form-input{min-height:var(--ux-h);border:1px solid var(--ux-line)!important;background:var(--oi-surface,#fff)!important}
+@media (prefers-color-scheme:dark){.ux-v2 .form-input{background:#1B2C27!important}}
+.ux-v2 :is(.form-input,select,textarea,input):focus-visible{outline:2px solid var(--oi-sage,#A3B8A8);outline-offset:1px}
+.ux-v2 :is(button,[role=button],a,summary):focus-visible{outline:2px solid var(--oi-forest,#193D35);outline-offset:2px;border-radius:10px}
+.ux-v2 textarea.form-input{min-height:72px;line-height:1.45}
+/* Abschnittsüberschriften */
+.ux-sec{display:flex;flex-direction:column;gap:2px;margin:26px 4px 10px}
+.ux-sec span{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ux-muted)}
+.ux-sec small{font-size:12.5px;color:var(--ux-muted);opacity:.85}
+.ux-hidden{display:none!important}
+/* Einklappbare Karten */
+.ux-col>.ux-col-head{cursor:pointer;user-select:none;position:relative;padding-right:28px;margin-bottom:0!important}
+.ux-col.ux-open>.ux-col-head{margin-bottom:12px!important}
+.ux-col:not(.ux-open)>:not(.ux-col-head){display:none!important}
+.ux-chev{position:absolute;right:2px;top:50%;width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-70%) rotate(45deg);opacity:.45;transition:transform .2s ease}
+.ux-col.ux-open .ux-chev{transform:translateY(-30%) rotate(-135deg)}
+.toggle-card-header.ux-col-head .ux-chev{right:64px}
+/* Tages-Check: Aufklapper */
+.ux-more{margin-top:10px;border-top:1px solid var(--ux-line);padding-top:4px}
+.ux-more>summary{list-style:none;cursor:pointer;padding:10px 2px;font-size:14px;font-weight:600;display:flex;flex-direction:column;gap:2px}
+.ux-more>summary::-webkit-details-marker{display:none}
+.ux-more>summary small{font-weight:400;font-size:12.5px;color:var(--ux-muted)}
+.ux-more>summary::after{content:'';position:absolute}
+.ux-more-body{display:flex;flex-direction:column;gap:14px;padding:4px 0 6px}
+.ux-label{display:block;font-size:12px;font-weight:600;color:var(--ux-muted);margin-bottom:6px}
+.ux-field .form-input{margin-top:0!important}
+.ux-field .time-field-row{margin-bottom:8px}
+/* Verträglichkeit: kompakte Zeilen */
+.ux-v2 .gh-food{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ux-line)}
+.ux-v2 .gh-food>div:first-child{flex:1;min-width:0}
+.ux-v2 .gh-food>div:first-child b{display:block;font-size:14.5px;font-weight:600}
+.ux-v2 .gh-food>div:first-child span{display:block;font-size:12px;color:var(--ux-muted);line-height:1.4}
+.ux-v2 .gh-food-act{display:flex;align-items:center;gap:6px;flex:0 0 auto;margin:0!important}
+.ux-v2 .gh-food-act button{border:1px solid var(--ux-line-strong);background:transparent;color:inherit;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:600;cursor:pointer;min-height:32px}
+.ux-v2 .gh-food-act select{width:34px;height:32px;min-height:32px;padding:0;border-radius:999px;border:1px solid var(--ux-line-strong);color:transparent;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='%23193D35'%3E%3Ccircle cx='5' cy='12' r='2'/%3E%3Ccircle cx='12' cy='12' r='2'/%3E%3Ccircle cx='19' cy='12' r='2'/%3E%3C/svg%3E") center/16px no-repeat;-webkit-appearance:none;appearance:none;cursor:pointer;font-size:16px}
+.ux-v2 .gh-food-act select option{color:#172420}
+.ux-v2 .gh-list{margin-top:16px}
+.ux-v2 .gh-list-h{font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.gh-list .gh-food.ux-hide{display:none}
+.gh-list.ux-all .gh-food.ux-hide{display:flex}
+.ux-showall{border:none;background:none;color:inherit;font:inherit;font-size:13.5px;font-weight:600;padding:10px 0 4px;cursor:pointer;opacity:.8;text-decoration:underline;text-underline-offset:3px}
+.ux-v2 .gh-start{font-size:12.5px;color:var(--ux-muted);margin-top:8px;line-height:1.5}
+/* Leerzustände */
+.ux-empty{display:flex;flex-direction:column;align-items:flex-start;gap:6px;background:var(--ux-fill);border-radius:16px;padding:16px}
+.ux-empty .ico{width:22px;height:22px;opacity:.6}
+.ux-empty b{font-size:15px}
+.ux-empty span{font-size:13px;color:var(--ux-muted);line-height:1.5}
+/* Nicht mehr genutztes Schnellmenü */
+.qa-sheet,.qa-backdrop{display:none!important}
+/* Seitenköpfe */
+.ux-v2 .oi-page-head h2{letter-spacing:-.02em}
+.ux-v2 .oi-page-head p{color:var(--ux-muted)}
+/* Schnellsuche: Namen groß beginnen */
+.ux-v2 .fs-row-title::first-letter{text-transform:uppercase}
+/* Skalen-Leerzustand */
+.ux-v2 .range-value.oi-open .range-value-label{font-size:11.5px;opacity:.7}
+/* Gefahr-Buttons dezenter */
+.ux-v2 .btn-danger,.ux-v2 button[onclick*="clearAll"],.ux-v2 button[onclick*="clearToday"]{background:transparent!important;border:1px solid rgba(181,70,47,.35)!important;color:#B5462F!important}
+/* Bewegung reduzieren */
+@media (prefers-reduced-motion:reduce){.ux-v2 *{transition:none!important;animation:none!important}}
+
+.gs-line:empty{display:none}
+/* QC-Korrekturen: Tap-Ziele & Überläufe */
+.ux-v2 .ux-col-head{min-height:36px;display:flex;align-items:center}
+.ux-v2 .tm-seg button{min-height:34px;padding:6px 12px}
+.ux-v2 .fs-more{padding:8px 4px;min-height:36px}
+.ux-v2 .gh-link{padding:4px 0;display:inline-block}
+.ux-v2 #reportFrom,.ux-v2 #reportTo{width:100%;min-width:0;box-sizing:border-box}
+.ux-v2 #reportFrom,.ux-v2 #reportTo{max-width:100%}
+.ux-v2 :has(>div>#reportFrom){display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.jm-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.jm-nav{display:flex;align-items:center;gap:6px}.jm-today{border:1px solid var(--ux-line-strong,rgba(25,61,53,.18));background:transparent;color:inherit;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:34px}
+#jmDetail #calDayDetail{margin-top:14px;padding-top:14px;border-top:1px solid var(--ux-line,rgba(25,61,53,.1))}
+.jm-dhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.jm-dhead b{font-size:15px}
+.jm-open{border:none;background:var(--oi-forest,#193D35);color:var(--oi-lime,#D5EF8B);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:34px}
+.fp-cell.sel{outline:2px solid var(--oi-forest,#193D35);outline-offset:2px;border-radius:12px}
+@media (prefers-color-scheme:dark){.fp-cell.sel{outline-color:var(--oi-lime,#D5EF8B)}}
+.jm-list{display:flex;flex-direction:column}
+.jm-row{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:start;padding:9px 0;border-top:1px solid var(--ux-line,rgba(25,61,53,.1))}
+.jm-t{font-size:12.5px;font-variant-numeric:tabular-nums;opacity:.6;padding-top:2px}
+.jm-m{display:flex;flex-direction:column;min-width:0}.jm-m small{font-size:11.5px;opacity:.6}
+.jm-m span{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+.jm-m em{font-style:normal;font-size:12.5px;opacity:.7;margin-top:2px}
+.jm-m img{width:100%;max-width:220px;border-radius:12px;margin-top:6px;display:none}.jm-row.open .jm-m img{display:block}
+.jm-sub{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.55;margin:14px 0 2px}
+.jm-note{font-size:13.5px;line-height:1.5;padding-top:6px}
+.jm-k{font-weight:600;font-size:14px;text-align:right;display:flex;flex-direction:column;line-height:1.1}.jm-k small{font-size:10px;font-weight:400;opacity:.6}
+.jm-none{font-size:13px;opacity:.6;margin:4px 0}
+.hd-quote{display:block;font-size:13.5px;font-weight:400;letter-spacing:0;line-height:1.35;margin-top:4px;color:var(--ux-muted,rgba(23,36,32,.62));max-width:36ch;animation:hdq .6s ease both}@keyframes hdq{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+/* Journal-Kalender: klare Tagessymbole statt Fingerprint-Formen */
+#fpJournal .fp-grid{gap:4px 2px}
+.jm-day{display:flex;align-items:center;justify-content:center;background:none;border:none;padding:0;cursor:pointer;color:inherit;aspect-ratio:1;width:100%;max-width:48px;justify-self:center;border-radius:50%}
+.jm-day svg{width:100%;height:100%;display:block}
+.jm-day text{font-size:13px;font-weight:600;fill:currentColor;font-variant-numeric:tabular-nums}
+.jm-day.future text{opacity:.3;font-weight:500}
+.jm-fill{fill:transparent}.jm-fill.g{fill:#D7EBC0}.jm-fill.m{fill:#F4E3B5}.jm-fill.b{fill:#F6CFC4}.jm-fill.h{fill:#CFDCEB}.jm-fill.none{fill:rgba(25,61,53,.05)}
+.jm-track{fill:none;stroke:rgba(25,61,53,.08);stroke-width:2.5}
+.jm-arc{fill:none;stroke:var(--oi-forest,#193D35);stroke-width:2.5;stroke-linecap:round}
+.jm-day.today text{fill:var(--oi-forest,#193D35);font-weight:800}
+.jm-day.today .jm-track{stroke:var(--oi-lime,#D5EF8B);stroke-width:3}
+.jm-day.sel{outline:2px solid var(--oi-forest,#193D35);outline-offset:1px}
+@media (hover:hover){.jm-day:hover .jm-fill{filter:brightness(.97)}}
+.jm-legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:11.5px;opacity:.75;margin-top:10px}
+.jm-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.jm-legend .g{background:#D7EBC0}.jm-legend .m{background:#F4E3B5}.jm-legend .b{background:#F6CFC4}.jm-legend .h{background:#CFDCEB}.jm-legend .r{background:none;border:2px solid var(--oi-forest,#193D35)}
+@media (prefers-color-scheme:dark){.jm-fill.g{fill:#3C5A35}.jm-fill.m{fill:#5E5230}.jm-fill.b{fill:#6A3B31}.jm-fill.h{fill:#33465C}.jm-fill.none{fill:rgba(255,255,255,.05)}.jm-track{stroke:rgba(255,255,255,.1)}.jm-arc{stroke:var(--oi-lime,#D5EF8B)}.jm-day.sel{outline-color:var(--oi-lime,#D5EF8B)}}
 </style>
 </head>
 <body>
@@ -1593,7 +1743,7 @@ body.core-mode #hiddenToggleCardsZone{display:none!important}
   <!-- BUDENOFALK (ein-/ausblendbar per Schieberegler, bleibt an folgenden Tagen aktiv) -->
   <div class="card toggle-card" id="budenofalkCard">
     <div class="toggle-card-header">
-      <div class="card-title" style="color:#7b4b1f;margin-bottom:0">💊 Budenofalk</div>
+      <div class="card-title" style="color:#7b4b1f;margin-bottom:0">💊 Kortison · Budenofalk</div>
       <label class="switch">
         <input type="checkbox" id="budenofalkToggle" onchange="toggleBudenofalkField(this)">
         <span class="switch-slider"></span>
@@ -1864,8 +2014,8 @@ body.core-mode #hiddenToggleCardsZone{display:none!important}
     </div>
   </div>
 
-  <!-- KALENDER -->
-  <div class="card" style="margin-top:12px">
+  <!-- KALENDER (in die Monatsansicht oben integriert) -->
+  <div class="card ux-hidden" id="calLegacyCard" style="margin-top:12px">
     <div class="card-title">📅 Kalender</div>
     <div class="cal-nav">
       <button class="cal-nav-btn" onclick="calShiftMonth(-1)">‹</button>
@@ -2698,6 +2848,7 @@ window.onload=async function(){
   oiInitHeuteLayout();
   bulkBuildProfile();
   coreBuild(); coreApply(); { const _rdC=renderDay; renderDay=function(){ const r=_rdC.apply(this,arguments); try{ coreRenderExtras(); }catch(e){} return r; }; }
+  setTimeout(uxInit,0);
   tmBuild(); { const _ss=showScreen; showScreen=function(n){ const r=_ss.apply(this,arguments); if(n==='insights') try{ tmRender(); }catch(e){ console.warn(e); } return r; }; }
   { const _rt2=renderToday; renderToday=function(){ const r=_rt2.apply(this,arguments); ghRenderMeals(); return r; }; ghRenderMeals(); }
   renderHeaderDate();
@@ -4198,7 +4349,7 @@ async function compressImageToDataUrl(file,maxW=900,quality=0.72){
 async function callFoodVisionAPI(base64){
   const key=getAiKey();
   if(!key) throw new Error('NO_KEY');
-  const systemPrompt=`Du bist ein sporternährungswissenschaftlich versierter Ernährungsassistent in der Tracking-App eines Langstrecken-Piloten, der für einen Bergmarathon trainiert und zusätzlich Krafttraining macht. Er hat Zöliakie (strikt glutenfrei nötig, bereits Spurenkontamination relevant) und funktionelle Darmbeschwerden mit Low-FODMAP-Ernährung.
+  const systemPrompt=`Du bist ein sporternährungswissenschaftlich versierter Ernährungsassistent in der Tracking-App eines Langstrecken-Piloten, der mit Krafttraining Muskeln aufbauen will und zusätzlich Krafttraining macht. Er hat Zöliakie (strikt glutenfrei nötig, bereits Spurenkontamination relevant) und funktionelle Darmbeschwerden mit Low-FODMAP-Ernährung.
 ${getZieleContextText()}Analysiere das Foto der Mahlzeit. Zerlege die Mahlzeit in ihre einzelnen Lebensmittel/Komponenten und schätze für JEDES einzeln die Menge sowie Makronährstoffe (kcal, Protein, Kohlenhydrate, Fett, Ballaststoffe); ergänze wo sinnvoll erkennbar 1-2 relevante Mikronährstoffe (z.B. Eisen, Calcium, Vitamin C, Natrium) als grobe Schätzung. Nutze die Websuche, um deine Einschätzung an aktueller sporternährungswissenschaftlicher und gastroenterologischer Evidenz zu verankern (z.B. Protein-/Kohlenhydratbedarf rund ums Training, Gluten-Kreuzkontamination, FODMAP-Gehalt typischer Zutaten).
 WICHTIG — Kürze hat oberste Priorität: Jedes Textfeld MAXIMAL 1 kurzer Satz, teils nur ein paar Worte. Keine Einleitungsfloskeln, keine Wiederholungen, keine Allgemeinplätze. Nutzer will in 2 Sekunden erfassen können, was zählt — nicht lesen, sondern überfliegen.
 Antworte AUSSCHLIESSLICH mit einem JSON-Objekt, kein Markdown, kein Text davor/danach, exakt in diesem Format:
@@ -4214,7 +4365,7 @@ Wichtig: "kalorien_geschaetzt","protein_g","kh_g","fett_g" müssen die Summe der
       'anthropic-dangerous-direct-browser-access':'true'
     },
     body:JSON.stringify({
-      model:'claude-sonnet-5',
+      model:'claude-sonnet-5-5',
       max_tokens:3500,
       system:systemPrompt,
       tools:[{type:'web_search_20250305',name:'web_search'}],
@@ -4371,7 +4522,7 @@ async function analyzeFoodPhoto(){
 // ══════════════════════════════════════════════════════════════════════════
 //  FOTO-LOG — schnellste Eingabe: 1 Tap → Foto → Auto-Analyse → Auto-Save
 // ══════════════════════════════════════════════════════════════════════════
-async function quickPhotoCapture(evt){
+async function quickPhotoCaptureLegacy(evt){
   const file=evt.target.files&&evt.target.files[0];
   evt.target.value='';
   if(!file) return;
@@ -4441,7 +4592,7 @@ async function callTextAnalysisAPI(userText,maxTokens=1200){
       'anthropic-dangerous-direct-browser-access':'true'
     },
     body:JSON.stringify({
-      model:'claude-sonnet-5',
+      model:'claude-sonnet-5-5',
       max_tokens:Math.max(maxTokens,3000),
       tools:[{type:'web_search_20250305',name:'web_search'}],
       messages:[{role:'user',content:userText}]
@@ -4815,7 +4966,7 @@ async function generateRecipeSuggestions(){
   const mealType=hour<10?'Frühstück':hour<14?'Mittagessen':hour<18?'Snack':'Abendessen';
   try{
     const parsed=await callTextAnalysisAPI(
-`Erstelle 2 kurze, alltagstaugliche Rezeptvorschläge für ein ${mealType} für einen Langstrecken-Piloten mit Zöliakie (strikt glutenfrei) und Low-FODMAP-Ernährung, der für einen Bergmarathon trainiert. Bisher heute konsumiert: ca. ${Math.round(consumed.kcal)} kcal, ${Math.round(consumed.p)}g Protein, ${Math.round(consumed.kh)}g KH, ${Math.round(consumed.f)}g Fett — berücksichtige das (z.B. mehr Protein, falls bisher wenig). Nutze die Websuche für aktuelle sporternährungswissenschaftliche Fundierung. Maximale Kürze: keine Floskeln, direkt auf den Punkt.
+`Erstelle 2 kurze, alltagstaugliche Rezeptvorschläge für ein ${mealType} für einen Langstrecken-Piloten mit Zöliakie (strikt glutenfrei) und Low-FODMAP-Ernährung, der mit Krafttraining Muskeln aufbauen will. Bisher heute konsumiert: ca. ${Math.round(consumed.kcal)} kcal, ${Math.round(consumed.p)}g Protein, ${Math.round(consumed.kh)}g KH, ${Math.round(consumed.f)}g Fett — berücksichtige das (z.B. mehr Protein, falls bisher wenig). Nutze die Websuche für aktuelle sporternährungswissenschaftliche Fundierung. Maximale Kürze: keine Floskeln, direkt auf den Punkt.
 ${getZieleContextText()}Antworte AUSSCHLIESSLICH mit JSON: {"vorschlaege":[{"titel":"max. 4-5 Worte","beschreibung":"max. 1 kurzer Satz","zutaten":["...","..."],"zubereitung":"max. 2 kurze Schritte in einem String, telegrammartig","kalorien":Zahl,"protein_g":Zahl,"kh_g":Zahl,"fett_g":Zahl}]}`,1500
     );
     renderRecipeSuggestions(parsed.vorschlaege||[]);
@@ -4910,7 +5061,7 @@ async function analyzeNutrientTargets(){
     const carbInfo=calculateCarbTarget();
     const carbLine=carbInfo?`- Carbs (Kohlenhydrate): ≈ ${carbInfo.grams} g, täglich (individuell berechnet: ${carbInfo.perKg} g/kg, Modus "${carbInfo.phase}")`:null;
     const parsed=await callTextAnalysisAPI(
-`Du bist Ernährungsberater für einen Langstrecken-Piloten mit Zöliakie (glutenfrei) und Low-FODMAP-Diät, der für einen Bergmarathon trainiert. Schätze anhand der folgenden Angaben realistisch, wie gut er heute (${dateKey}) seine Ernährungsziele erreicht. Gib IMMER eine plausible Schätzung ab, auch ohne exakte Grammangaben — schätze anhand der beschriebenen Lebensmittel und üblichen Portionsgrößen. Maximale Kürze in allen Textfeldern — keine Floskeln, direkt auf den Punkt, in Sekunden überfliegbar.
+`Du bist Ernährungsberater für einen Langstrecken-Piloten mit Zöliakie (glutenfrei) und Low-FODMAP-Diät, der mit Krafttraining Muskeln aufbauen will. Schätze anhand der folgenden Angaben realistisch, wie gut er heute (${dateKey}) seine Ernährungsziele erreicht. Gib IMMER eine plausible Schätzung ab, auch ohne exakte Grammangaben — schätze anhand der beschriebenen Lebensmittel und üblichen Portionsgrößen. Maximale Kürze in allen Textfeldern — keine Floskeln, direkt auf den Punkt, in Sekunden überfliegbar.
 ${getZieleContextText()}
 Körpergewicht: ${weight?weight+' kg':'unbekannt, nimm 80 kg an'}
 Trainingsdauer heute: ${trainingMin} Min.
@@ -5330,7 +5481,7 @@ async function generateShoppingList(){
   }
   try{
     const parsed=await callTextAnalysisAPI(
-`Erstelle eine übersichtliche Einkaufsliste für einen Langstrecken-Piloten mit Zöliakie (strikt glutenfrei) und Low-FODMAP-Ernährung, der für einen Bergmarathon trainiert. Grundlage sind diese Lebensmittel, die er nachweislich gut verträgt (aus bisherigen Mahlzeiten-Analysen mit niedrigem Gluten- und FODMAP-Risiko): ${foodList.join(', ')}. Ergänze sinnvoll passende glutenfreie/Low-FODMAP-Grundnahrungsmittel und Sportnahrung dazu, aber der Fokus soll klar auf den bewährten, bereits vertragenen Lebensmitteln liegen — keine riskanten Neuvorschläge. Kategorisiere sinnvoll (z.B. Obst & Gemüse, Getreide & Backwaren, Protein, Milchalternativen, Sportnahrung/Sonstiges). Artikelnamen kurz halten (max. 2-3 Worte je Artikel), keine Erklärungen.
+`Erstelle eine übersichtliche Einkaufsliste für einen Langstrecken-Piloten mit Zöliakie (strikt glutenfrei) und Low-FODMAP-Ernährung, der mit Krafttraining Muskeln aufbauen will. Grundlage sind diese Lebensmittel, die er nachweislich gut verträgt (aus bisherigen Mahlzeiten-Analysen mit niedrigem Gluten- und FODMAP-Risiko): ${foodList.join(', ')}. Ergänze sinnvoll passende glutenfreie/Low-FODMAP-Grundnahrungsmittel und Sportnahrung dazu, aber der Fokus soll klar auf den bewährten, bereits vertragenen Lebensmitteln liegen — keine riskanten Neuvorschläge. Kategorisiere sinnvoll (z.B. Obst & Gemüse, Getreide & Backwaren, Protein, Milchalternativen, Sportnahrung/Sonstiges). Artikelnamen kurz halten (max. 2-3 Worte je Artikel), keine Erklärungen.
 ${getZieleContextText()}Antworte AUSSCHLIESSLICH mit JSON: {"kategorien":[{"name":"...","artikel":["...","..."]}]}`,1500
     );
     renderShoppingList(parsed.kategorien||[]);
@@ -5825,7 +5976,7 @@ async function runDailyAnalysis(){
 
   try{
     const parsed=await callTextAnalysisAPI(
-`Analysiere ${periodLabel} eines Langstrecken-Piloten, der für einen Bergmarathon und Krafttraining trainiert, mit Zöliakie (strikt glutenfrei) und funktionellen Darmbeschwerden (Low-FODMAP-Ernährung). Bewerte anhand der folgenden strukturierten Tracking-Daten (JSON) die Gesamtqualität, erkennbare Muster, Zusammenhang mit gemeldeten Symptomen und den Fit zum Trainingsziel. Gib 1-3 konkrete, umsetzbare Empfehlungen. Nutze wenn hilfreich die Websuche für aktuelle Evidenz. Für jedes Hauptfeld gibst du ZWEI Versionen: eine extrem knappe (max. 1 Satz, stichpunktartig, für Überfliegen) und eine "_detail"-Version (2-3 Sätze mit Begründung/Kontext, nur falls es wirklich mehr zu sagen gibt, sonst leerer String).
+`Analysiere ${periodLabel} eines Langstrecken-Piloten, der mit Krafttraining Muskeln aufbauen will, mit Zöliakie (strikt glutenfrei) und funktionellen Darmbeschwerden (Low-FODMAP-Ernährung). Bewerte anhand der folgenden strukturierten Tracking-Daten (JSON) die Gesamtqualität, erkennbare Muster, Zusammenhang mit gemeldeten Symptomen und den Fit zum Trainingsziel. Gib 1-3 konkrete, umsetzbare Empfehlungen. Nutze wenn hilfreich die Websuche für aktuelle Evidenz. Für jedes Hauptfeld gibst du ZWEI Versionen: eine extrem knappe (max. 1 Satz, stichpunktartig, für Überfliegen) und eine "_detail"-Version (2-3 Sätze mit Begründung/Kontext, nur falls es wirklich mehr zu sagen gibt, sonst leerer String).
 ${getZieleContextText()}Antworte AUSSCHLIESSLICH mit JSON: {"gesamtbewertung":"max. 1 kurzer Satz","gesamtbewertung_detail":"2-3 Sätze Begründung, oder leerer String","muster":"max. 1 kurzer Satz oder leerer String","muster_detail":"2-3 Sätze, oder leerer String","sportziel_tagesfazit":"max. 1 kurzer Satz","sportziel_tagesfazit_detail":"2-3 Sätze, oder leerer String","empfehlungen":["max. 5-6 Worte","max. 5-6 Worte"],"empfehlungen_detail":"2-3 Sätze Begründung zu den Empfehlungen, oder leerer String"}
 
 Trackingdaten: ${JSON.stringify(summary)}`
@@ -5939,7 +6090,7 @@ async function analyzeTextEntry(id){
   if(btn){ btn.disabled=true; btn.textContent='🤖 Schätze Nährwerte…'; }
   try{
     const parsed=await callTextAnalysisAPI(
-`Du bist ein sporternährungswissenschaftlich versierter Ernährungsassistent in der Tracking-App eines Langstrecken-Piloten, der für einen Bergmarathon trainiert und zusätzlich Krafttraining macht. Er hat Zöliakie (strikt glutenfrei nötig, bereits Spurenkontamination relevant) und funktionelle Darmbeschwerden mit Low-FODMAP-Ernährung.
+`Du bist ein sporternährungswissenschaftlich versierter Ernährungsassistent in der Tracking-App eines Langstrecken-Piloten, der mit Krafttraining Muskeln aufbauen will und zusätzlich Krafttraining macht. Er hat Zöliakie (strikt glutenfrei nötig, bereits Spurenkontamination relevant) und funktionelle Darmbeschwerden mit Low-FODMAP-Ernährung.
 ${getZieleContextText()}Analysiere folgende, als Text beschriebene Mahlzeit (kein Foto vorhanden — schätze Mengen realistisch anhand der Beschreibung und üblicher Portionsgrößen): "${entry.food}"${entry.drink?` · Getränk: "${entry.drink}"`:''}
 Zerlege die Mahlzeit in ihre einzelnen Lebensmittel/Komponenten und schätze für JEDES einzeln die Menge sowie Makronährstoffe (kcal, Protein, Kohlenhydrate, Fett, Ballaststoffe); ergänze wo sinnvoll erkennbar 1-2 relevante Mikronährstoffe als grobe Schätzung. Nutze die Websuche für aktuelle sporternährungswissenschaftliche/gastroenterologische Evidenz. Maximale Kürze in allen Textfeldern — keine Floskeln, direkt auf den Punkt.
 Antworte AUSSCHLIESSLICH mit einem JSON-Objekt, kein Markdown, kein Text davor/danach, exakt in diesem Format:
@@ -6032,10 +6183,13 @@ function deleteEntry(id){
 function renderWeek(){
   const today=swissTodayAsLocalDate(),allEntries=db.entries||[];
   let total=0,active=0;
+  // Tage des im Kalender gewählten Monats (neueste zuerst; im laufenden Monat bis heute)
+  const y=calViewDate.getFullYear(), mo=calViewDate.getMonth(), dim=new Date(y,mo+1,0).getDate();
+  const withData=new Set([...allEntries.map(e=>e.date),...Object.keys(db.dayData||{}).filter(k=>Object.keys(db.dayData[k]||{}).some(f=>f!=='stuhlgang'||(db.dayData[k].stuhlgang||[]).length))]);
   const days=[];
-  for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(today.getDate()-i);days.push(d);}
+  for(let dd=dim;dd>=1;dd--){ const d=new Date(y,mo,dd,12); const k=dateKeyFromDate(d); if(k>todayKey()) continue; if(withData.has(k)||k===todayKey()) days.push(d); }
   const html=days.map(d=>{
-    const key=d.toISOString().slice(0,10);
+    const key=dateKeyFromDate(d);
     const de=allEntries.filter(e=>e.date===key).sort((a,b)=>a.time.localeCompare(b.time));
     const dd=db.dayData?.[key]||{};
     const isToday=key===todayKey();
@@ -6064,9 +6218,11 @@ function renderWeek(){
       <div class="week-day-body ${isToday?'open':''}">${metaHTML}${eHTML}</div>
     </div>`;
   }).join('');
-  document.getElementById('weekView').innerHTML=html;
+  document.getElementById('weekView').innerHTML=html||`<div class="ux-empty">${oiIcon('note')}<b>Keine Einträge im ${MONTH_NAMES[mo]}</b><span>Wähle oben einen anderen Monat.</span></div>`;
   document.getElementById('weekTotal').textContent=total;
   document.getElementById('weekDays').textContent=active;
+  const st=document.getElementById('weekTotal'); const card=st&&st.closest('.card'); const tt=card&&card.querySelector('.card-title');
+  if(tt){ const ic=tt.querySelector('svg'); tt.textContent=' '+MONTH_NAMES[mo]+' '+y; if(ic) tt.prepend(ic); }
 }
 function toggleDay(h){h.nextElementSibling.classList.toggle('open');}
 
@@ -6106,10 +6262,11 @@ function renderCalendar(){
 }
 
 function calShiftMonth(delta){
-  calViewDate.setMonth(calViewDate.getMonth()+delta);
+  calViewDate=new Date(calViewDate.getFullYear(),calViewDate.getMonth()+delta,1);
   calSelectedDate=null;
   document.getElementById('calDayDetail').style.display='none';
   renderCalendar();
+  try{ renderFingerprintJournal(); renderWeek(); }catch(e){ console.warn(e); }
 }
 
 function calSelectDay(dateStr){
@@ -6130,8 +6287,12 @@ function calSelectDay(dateStr){
   const caff=(db.caffeine||{})[dateStr];
   if(caff&&(caff.kaffee||caff.espresso)) chips.push(`☕ ${caff.kaffee||0}${caff.milch?' 🥛':''} · 🍵 ${caff.espresso||0}`);
   const metaHTML=chips.length?`<div class="day-meta-row">${chips.map(c=>`<span class="day-meta-chip">${c}</span>`).join('')}</div>`:'';
-  const eHTML=entries.length?entries.map(e=>entryHTML(e)).join(''):'<p style="color:var(--gray-dark);font-size:12px;padding:3px 0">Keine Mahlzeiten</p>';
-  box.innerHTML=`<div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:8px">${formatDate(new Date(dateStr+'T00:00:00'))}</div>${metaHTML}${eHTML}`;
+  const eHTML=entries.length?`<div class="jm-list">${entries.map(e=>{ const m=typeof ghEntryMacros==='function'?ghEntryMacros(e):{known:false}; const txt=(e.food||e.drink||'').replace(/,\s*$/,''); return `<div class="jm-row" onclick="this.classList.toggle('open')"><span class="jm-t">${escHtml(e.time||'')}</span><div class="jm-m"><small>${escHtml(e.type||'')}</small><span>${escHtml(txt)}</span>${e.drink&&e.food?`<em>${escHtml(e.drink)}</em>`:''}${e.note?`<em>${escHtml(e.note)}</em>`:''}${e.photo?`<img src="${e.photo}" alt="" loading="lazy">`:''}</div><span class="jm-k">${m.known?Math.round(m.kcal)+'<small>kcal</small>':''}</span></div>`; }).join('')}</div>`:'<p class="jm-none">Keine Mahlzeiten erfasst</p>';
+  const stools=(dd.stuhlgang||[]).slice().sort((a,b)=>String(a.time).localeCompare(String(b.time)));
+  const stHTML=stools.length?`<div class="jm-sub">Stuhlgang</div><div class="jm-list">${stools.map(st=>`<div class="jm-row"><span class="jm-t">${escHtml(st.time||'')}</span><div class="jm-m"><span>${escHtml(stoolLabelFor(dateStr,st.skala))}</span>${(st.blaehbauch>1||st.blaehungen>1)?`<em>${st.blaehbauch>1?'Blähbauch: '+sevLabels[st.blaehbauch]:''}${st.blaehbauch>1&&st.blaehungen>1?' · ':''}${st.blaehungen>1?'Blähungen: '+sevLabels[st.blaehungen]:''}</em>`:''}</div><span></span></div>`).join('')}</div>`:'';
+  const note=((db.notizen||{})[dateStr]||'').trim();
+  const noteHTML=note?`<div class="jm-sub">Notiz</div><div class="jm-note">${escHtml(note).replace(/\n/g,'<br>')}</div>`:'';
+  box.innerHTML=`<div class="jm-dhead"><b>${formatDate(new Date(dateStr+'T00:00:00'))}</b><button type="button" class="jm-open" onclick="oiOpenDay('${dateStr}')">Tag öffnen</button></div>${metaHTML}<div class="jm-sub">Mahlzeiten</div>${eHTML}${stHTML}${noteHTML}`;
 }
 
 // ── GUTTY MASKOTTCHEN — Streak-Motivation ─────────────────────────────
@@ -6266,7 +6427,7 @@ async function callGuttyChatAPI(userText){
       'anthropic-dangerous-direct-browser-access':'true'
     },
     body:JSON.stringify({
-      model:'claude-sonnet-5',
+      model:'claude-sonnet-5-5',
       max_tokens:2000,
       tools:[{type:'web_search_20250305',name:'web_search'}],
       messages:[{role:'user',content:userText}]
@@ -6309,7 +6470,7 @@ async function sendGuttyChat(){
   };
   try{
     const raw=await callGuttyChatAPI(
-`Du bist Gutty, ein knuffiges, warmherziges, motivierendes Maskottchen in einer Ernährungs-App für einen Langstrecken-Piloten mit Zöliakie (strikt glutenfrei) und Low-FODMAP-Ernährung, der für einen Bergmarathon trainiert. Antworte MAXIMAL 1-2 kurze Sätze, herzlich und in Du-Form — wie ein liebevoller Begleiter, nicht wie ein klinischer Assistent. Keine Floskeln, direkt auf den Punkt. Nutze die Websuche, wenn es um Ernährungs- oder Sportfragen geht, für fundierte Antworten. Antworte als reiner Text, kein JSON, kein Markdown.
+`Du bist Gutty, ein knuffiges, warmherziges, motivierendes Maskottchen in einer Ernährungs-App für einen Langstrecken-Piloten mit Zöliakie (strikt glutenfrei) und Low-FODMAP-Ernährung, der mit Krafttraining Muskeln aufbauen will. Antworte MAXIMAL 1-2 kurze Sätze, herzlich und in Du-Form — wie ein liebevoller Begleiter, nicht wie ein klinischer Assistent. Keine Floskeln, direkt auf den Punkt. Nutze die Websuche, wenn es um Ernährungs- oder Sportfragen geht, für fundierte Antworten. Antworte als reiner Text, kein JSON, kein Markdown.
 ${getZieleContextText()}Kontext zum heutigen Tag: ${JSON.stringify(context)}
 Frage: "${q}"`
     );
@@ -6347,7 +6508,7 @@ async function sendReportChatMessage(){
   const history=(db.reportChat||[]).slice(0,-2).slice(-6).map(m=>`${m.role==='user'?'Nutzer':'Du'}: ${m.text}`).join('\n');
   try{
     const raw=await callGuttyChatAPI(
-`Du bist ein sporternährungswissenschaftlich versierter, direkter Ernährungsberater für einen Langstrecken-Piloten mit Zöliakie (strikt glutenfrei) und Low-FODMAP-Ernährung, der für einen Bergmarathon trainiert. Der Nutzer stellt Rückfragen zu seinem bereits erstellten Bericht über den Zeitraum ${from} bis ${to}. Dein Ziel: gemeinsam mit ihm herausfinden, wie er seine Ernährung optimieren kann, damit sein Stuhlgang gut ist und seine Energie hoch ist. Antworte MAXIMAL 2-3 kurze Sätze, konkret und direkt auf die Daten bezogen, keine Floskeln. Nutze die Websuche bei Bedarf für fundierte Antworten.
+`Du bist ein sporternährungswissenschaftlich versierter, direkter Ernährungsberater für einen Langstrecken-Piloten mit Zöliakie (strikt glutenfrei) und Low-FODMAP-Ernährung, der mit Krafttraining Muskeln aufbauen will. Der Nutzer stellt Rückfragen zu seinem bereits erstellten Bericht über den Zeitraum ${from} bis ${to}. Dein Ziel: gemeinsam mit ihm herausfinden, wie er seine Ernährung optimieren kann, damit sein Stuhlgang gut ist und seine Energie hoch ist. Antworte MAXIMAL 2-3 kurze Sätze, konkret und direkt auf die Daten bezogen, keine Floskeln. Nutze die Websuche bei Bedarf für fundierte Antworten.
 ${getZieleContextText()}Trackingdaten des Zeitraums (JSON): ${JSON.stringify(payload)}
 ${history?'Bisheriger Chatverlauf:\n'+history+'\n':''}Frage: "${q}"`
     );
@@ -6416,7 +6577,7 @@ async function generateReport(){
 
   try{
     const parsed=await callTextAnalysisAPI(
-`Erstelle einen strukturierten Ernährungs- und Gesundheitsbericht für einen Langstrecken-Piloten, der für einen Bergmarathon und Krafttraining trainiert, mit Zöliakie (strikt glutenfrei) und funktionellen Darmbeschwerden (Low-FODMAP-Ernährung). Grundlage sind die folgenden Tracking-Daten (JSON) für den Zeitraum ${from} bis ${to}. Nutze die Websuche, um Einschätzungen an aktueller sporternährungswissenschaftlicher und gastroenterologischer Evidenz zu verankern. Für jedes Hauptfeld gibst du ZWEI Versionen: eine extrem knappe Hauptversion (max. 1 Satz, stichpunktartig) und eine "_detail"-Version (2-4 Sätze mit mehr Kontext/Begründung/konkreten Beispielen aus den Daten, nur wenn es wirklich mehr zu sagen gibt, sonst leerer String).
+`Erstelle einen strukturierten Ernährungs- und Gesundheitsbericht für einen Langstrecken-Piloten, der mit Krafttraining Muskeln aufbauen will, mit Zöliakie (strikt glutenfrei) und funktionellen Darmbeschwerden (Low-FODMAP-Ernährung). Grundlage sind die folgenden Tracking-Daten (JSON) für den Zeitraum ${from} bis ${to}. Nutze die Websuche, um Einschätzungen an aktueller sporternährungswissenschaftlicher und gastroenterologischer Evidenz zu verankern. Für jedes Hauptfeld gibst du ZWEI Versionen: eine extrem knappe Hauptversion (max. 1 Satz, stichpunktartig) und eine "_detail"-Version (2-4 Sätze mit mehr Kontext/Begründung/konkreten Beispielen aus den Daten, nur wenn es wirklich mehr zu sagen gibt, sonst leerer String).
 ${getZieleContextText()}Antworte AUSSCHLIESSLICH mit JSON: {"uebersicht":"max. 1 Satz Gesamteinordnung","uebersicht_detail":"2-4 Sätze, oder leerer String","ernaehrungsmuster":"max. 1 Satz zu Mustern","ernaehrungsmuster_detail":"2-4 Sätze, oder leerer String","gluten_fodmap_vorkommnisse":"max. 1 Satz","gluten_fodmap_vorkommnisse_detail":"2-4 Sätze, oder leerer String","symptom_korrelation":"max. 1 Satz, falls erkennbar, sonst 'Keine klaren Zusammenhänge erkennbar'","symptom_korrelation_detail":"2-4 Sätze, oder leerer String","schlaf_stress_trend":"max. 1 Satz","schlaf_stress_trend_detail":"2-4 Sätze, oder leerer String","sportziel_fazit":"max. 1 Satz","sportziel_fazit_detail":"2-4 Sätze, oder leerer String","ziele_fortschritt":"max. 1 Satz, oder leerer String falls keine Ziele hinterlegt sind","ziele_fortschritt_detail":"2-4 Sätze, oder leerer String","empfehlungen":["max. 5-6 Worte","max. 5-6 Worte","max. 5-6 Worte"],"empfehlungen_detail":"2-4 Sätze Begründung zu den Empfehlungen, oder leerer String"}
 
 Trackingdaten: ${JSON.stringify(payload)}`, 2200
@@ -6693,6 +6854,7 @@ function usualMealCombos(type,limit=3){
   const now=Date.now(), today=new Date().getDay(), groups={};
   (db.entries||[]).forEach(e=>{
     if(e.type!==type||!e.date) return;
+    if(/\b(selbe[sn]?|dasselbe|das selbe|wie (gestern|mittags|lunch|heute))\b/i.test(e.food||'')) return;
     const items=entryFoodItems(e);
     if(!items.length&&!e.drink) return;
     const key=items.map(it=>foodLibKey(it.name)).sort().join('|')+'#'+foodLibKey(e.drink);
@@ -7309,8 +7471,31 @@ function oiGreeting(){
   const g=h<5?'Gute Nacht':h<11?'Guten Morgen':h<17?'Guten Tag':h<23?'Guten Abend':'Gute Nacht';
   const name=((db.profile&&db.profile.name)||'').trim().split(/\s+/)[0];
   const el=document.getElementById('headerTitle');
-  if(el) el.innerHTML=`<span class="hd-kicker">GutHealth</span>${escHtml(g)}${name?', '+escHtml(name):''}`;
+  if(el) el.innerHTML=`<span class="hd-kicker">GutHealth</span>${escHtml(g)}${name?', '+escHtml(name):''}<span class="hd-quote">${escHtml(oiQuote())}</span>`;
 }
+// Kurze positive Sprüche – bei jedem Öffnen ein neuer, nie zweimal hintereinander derselbe
+const OI_QUOTES=[
+  'Jeder gute Tag beginnt mit einer kleinen guten Entscheidung.','Dein Bauch merkt sich, wie gut du für ihn sorgst.','Fortschritt ist leise – aber er passiert.',
+  'Heute zählt nicht perfekt, sondern ein bisschen besser.','Kleine Gewohnheiten, große Wirkung.','Du baust gerade etwas Starkes auf – innen wie außen.',
+  'Geduld ist auch eine Form von Stärke.','Ein ruhiger Bauch beginnt mit einem ruhigen Kopf.','Jede Mahlzeit ist eine neue Chance.',
+  'Was du heute misst, kannst du morgen verbessern.','Gut geschlafen ist halb geheilt.','Du musst nicht alles schaffen – nur das Nächste.',
+  'Stärke wächst in den Pausen.','Dein Körper arbeitet für dich. Arbeite mit ihm.','Rückschläge sind Daten, keine Niederlagen.',
+  'Ein Glas Wasser ist ein kleiner Sieg.','Heute ist ein guter Tag, um gut zu dir zu sein.','Beständigkeit schlägt Intensität.',
+  'Auch kleine Schritte bringen dich ans Ziel.','Du bist weiter, als du denkst.','Achtsam essen, kraftvoll leben.',
+  'Jeder Eintrag bringt dich deinem Bauchgefühl näher.','Ruhe ist Training für den Darm.','Neuer Tag, neue Energie.',
+  'Wer seinen Körper versteht, kann ihm vertrauen.','Mut heißt, dranzubleiben, wenn es zäh wird.','Gesundheit ist kein Ziel, sondern ein Weg – du bist unterwegs.',
+  'Heute investierst du in dein zukünftiges Ich.','Lächeln entspannt auch den Bauch.','Gut gemacht, dass du heute hier bist.',
+  'Die beste Version von dir entsteht Tag für Tag.','Atme tief durch – du hast das im Griff.','Klarer Kopf, ruhiger Bauch, starker Tag.',
+  'Gute Routinen tragen dich durch jeden Dienstplan.','Über den Wolken oder am Boden: Du kümmerst dich um dich.','Dein Einsatz von heute ist der Komfort von morgen.',
+];
+function oiQuote(){
+  if(window._oiQuote) return window._oiQuote;
+  let last=-1; try{ last=+localStorage.getItem('gh_quote_last'); }catch(e){}
+  let i=Math.floor(Math.random()*OI_QUOTES.length); if(OI_QUOTES.length>1&&i===last) i=(i+1)%OI_QUOTES.length;
+  try{ localStorage.setItem('gh_quote_last',String(i)); }catch(e){}
+  return window._oiQuote=OI_QUOTES[i];
+}
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible'&&window._oiHiddenAt&&Date.now()-window._oiHiddenAt>30*60e3){ window._oiQuote=null; try{ oiGreeting(); }catch(e){} } if(document.visibilityState==='hidden') window._oiHiddenAt=Date.now(); });
 
 // ── Navigation: Heute · Journal · [+] · Insights · Profil ──
 function oiBuildNav(){
@@ -7375,7 +7560,7 @@ function oiRestructure(){
   [...document.querySelectorAll('#screen-heute .section-header')].forEach(h=>{ if(h.textContent.includes('Auswertung')) h.classList.add('oi-hidden'); });
   // Journal-Kopf + Fingerprint-Raster
   const wo=document.getElementById('screen-woche');
-  const head=document.createElement('div'); head.className='oi-page-head'; head.innerHTML='<h2>Journal</h2><p>Jeder Tag als eigene Form. Tippe auf einen Tag, um ihn zu öffnen.</p>';
+  const head=document.createElement('div'); head.className='oi-page-head'; head.innerHTML='<h2>Journal</h2><p>Jeder Tag als eigene Form. Tippe auf einen Tag für die Details.</p>';
   const grid=document.createElement('div'); grid.className='card'; grid.id='fpJournal';
   wo.prepend(grid); wo.prepend(head);
   // Fingerprint-Hero oben auf "Heute"
@@ -7474,15 +7659,43 @@ function renderFingerprintHero(){
 function oiFpAxis(i){ const a=FP_AXES[i]; const t=typeof a.target==='function'?a.target():a.target; oiFocusCard(t); }
 function renderFingerprintJournal(){
   const el=document.getElementById('fpJournal'); if(!el) return;
-  const days=[]; const today=todayKey();
-  // 4 Wochen, montags beginnend
-  const end=new Date(swissTodayAsLocalDate()); const dow=(end.getDay()+6)%7;
-  const start=new Date(end); start.setDate(end.getDate()-dow-21);
-  for(let d=new Date(start);d<=end||days.length%7;d.setDate(d.getDate()+1)) days.push(dateKeyFromDate(d));
-  el.innerHTML=`<div class="card-title">${oiIcon('fingerprint')} Deine letzten 4 Wochen</div>
+  const _det=document.getElementById('calDayDetail'); if(_det){ window._jmDet=_det; _det.remove(); }
+  const today=todayKey(); const y=calViewDate.getFullYear(), m=calViewDate.getMonth();
+  const first=new Date(y,m,1), offset=(first.getDay()+6)%7, dim=new Date(y,m+1,0).getDate();
+  const cells=[]; for(let i=0;i<offset;i++) cells.push(null);
+  for(let d=1;d<=dim;d++) cells.push(`${y}-${String(m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`);
+  while(cells.length%7) cells.push(null);
+  const isCur=y===swissTodayAsLocalDate().getFullYear()&&m===swissTodayAsLocalDate().getMonth();
+  el.innerHTML=`<div class="jm-head"><div class="card-title" style="margin:0">${oiIcon('calendar')} ${MONTH_NAMES[m]} ${y}</div>
+      <div class="jm-nav"><button type="button" class="cal-nav-btn" onclick="calShiftMonth(-1)" aria-label="Vorheriger Monat">‹</button>${isCur?'':`<button type="button" class="jm-today" onclick="calGoToday()">Heute</button>`}<button type="button" class="cal-nav-btn" onclick="calShiftMonth(1)" aria-label="Nächster Monat">›</button></div></div>
     <div class="fp-weekdays">${['Mo','Di','Mi','Do','Fr','Sa','So'].map(x=>`<span>${x}</span>`).join('')}</div>
-    <div class="fp-grid">${days.map(k=>k>today?`<span class="fp-cell" style="opacity:.25">${Number(k.slice(8))}</span>`:`<button type="button" class="fp-cell${k===today?' today':''}" onclick="oiOpenDay('${k}')">${fpSVG(k,{small:true})}${Number(k.slice(8))}</button>`).join('')}</div>`;
+    <div class="fp-grid">${cells.map(k=>!k?'<span class="jm-day" style="visibility:hidden"></span>':k>today?`<span class="jm-day future"><svg viewBox="0 0 40 40"><text x="20" y="24.5" text-anchor="middle">${Number(k.slice(8))}</text></svg></span>`:`<button type="button" class="jm-day${k===today?' today':''}${k===calSelectedDate?' sel':''}" onclick="jmSelect('${k}')" aria-pressed="${k===calSelectedDate}" aria-label="${jmDayLabel(k)}">${jmDaySymbol(k)}</button>`).join('')}</div>
+    <div class="jm-legend"><span><i class="g"></i>Gut</span><span><i class="m"></i>Gemischt</span><span><i class="b"></i>Weich</span><span><i class="h"></i>Hart</span><span><i class="r"></i>Ring = wie vollständig erfasst</span></div>
+    <div id="jmDetail"></div>`;
+  jmMoveDetail();
 }
+
+// ── Kalender-Symbol pro Tag: Farbe = Verdauung, Ring = wie vollständig erfasst ──
+function jmDayInfo(k){
+  const d=(db.dayData||{})[k]||{};
+  const b=(d.stuhlgang||[]).map(st=>tmBristol(k,st));
+  let st='none';
+  if(b.length){ if(b.some(x=>x>=5.5)||b.length>=4) st='b'; else if(b.every(x=>x>=3&&x<=5)) st='g'; else if(b.every(x=>x<3)) st='h'; else st='m'; }
+  const parts=[(db.entries||[]).some(e=>e.date===k), b.length>0, !!((d.sleepSessions||[]).length||d.schlafStunden), d.stressLevel!=null||d.befinden!=null||d.energieLevel!=null];
+  return {st,done:parts.filter(Boolean).length,n:b.length};
+}
+function jmDaySymbol(k){
+  const {st,done}=jmDayInfo(k), C=2*Math.PI*17, frac=done/4;
+  return `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" class="jm-fill ${st}"/><circle cx="20" cy="20" r="17" class="jm-track"/>${done?`<circle cx="20" cy="20" r="17" class="jm-arc" stroke-dasharray="${(C*frac).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 20 20)"/>`:''}<text x="20" y="24.5" text-anchor="middle">${Number(k.slice(8))}</text></svg>`;
+}
+function jmDayLabel(k){ const {st,done,n}=jmDayInfo(k); return `${Number(k.slice(8))}. – ${({g:'Verdauung gut',m:'gemischt',b:'weicher Stuhl',h:'harter Stuhl',none:'kein Stuhlgang erfasst'})[st]}${n?` (${n}×)`:''}, ${done} von 4 Bereichen erfasst`; }
+function jmMoveDetail(){ const det=document.getElementById('calDayDetail')||window._jmDet, slot=document.getElementById('jmDetail'); if(det&&slot&&det.parentNode!==slot) slot.appendChild(det); }
+function jmSelect(k){
+  if(calSelectedDate===k){ calSelectedDate=null; const b=document.getElementById('calDayDetail'); if(b) b.style.display='none'; renderFingerprintJournal(); return; }
+  calSelectDay(k); renderFingerprintJournal();
+  const b=document.getElementById('calDayDetail'); if(b){ b.style.display='block'; b.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+}
+function calGoToday(){ calViewDate=swissTodayAsLocalDate(); calSelectedDate=null; const b=document.getElementById('calDayDetail'); if(b) b.style.display='none'; renderCalendar(); renderFingerprintJournal(); renderWeek(); }
 function oiOpenDay(k){
   const [y,m,d]=k.split('-').map(Number);
   currentViewDate=new Date(y,m-1,d);
@@ -7673,7 +7886,7 @@ function oiPaintScale(input){
   s.wrap.setAttribute('aria-valuetext',set?oiFmt1(v):'nicht erfasst');
   const valueEl=document.getElementById(input.id+'Value');
   if(valueEl&&cfg.kind!=='bristol'){
-    if(!set){ valueEl.innerHTML='<span class="range-value-label">offen</span>'; valueEl.style.background=''; valueEl.style.color=''; valueEl.classList.add('oi-open'); }
+    if(!set){ valueEl.innerHTML='<span class="range-value-label">antippen</span>'; valueEl.style.background=''; valueEl.style.color=''; valueEl.classList.add('oi-open'); }
     else { valueEl.classList.remove('oi-open'); valueEl.style.background=color+'24'; valueEl.style.color=color; }
   }
 }
@@ -7816,6 +8029,13 @@ function oiImportBackup(evt){
       const incoming=data&&data.db?data.db:(data&&data.entries?data:null); // auch reine Datenbank-Exporte
       if(!incoming||!Array.isArray(incoming.entries)) throw new Error('Keine GutHealth-Daten gefunden');
       const n=incoming.entries.length, d=Object.keys(incoming.dayData||{}).length;
+      if(data.mergeImport){
+        if(!confirm(`${n} Mahlzeiten-Einträge und ${d} Tage (${data.source||'Import'}) zu deinen Daten hinzufügen? Vorhandene Einträge bleiben erhalten, doppelte werden übersprungen.`)) return;
+        await idbSet('backup-vor-import',{savedAt:Date.now(),db:JSON.parse(JSON.stringify(db))}).catch(()=>{});
+        const r=oiMergeDb(incoming); save(); await persistToIdb();
+        alert(`Importiert: ${r.entries} Mahlzeiten, ${r.stools} Stuhlgänge, ${r.days} Tage ergänzt.${r.skipped?` ${r.skipped} doppelte übersprungen.`:''}`);
+        location.reload(); return;
+      }
       if(!confirm(`Backup vom ${(data.exportedAt||'').slice(0,10)||'unbekannten Datum'} mit ${n} Mahlzeiten-Einträgen und ${d} Tagen wiederherstellen? Die aktuellen Daten auf diesem Gerät werden ersetzt.`)) return;
       await idbSet('backup-vor-import',{savedAt:Date.now(),db:JSON.parse(JSON.stringify(db))}).catch(()=>{});
       db=incoming; normalizeDb(); db._savedAt=Date.now();
@@ -7824,6 +8044,27 @@ function oiImportBackup(evt){
     }catch(e){ toast('Wiederherstellen fehlgeschlagen: '+e.message,5000); }
   };
   rd.readAsText(file);
+}
+// Import zusammenführen: nichts überschreiben, nur fehlende Werte und Einträge ergänzen
+function oiMergeDb(inc){
+  const r={entries:0,stools:0,days:0,skipped:0};
+  db.entries=db.entries||[]; db.dayData=db.dayData||{}; db.water=db.water||{}; db.caffeine=db.caffeine||{}; db.notizen=db.notizen||{};
+  const key=e=>`${e.date}|${e.time}|${e.type}`;
+  const have=new Set(db.entries.map(key)); let maxId=Math.max(0,...db.entries.map(e=>+e.id||0));
+  (inc.entries||[]).forEach(e=>{ if(have.has(key(e))){ r.skipped++; return; } const c=JSON.parse(JSON.stringify(e)); c.id=++maxId; db.entries.push(c); have.add(key(e)); r.entries++; });
+  Object.entries(inc.dayData||{}).forEach(([k,v])=>{
+    const cur=db.dayData[k]||(db.dayData[k]={stuhlgang:[]}); let touched=false;
+    Object.entries(v).forEach(([f,val])=>{
+      if(f==='stuhlgang'){ cur.stuhlgang=cur.stuhlgang||[]; (val||[]).forEach(st=>{ if(!cur.stuhlgang.some(x=>x.time===st.time)){ cur.stuhlgang.push(st); r.stools++; touched=true; } }); cur.stuhlgang.sort((a,b)=>String(a.time).localeCompare(String(b.time))); }
+      else if(f==='aktivitaet'){ if(!cur.aktivitaet||!((cur.aktivitaet.items||[]).length||cur.aktivitaet.text)){ cur.aktivitaet=val; touched=true; } }
+      else if(cur[f]==null||cur[f]===''){ cur[f]=val; touched=true; }
+    });
+    if(touched) r.days++;
+  });
+  ['water','caffeine','notizen'].forEach(t=>Object.entries(inc[t]||{}).forEach(([k,v])=>{ if(db[t][k]==null||db[t][k]==='') db[t][k]=v; }));
+  if(inc.profile&&inc.profile.ziel&&!(db.profile&&db.profile.ziel)){ db.profile=db.profile||{}; db.profile.ziel=inc.profile.ziel; }
+  normalizeDb();
+  return r;
 }
 async function oiRestorePreMigration(){
   const b=await idbGet('backup-vor-umstellung').catch(()=>null);
@@ -8210,10 +8451,51 @@ function ghLooseTimes(){
   return t.sort((a,b)=>a-b);
 }
 function ghStoolDays(){ return new Set(Object.entries(db.dayData||{}).filter(([,d])=>(d.stuhlgang||[]).length).map(([k])=>k)); }
+
+// ── Lebensmittel-Namen vereinheitlichen, damit „Vier gf Brot Scheiben“ und „zwei Scheiben gf Brot“ zusammen ausgewertet werden ──
+const GH_CANON=[
+  [/reiswaffel/,'Reiswaffeln'],[/erdnussbutter|erdnuss butter|peanut butter|mandelm[uü]s|mandel ?(aufstrich|creme)|nussmus/,'Nussmus'],
+  [/mandelmilch|almond ?mil|mandel milch/,'Mandelmilch'],[/kokos ?milch|cocos ?milch|coconut ?milk|kokosnuss ?milch|cocusnus/,'Kokosmilch'],
+  [/(kokos|cocos|coconut|kokosnuss)\w* ?jo[gh]+urt/,'Kokosjoghurt'],[/alpro|soja ?jo/,'Sojajoghurt'],[/skyr|griech\w* jo|isländ/,'Skyr/Joghurt'],
+  [/overnight|oats|porridge|haferflock|\bhafer\b|oat ?meal|granola|garnola|müsli/,'Haferflocken/Porridge'],[/quinoa ?pops/,'Quinoa-Pops'],
+  [/pancake/,'Pancakes'],[/brötchen|\bbrot\b|\bbrot |toast|wrap/,'Glutenfreies Brot'],[/pizza/,'Pizza'],[/reisnudel/,'Reisnudeln'],[/pasta|nudel/,'Nudeln (gf)'],
+  [/spiegel ?e[il]|\beier?\b|omelett|rührei|eggs?\b/,'Eier'],
+  [/hack|minced/,'Hackfleisch'],[/chicken|hähnchen|hühn|\bhuhn\b|poulet|pute|turkey|schicken/,'Hähnchen/Pute'],
+  [/steak|beef|\brind|angus/,'Rindfleisch'],[/schinken|salami|bacon|balkon|wurst|würstchen|leberkäse|sausage|fleischplatte/,'Wurst/Schinken'],
+  [/lachs|salmon|balik/,'Lachs'],[/tuna|thunfisch/,'Thunfisch'],[/shrimp|garnel|meeresfr|sea ?food|frutti/,'Meeresfrüchte'],[/fisch|swordfish|rotzunge/,'Fisch'],
+  [/risotto/,'Risotto'],[/\breis|\breiss|fried rice|paella/,'Reis'],
+  [/süs+ ?kartoffel|süß ?kartoffel|sweet ?potato|spsskartoffel/,'Süßkartoffel'],[/kartoffel|potato|patatas|mashed|chips/,'Kartoffeln/Chips'],
+  [/karott|möhre|karrott/,'Karotte'],[/zucchini|zuchhini|zucxhini/,'Zucchini'],[/paprika/,'Paprika'],[/gurke|gürkchen/,'Gurke'],
+  [/rote be+te/,'Rote Bete'],[/sauerkraut/,'Sauerkraut'],[/spinat/,'Spinat'],[/ru[ck]+ola|rukk?ola|rukula|ricola|ruccola/,'Rucola'],
+  [/brokkol/,'Brokkoli'],[/aubergine/,'Aubergine'],[/champignon|pilz/,'Pilze'],[/zwiebel/,'Zwiebel'],[/knoblauch/,'Knoblauch'],[/tomate/,'Tomate'],[/bohnen/,'Bohnen'],
+  [/blaubeer|heidelbeer|blueberr|blau ?und/,'Blaubeeren'],[/erdbeer|himbeer|beeren|berries/,'Beeren'],[/banane|banana/,'Banane'],[/kiwi/,'Kiwi'],
+  [/avocado/,'Avocado'],[/melone/,'Melone'],[/dattel/,'Datteln'],[/apfelmus|alpfemuss/,'Apfelmus'],[/nektarine/,'Nektarine'],[/granat/,'Granatapfel'],
+  [/walnüs|walnuss|nüss|\bnuss|mandeln|cashew|nuts/,'Nüsse'],[/leinsamen/,'Leinsamen'],[/flohsam|flihsam/,'Flohsamen'],[/chia/,'Chiasamen'],
+  [/kürbis ?kern/,'Kürbiskerne'],[/sonnenblumen/,'Sonnenblumenkerne'],[/samen|kerne/,'Samen/Kerne'],
+  [/schokolade|kakao|cacao|chocolate|cookie|keks|kuchen|gummibär/,'Süßes/Schokolade'],[/honig|honey/,'Honig'],
+  [/whey|protein ?(shake|pulver|bar)|kollagen/,'Proteinpulver/-riegel'],[/tofu|soja/,'Soja/Tofu'],[/käse|cheese|schmand/,'Käse/Milchprodukte'],[/kefir|milch/,'Milch/Kefir'],
+  [/salat/,'Salat'],[/curry/,'Curry'],[/sauce|sause|ketchup|majo|pesto/,'Sauce'],[/bier/,'Bier'],[/knochenbrühe|bone ?b|brühe|suppe/,'Brühe/Suppe'],
+];
+const _ghCanonCache={};
+function ghCanonName(name){
+  const raw=String(name||'');
+  if(_ghCanonCache[raw]!=null) return _ghCanonCache[raw];
+  const s=raw.toLowerCase().replace(/\([^)]*\)/g,' ');
+  let out=null;
+  for(const [re,c] of GH_CANON){ if(re.test(s)){ out=c; break; } }
+  if(!out){
+    out=s.replace(/\d+([.,/]\d+)?\s*(g|gr|ml|l|kg|stück|stk)?\b/g,' ')
+      .replace(/\b(ein|eine|einen|zwei|drei|vier|fünf|sechs|halbe?n?|viertel|achtel|paar|etwas|wenig|ganz|ganze|kleine?n?|große?n?|handvoll|scheiben?|schale|tüte|packung|portion|löffel|esslöffel|teelöffel|stück|gut|durch|gekocht|durchgekocht|gebraten|gegrillt|geröstet|gedünstet|mit|und|plus|frisch|natur|gf|glutenfrei)\b/g,' ')
+      .replace(/[^a-zäöüß\- ]/g,' ').replace(/\s+/g,' ').trim();
+    out=out?out.charAt(0).toUpperCase()+out.slice(1):'';
+  }
+  return _ghCanonCache[raw]=out;
+}
+function ghCanonKey(name){ const c=ghCanonName(name); return c?foodLibKey(c):''; }
 function ghMealItems(e){
   if(e.manualItems&&e.manualItems.length) return e.manualItems.map(it=>({name:it.name,g:parseFloat(it.menge)||null}));
   if(e.aiAnalysis&&e.aiAnalysis.lebensmittel) return e.aiAnalysis.lebensmittel.filter(x=>x.name).map(it=>({name:it.name,g:ghParseGrams(it.menge)}));
-  if(e.food) return e.food.split(',').map(x=>x.trim()).filter(Boolean).map(n=>({name:n.replace(/\s*\(([^)]*)\)\s*$/,''),g:ghParseGrams(n)}));
+  if(e.food) return e.food.replace(/\n/g,',').split(/,|\bund\b|\bmit\b|\/|\+/i).map(x=>x.trim()).filter(x=>x.length>1).map(n=>({name:n.replace(/\s*\(([^)]*)\)\s*$/,''),g:ghParseGrams(n)}));
   return [];
 }
 let _ghTolCache=null,_ghTolKey='';
@@ -8229,10 +8511,11 @@ function ghTolerance(){
     if(!stoolDays.has(e.date)&&!stoolDays.has(addDaysToDateKey(e.date,1))) return;
     const ts=new Date(`${e.date}T${e.time||'12:00'}:00`).getTime(), hit=follow(ts), conf=ghIsConfounded(e.date);
     if(!conf){ baseN++; if(hit) baseHit++; }
-    const mealKeys=ghMealItems(e).map(it=>foodLibKey(it.name)).filter(Boolean);
-    ghMealItems(e).forEach(it=>{
-      const k=foodLibKey(it.name); if(!k) return;
-      const f=foods[k]||(foods[k]={key:k,name:it.name,n:0,hit:0,nConf:0,hitConf:0,okG:[],badG:[],last:e.date});
+    const seen=new Set(), items=ghMealItems(e).filter(it=>{ const k=ghCanonKey(it.name); if(!k||seen.has(k)) return false; seen.add(k); return true; });
+    const mealKeys=items.map(it=>ghCanonKey(it.name));
+    items.forEach(it=>{
+      const k=ghCanonKey(it.name); if(!k) return;
+      const f=foods[k]||(foods[k]={key:k,name:ghCanonName(it.name),n:0,hit:0,nConf:0,hitConf:0,okG:[],badG:[],last:e.date});
       if(conf){ f.nConf++; if(hit) f.hitConf++; } else { f.n++; if(hit) f.hit++; if(it.g){ (hit?f.badG:f.okG).push(it.g); } f.co=f.co||{}; mealKeys.forEach(o=>{ if(o!==k) f.co[o]=(f.co[o]||0)+1; }); }
       if(e.date>f.last) f.last=e.date;
     });
@@ -8261,7 +8544,7 @@ function ghTolerance(){
   return _ghTolCache;
 }
 function ghFoodStatus(name){
-  const t=ghTolerance(), k=foodLibKey(name), f=t.foods[k];
+  const t=ghTolerance(), k=ghCanonKey(name)||foodLibKey(name), f=t.foods[k];
   if(f&&f.list) return {list:f.list,source:'eigen',f};
   for(const l of ['meiden','testen','gut']){ if(GH_START[l].some(s=>{ const sk=foodLibKey(s); return sk===k||k.includes(sk.split(' ')[0])||sk.includes(k); })) return {list:l,source:'start',f}; }
   return {list:null,source:null,f};
@@ -8297,7 +8580,7 @@ function ghEvaluateTest(t){
   const rate=list=>{ const withStool=list.filter(k=>((db.dayData[k]||{}).stuhlgang||[]).length); if(!withStool.length) return null; const n=withStool.filter(k=>(db.dayData[k].stuhlgang||[]).some(s=>isBristolActive(k)?Number(s.skala)>=5.5:Number(s.skala)<=2)).length; return {rate:n/withStool.length,days:withStool.length}; };
   const off=rate(days(t.start,t.reintro));
   const on=rate(days(t.reintro,addDaysToDateKey(todayKey(),1)));
-  const eatenOff=(db.entries||[]).some(e=>e.date>=t.start&&e.date<t.reintro&&ghMealItems(e).some(it=>ghKeyMatch(foodLibKey(it.name),t.key)));
+  const eatenOff=(db.entries||[]).some(e=>e.date>=t.start&&e.date<t.reintro&&ghMealItems(e).some(it=>ghKeyMatch(ghCanonKey(it.name),t.key)));
   let suggestion='unklar';
   if(off&&on){ if(on.rate>=off.rate+0.25) suggestion='meiden'; else if(on.rate<=off.rate+0.1) suggestion='gut'; }
   return {off,on,eatenOff,suggestion};
@@ -8562,7 +8845,7 @@ const OI_MODULES=[
   {id:'schlaf',label:'Schlaf',ic:'moon',el:()=>document.getElementById('sleepCard')},
   {id:'kaffee',label:'Kaffee & Espresso',ic:'cup',el:()=>document.getElementById('kaffeeCard')},
   {id:'supplements',label:'Supplements',ic:'pill',el:()=>document.getElementById('supplementsCard')},
-  {id:'budenofalk',label:'Budenofalk',ic:'pill',el:()=>document.getElementById('budenofalkCard')},
+  {id:'budenofalk',label:'Kortison (Budenofalk)',ic:'pill',el:()=>document.getElementById('budenofalkCard')},
   {id:'beziehung',label:'Beziehung',ic:'heart',el:()=>document.getElementById('beziehungCard')},
   {id:'notiz',label:'Tagesnotiz',ic:'note',el:()=>{ const x=document.getElementById('tagesnotiz'); return x&&x.closest('.card'); }},
   {id:'fingerprint',label:'Daily Fingerprint',ic:'fingerprint',overview:true,el:()=>document.getElementById('fpHero')},
@@ -8687,7 +8970,8 @@ function ghSummaryHTML(){
   const gap=withT.map(n=>({n,r:day[n.k]/targets[n.k]})).sort((a,b)=>a.r-b.r)[0];
   const hour=swissNowParts().hour; let tip='';
   if(day.items&&(date!==todayKey()||hour>=16)){ const sg=ghGapSuggestions(day,targets).out[0]; if(sg) tip=`Tipp: ${sg.amount} g ${sg.food.n} für ${sg.gap.n.label.replace(' (EPA+DHA)','')}`; }
-  let line=day.items?`Nährstoffe: ${reached} von ${withT.length} Zielen erreicht${gap&&gap.r<1?` · größte Lücke: ${gap.n.label.replace(' (EPA+DHA)','')}`:''}`:'Noch nichts gegessen erfasst';
+  const microOk=day.items&&day.itemsMicro/day.items>=0.5; if(!microOk) tip='';
+  let line=!day.items?'Noch nichts gegessen erfasst':!microOk?'':`Nährstoffe: ${reached} von ${withT.length} Zielen erreicht${gap&&gap.r<1?` · größte Lücke: ${gap.n.label.replace(' (EPA+DHA)','')}`:''}`;
   return `<div class="gs-head"><div class="card-title" style="margin-bottom:0">${oiIcon('target')} Tagesziele</div><div class="gh-tags" style="margin:0">${tags.map(x=>`<span>${escHtml(x)}</span>`).join('')}</div></div>
     <div class="gs-rings">${t.weight?ring(day.p,t.p[0],'Eiweiß','g')+ring(day.kh,t.kh[0],'KH','g')+ring(day.f,t.f[0],'Fett','g'):'<div class="gs-noweight">Gewicht fehlt für Makroziele — unter Details eintragen</div>'}${ring(waterL,waterGoal,'Wasser','L')}</div>
     ${t.weight&&t.kcal?`<div class="gs-kcal"><div style="display:flex;justify-content:space-between"><span><b>${Math.round(day.kcal).toLocaleString('de-CH')}</b> / ${t.kcal.toLocaleString('de-CH')} kcal</span><span style="opacity:.65">${t.bulk?`Aufbau → ${String(t.bulk.target).replace('.',',')} kg`:''}</span></div><div class="bar"><i style="width:${Math.min(100,Math.round(day.kcal/t.kcal*100))}%"></i></div></div>`:''}
@@ -8841,7 +9125,7 @@ function ghRenderMeals(){
   const card=document.querySelector('.mahlzeiten-card'); const ti=card&&card.querySelector('.card-title');
   if(ti){ let s=ti.querySelector('.mm-head-sum'); if(!s){ s=document.createElement('span'); s.className='mm-head-sum'; const badge=document.getElementById('nextMealBadge'); badge?badge.before(s):ti.appendChild(s); }
     const tot=entries.map(ghEntryMacros).filter(m=>m.known).reduce((a,m)=>a+m.kcal,0);
-    s.textContent=entries.length?`${entries.length} · ${tot?Math.round(tot).toLocaleString('de-CH')+' kcal':'kcal offen'}`:''; }
+    s.textContent=entries.length?(tot?`${Math.round(tot).toLocaleString('de-CH')} kcal`:`${entries.length} ${entries.length===1?'Mahlzeit':'Mahlzeiten'}`):''; }
 }
 
 
@@ -8939,6 +9223,10 @@ function capClassifyClause(c,t){
   }
   { const mw=s.match(/(?:gewicht|wiege|gewogen|waage)\D{0,12}(\d{2,3}(?:[.,#]\d)?)\s*(?:kg|kilo)?|(\d{2,3}(?:[.,#]\d)?)\s*(?:kg|kilo)\b.*(?:gewicht|gewogen|waage)/);
     if(mw){ const v=parseFloat((mw[1]||mw[2]).replace(/[,#]/,'.')); if(v>30&&v<250) return [{kind:'weight',kg:v}]; } }
+  if(/budenofalk|budesonid|entocort|kortison|cortison/.test(s)){
+    const mk=s.match(/(\d+(?:[.,#]\d+)?)\s*mg/); const none=/kein|nicht|abgesetzt|ausgelassen|vergessen|stopp/.test(s);
+    if(mk||none) return [{kind:'kortison',mg:none&&!mk?0:parseFloat(mk[1].replace(/[,#]/,'.'))}];
+  }
   if(!out.length&&CAP_SYMPTOM.test(s)) out.push({kind:'note',text:c.trim(),label:'Symptom'});
   return out;
 }
@@ -8984,6 +9272,7 @@ Gib NUR JSON zurück: {"items":[...]} mit Objekten dieser Arten:
 - {"kind":"supplement","name":"einer von: ${supps} (sonst eigener Name)","time":"HH:MM"|null}
 - {"kind":"stress","value":1-5}   {"kind":"befinden","value":1-5,"text":"kurz"}   {"kind":"sleep","value":1-5}
 - {"kind":"beziehung","value":1-10}  (Stimmung in der Beziehung, nur wenn erwähnt)
+- {"kind":"kortison","mg":Zahl}  (Budenofalk/Budesonid/Kortison-Dosis heute, 0 = nicht genommen)
 - {"kind":"weight","kg":Zahl}  (Körpergewicht heute)
 - {"kind":"note","text":"alles andere, z. B. Symptome wie Blähungen, Krämpfe, Kontext"}
 Kaffee/Espresso/Tee nicht als food. Wasser nicht als food. Nichts erfinden.
@@ -8991,7 +9280,7 @@ Eintrag: """${text}"""`;
   const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),20000);
   try{
     const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
-      body:JSON.stringify({model:'claude-sonnet-5',max_tokens:1200,messages:[{role:'user',content:prompt}]})});
+      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1200,messages:[{role:'user',content:prompt}]})});
     if(!r.ok) throw new Error('HTTP '+r.status);
     const j=await r.json(); const raw=((j.content||[]).filter(c=>c.type==='text').pop()||{}).text||'';
     const js=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));
@@ -9033,7 +9322,7 @@ function capClose(){
   sh.classList.remove('open'); document.getElementById('capBackdrop').classList.remove('open'); document.body.style.overflow='';
 }
 function capHint(h){ const el=document.getElementById('capHint'); if(el){ el.innerHTML=h||''; el.style.display=h?'block':'none'; } }
-const CAP_KIND={food:['meal','Essen'],water:['drop','Wasser'],coffee:['cup','Kaffee'],stool:['gut','Stuhlgang'],supplement:['pill','Supplement'],stress:['waves','Stress'],befinden:['heart','Befinden'],sleep:['moon','Schlaf'],beziehung:['heart','Beziehung'],weight:['target','Gewicht'],note:['note','Notiz']};
+const CAP_KIND={food:['meal','Essen'],water:['drop','Wasser'],coffee:['cup','Kaffee'],stool:['gut','Stuhlgang'],supplement:['pill','Supplement'],stress:['waves','Stress'],befinden:['heart','Befinden'],sleep:['moon','Schlaf'],beziehung:['heart','Beziehung'],weight:['target','Gewicht'],kortison:['pill','Kortison'],note:['note','Notiz']};
 function capItemText(it){
   const f1=v=>String(Math.round(v*10)/10).replace('.',',');
   switch(it.kind){
@@ -9047,6 +9336,7 @@ function capItemText(it){
     case 'sleep': return `<b>Schlafqualität ${f1(it.value)} / 5</b>`;
     case 'beziehung': return `<b>Beziehung ${Math.round(it.value)} / 10</b>`;
     case 'weight': return `<b>${String(it.kg).replace('.',',')} kg</b>`;
+    case 'kortison': return `<b>${it.mg?String(it.mg).replace('.',',')+' mg':'nicht genommen'}</b>`;
     default: return `<b>${escHtml(it.text||'')}</b>${it.label?`<small>${escHtml(it.label)}</small>`:''}`;
   }
 }
@@ -9102,6 +9392,7 @@ async function capSave(){
       } else if(it.kind==='stress'){ d.stressLevel=Math.round(it.value*10)/10; done.push('Stress');
       } else if(it.kind==='befinden'){ d.befinden=Math.round(it.value*10)/10; if(it.text) d.befindenNotiz=[d.befindenNotiz,it.text].filter(Boolean).join(' · '); done.push('Befinden');
       } else if(it.kind==='sleep'){ d.schlafQualitaet=Math.round(it.value*10)/10; done.push('Schlafqualität');
+      } else if(it.kind==='kortison'){ d.budenofalk=it.mg; done.push('Kortison');
       } else if(it.kind==='weight'){ d.gewicht=it.kg; db.profile=db.profile||{}; db.profile.currentWeight=it.kg; done.push('Gewicht');
       } else if(it.kind==='beziehung'){ d.beziehungScore=Math.max(1,Math.min(10,Math.round(it.value))); done.push('Beziehung');
       } else if(it.kind==='note'){
@@ -9257,7 +9548,7 @@ function tmDay(k){
     wakeToFirst:morning&&first!=null?first-morning.en:null,
     act:acts.length?acts[0].t:null,
   };
-  return {k,meals,stools,supps,acts,sleep,f};
+  return {k,meals,stools,supps,acts,sleep,f,cort:parseFloat(d.budenofalk)||0};
 }
 // Ergebnis = Verdauung am Folgetag (Timing wirkt meist verzögert)
 function tmOutcome(k){
@@ -9332,6 +9623,7 @@ function tmRender(){
     x.sleep.forEach(s=>{ const a=Math.max(0,s.st), b=Math.min(1440,s.en); if(b>a) h+=`<span class="tm-sl${s.nap?' nap':''}" style="left:${P(a)};width:${((b-a)/1440*100).toFixed(2)}%"></span>`; });
     x.acts.forEach(a=>h+=`<span class="tm-act" style="left:${P(a.t)};width:${(Math.max(a.min,20)/1440*100).toFixed(2)}%"></span>`);
     x.supps.forEach(t=>h+=`<span class="tm-sup" style="left:${P(t)}"></span>`);
+    if(x.cort>0) h+=`<span class="tm-cort" title="Kortison ${x.cort} mg"></span>`;
     x.meals.forEach(m=>h+=`<span class="tm-meal" style="left:${P(m.t)}" title="${escHtml(m.type)} ${tmHM(m.t)}"></span>`);
     x.stools.forEach(s=>h+=`<span class="tm-st${s.b>=5.5?' loose':s.b<3?' hard':''}" style="left:${P(s.t)}" title="Bristol ${bristolNum(s.b)} ${tmHM(s.t)}"></span>`);
     return h;
@@ -9389,18 +9681,20 @@ function tmRender(){
       ${enough?medianRow('Ø gut','g',goodMed)+medianRow('Ø schlecht','b',badMed):''}
       ${rows.map(x=>{ const dt=new Date(x.k+'T12:00:00'); return `<div class="tm-row${x.conf?' conf':''}" onclick="oiOpenDay('${x.k}')" title="${x.conf?'Störtag (Flug/Krank) – nicht in der Auswertung':''}"><div class="tm-lbl">${wd[dt.getDay()]} ${dt.getDate()}.${dt.getMonth()+1}.</div><div class="tm-strip">${[6,12,18].map(h=>`<b class="tm-hl" style="left:${h/24*100}%"></b>`).join('')}${strip(x)}</div><div class="tm-out">${x.out?`<span class="tm-dot ${x.out==='gut'?'g':x.out==='schlecht'?'b':'m'}"></span>`:'<span class="tm-dot n"></span>'}</div></div>`; }).join('')||'<div class="tm-muted">Keine Tage in dieser Auswahl.</div>'}
     </div>
-    <div class="tm-legend"><span><i class="tm-l-sl"></i>Schlaf</span><span><i class="tm-l-meal"></i>Mahlzeit</span><span><i class="tm-l-st"></i>Stuhlgang</span><span><i class="tm-l-act"></i>Aktivität</span><span><i class="tm-l-sup"></i>Supplement</span></div>
+    <div class="tm-legend"><span><i class="tm-l-sl"></i>Schlaf</span><span><i class="tm-l-meal"></i>Mahlzeit</span><span><i class="tm-l-st"></i>Stuhlgang</span><span><i class="tm-l-act"></i>Aktivität</span><span><i class="tm-l-sup"></i>Supplement</span><span><i class="tm-l-cort"></i>Kortison</span></div>
     <label class="tm-conf"><input type="checkbox" ${tm.inclConf?'checked':''} onchange="tmSet('inclConf',this.checked)"> Störtage einbeziehen (Flug, Zeitzone, krank, Antibiotika${nConf?` · ${nConf} Tage`:''})</label>
     <p class="tm-muted">Hinweise, keine Beweise: Mehrere Dinge ändern sich oft gleichzeitig (z. B. spät essen <i>und</i> Dienst). Am aussagekräftigsten wird es, wenn du ein Timing bewusst 1–2 Wochen beibehältst.</p>`;
 }
 
 
 // ═════════════ KERNMODUS: nur das Nötigste auf „Heute“, alles Weitere per Freitext ═════════════
-const CORE_MODULES=['mahlzeiten','stuhlgang','schlaf','tagescheck'];
+const CORE_MODULES=['mahlzeiten','stuhlgang','schlaf','tagescheck','budenofalk'];
 function coreOn(){ return !db.profile||db.profile.coreMode!==false; }   // Standard: an
 function coreSet(on){ db.profile=db.profile||{}; db.profile.coreMode=!!on; save(); coreApply(); try{ oiApplyModuleOrder(); }catch(e){} const t=document.getElementById('coreToggle'); if(t) t.checked=!!on; toast(on?'Kernmodus an – weitere Werte per Freitext':'Alle Felder wieder sichtbar'); }
 function coreApply(){
   const on=coreOn();
+  // Kortison gehört zum Kern: Feld einmalig einschalten
+  if(on&&!(db.profile&&db.profile.kortisonCore)){ db.profile=db.profile||{}; db.profile.kortisonCore=true; localStorage.setItem('ernaehrung_budenofalk_enabled','true'); try{ applyBudenofalkVisibility(); }catch(e){} save(); }
   document.body.classList.toggle('core-mode',on);
   OI_MODULES.forEach(m=>{ const el=m.el(); if(el) el.classList.toggle('core-off',on&&!CORE_MODULES.includes(m.id)&&m.id!=='verlauf'); });
   const fc=document.getElementById('coreFreeCard'); if(fc) fc.style.display=on?'':'none';
@@ -9419,7 +9713,7 @@ function coreBuild(){
     const p=document.createElement('div'); p.className='card';
     p.innerHTML=`<div class="toggle-card-header"><div class="card-title" style="margin-bottom:0">${oiIcon('pen')} Kernmodus</div>
       <label class="switch"><input type="checkbox" id="coreToggle" onchange="coreSet(this.checked)"><span class="switch-slider"></span></label></div>
-      <p class="oi-small">„Heute“ zeigt nur Mahlzeiten, Stuhlgang, Schlaf und Tages-Check (Stress, Befinden, Flug/Besonderheiten). Alles andere – Wasser, Kaffee, Supplements, Beziehung, Symptome, Notizen – erfasst du per Freitext oder Sprache; es wird automatisch richtig einsortiert und weiter ausgewertet.</p>`;
+      <p class="oi-small">Nur das Wichtigste auf „Heute“: Mahlzeiten, Stuhlgang, Schlaf, Kortison und Tages-Check. Alles andere erfasst du per Freitext oder Sprache.</p>`;
     const first=prof.querySelector('.card'); first?first.before(p):prof.prepend(p);
     document.getElementById('coreToggle').checked=coreOn();
   }
@@ -9441,7 +9735,7 @@ function coreRenderExtras(){
 
 // ═════════════ AUFBAU-ZIEL: realistisches Tempo + Kalorien, passt sich am Gewichtstrend an ═════════════
 // Tempo nach Iraki et al. 2019: ~0,25–0,5 % des Körpergewichts pro Woche; 1 kg Zunahme ≈ 7'700 kcal.
-const BULK_RATES=[{k:'ruhig',pct:0.25,label:'Ruhig · 0,25 %/Woche',hint:'wenig Fett, darmschonend'},{k:'standard',pct:0.35,label:'Standard · 0,35 %/Woche',hint:'empfohlen'},{k:'zuegig',pct:0.5,label:'Zügig · 0,5 %/Woche',hint:'mehr Fettzunahme'}];
+const BULK_RATES=[{k:'ruhig',pct:0.25,label:'Ruhig',hint:'darmschonend, wenig Fett'},{k:'standard',pct:0.35,label:'Standard',hint:'empfohlen'},{k:'zuegig',pct:0.5,label:'Zügig',hint:'mehr Fettzunahme'}];
 function bulkCfg(){ const p=db.profile||{}; return {target:parseFloat(p.zielGewicht)||null,height:parseFloat(p.groesseCm)||null,age:parseFloat(p.alterJahre)||null,rate:BULK_RATES.find(r=>r.k===p.aufbauTempo)||BULK_RATES[1],start:p.aufbauStart||null}; }
 function bulkWeights(days){
   const out=[]; const end=todayKey();
@@ -9503,10 +9797,10 @@ function bulkRenderProfile(){
     <div class="bulk-grid">
       <label><span>Aktuell (heute)</span><input type="number" inputmode="decimal" step="0.1" value="${w||''}" placeholder="kg" onchange="bulkSetWeight(this.value)"></label>
       <label><span>Zielgewicht</span><input type="number" inputmode="decimal" step="0.5" value="${cfg.target||''}" placeholder="z. B. 98" onchange="bulkSet('zielGewicht',this.value)"></label>
-      <label><span>Größe (cm)</span><input type="number" inputmode="numeric" value="${cfg.height||''}" placeholder="für genauere kcal" onchange="bulkSet('groesseCm',this.value)"></label>
+      <label><span>Größe (cm)</span><input type="number" inputmode="numeric" value="${cfg.height||''}" placeholder="cm" onchange="bulkSet('groesseCm',this.value)"></label>
       <label><span>Alter</span><input type="number" inputmode="numeric" value="${cfg.age||''}" placeholder="Jahre" onchange="bulkSet('alterJahre',this.value)"></label>
     </div>
-    <div class="bulk-rates">${BULK_RATES.map(r=>`<button type="button" class="${cfg.rate.k===r.k?'on':''}" onclick="bulkSet('aufbauTempo','${r.k}')"><b>${r.label}</b><small>${r.hint}${w?` · ${f1(w*r.pct/100)} kg`:''}</small></button>`).join('')}</div>
+    <div class="bulk-rates">${BULK_RATES.map(r=>`<button type="button" class="${cfg.rate.k===r.k?'on':''}" onclick="bulkSet('aufbauTempo','${r.k}')"><b>${r.label}</b><small>${w?`${f1(w*r.pct/100)} kg/Woche · `:''}${String(r.pct).replace('.',',')} % · ${r.hint}</small></button>`).join('')}</div>
     ${p?`<div class="bulk-sum">
         <div><span>Noch</span><b>${p.remaining>0?'+'+f1(p.remaining)+' kg':'Ziel erreicht'}</b></div>
         <div><span>Dauer</span><b>${p.weeks?`${p.weeks} Wochen`:'–'}</b><small>${p.weeks?'ca. '+p.eta.toLocaleDateString('de-CH',{month:'long',year:'numeric'}):''}</small></div>
@@ -9518,6 +9812,229 @@ function bulkRenderProfile(){
       Nicht alle ${f1(Math.max(0,p.remaining))} kg werden Muskeln – realistisch ist etwa die Hälfte bis zwei Drittel, der Rest Wasser, Glykogen und etwas Fett.</p>`:`<p class="oi-small">${w?'Trag ein Zielgewicht ein, dann rechnet die App Tempo, Dauer und Kalorien.':'Trag zuerst dein aktuelles Gewicht ein (Tagesziele → Details oder Kurzbefehl „Gewicht“).'}</p>`}`;
 }
 function bulkKcalTraining(){ const c=bulkCfg(), w=ghWeight(); if(!c.target||!w) return 0; const saved=ghTrainingMinutes; ghTrainingMinutes=()=>60; try{ return bulkPlan('__train').kcal; } finally{ ghTrainingMinutes=saved; } }
+
+
+// ═════════════ UPDATE-CHECK: neue Version auf GitHub erkennen und auf Tipp laden ═════════════
+const APP_VERSION='2026-11-29.10';
+let _updShown=false;
+async function appCheckUpdate(){
+  if(_updShown||navigator.onLine===false||!/^https?:/.test(location.protocol)) return;
+  try{
+    const r=await fetch(location.pathname+'?check='+Date.now(),{cache:'no-store'}); if(!r.ok) return;
+    const t=await r.text(); const m=t.match(/const APP_VERSION='([^']+)'/);
+    if(m&&m[1]!==APP_VERSION){
+      _updShown=true;
+      const b=document.createElement('div'); b.className='app-upd';
+      b.innerHTML=`<span>Neue Version verfügbar</span><button type="button">Aktualisieren</button>`;
+      b.querySelector('button').onclick=()=>{ try{ flushPendingSave&&flushPendingSave(); }catch(e){} location.replace(location.pathname+'?v='+encodeURIComponent(m[1])); };
+      document.body.appendChild(b); requestAnimationFrame(()=>b.classList.add('show'));
+    }
+  }catch(e){}
+}
+setTimeout(appCheckUpdate,4000);
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') appCheckUpdate(); });
+
+
+// ═════════════ FOTO → NÄHRWERTE SOFORT AUSLESEN → BESTÄTIGEN / ANPASSEN ═════════════
+let ph={img:null,items:[],meal:'',time:'',hint:'',desc:'',busy:false,err:''};
+async function phVision(b64){
+  const key=getAiKey(); if(!key) throw new Error('NO_KEY');
+  const prompt=`Foto einer Mahlzeit. Erkenne jedes Lebensmittel einzeln und schätze realistisch die Menge in Gramm (bei Getränken ml) und die Nährwerte für genau diese Menge. Nutze Teller-, Besteck- und Verpackungsgrößen als Maßstab. Kontext: glutenfreie Ernährung, empfindlicher Darm.
+Antworte NUR mit JSON: {"beschreibung":"max. 6 Wörter","lebensmittel":[{"name":"kurz, deutsch","gramm":Zahl,"kcal":Zahl,"protein_g":Zahl,"kh_g":Zahl,"fett_g":Zahl,"ballaststoffe_g":Zahl}],"hinweis":"max. 1 kurzer Satz zu Verträglichkeit/FODMAP, nur wenn relevant, sonst leer","sicherheit":"hoch|mittel|niedrig"}`;
+  const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),45000);
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:1500,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},{type:'text',text:prompt}]}]})});
+    if(!r.ok){ const t=await r.text(); throw new Error(r.status===401?'API-Key ungültig':`API-Fehler ${r.status}: ${t.slice(0,120)}`); }
+    const j=await r.json(); const raw=((j.content||[]).filter(c=>c.type==='text').pop()||{}).text||'';
+    return JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));
+  }catch(e){ if(e.name==='AbortError') throw new Error('Zeitüberschreitung – bitte erneut versuchen'); throw e; }
+  finally{ clearTimeout(tm); }
+}
+function phBuild(){
+  if(document.getElementById('phSheet')) return;
+  const bd=document.createElement('div'); bd.id='phBackdrop'; bd.className='cap-backdrop'; bd.onclick=()=>phClose();
+  const sh=document.createElement('div'); sh.id='phSheet'; sh.className='cap-sheet ph-sheet'; sh.setAttribute('role','dialog'); sh.setAttribute('aria-label','Foto-Mahlzeit bestätigen');
+  document.body.appendChild(bd); document.body.appendChild(sh);
+}
+function phOpen(){ phBuild(); document.getElementById('phSheet').classList.add('open'); document.getElementById('phBackdrop').classList.add('open'); document.body.style.overflow='hidden'; phRender(); }
+function phClose(){ const s=document.getElementById('phSheet'); if(!s) return; s.classList.remove('open'); document.getElementById('phBackdrop').classList.remove('open'); document.body.style.overflow=''; }
+function phItem(name,g,per100,src){ return {name,g:Math.max(0,Math.round(g||0)),per100:per100||null,src:src||'ki'}; }
+function phNut(it){ const p=it.per100; if(!p) return null; const f=it.g/100; return {kcal:Math.round(p.kcal*f),p:Math.round(p.p*f*10)/10,kh:Math.round(p.kh*f*10)/10,f:Math.round(p.f*f*10)/10,bs:p.bs!=null?Math.round(p.bs*f*10)/10:null}; }
+async function quickPhotoCapture(evt){
+  const file=evt.target.files&&evt.target.files[0]; evt.target.value=''; if(!file) return;
+  const slot=viewKey()===todayKey()&&typeof getNextMealSlot==='function'?getNextMealSlot():null;
+  ph={img:null,items:[],meal:(slot&&FS_MEALS.includes(slot.type)?slot.type:guessTypeFromTime()),time:nowTime(),hint:'',desc:'',busy:true,err:'',conf:''};
+  if(!FS_MEALS.includes(ph.meal)) ph.meal='Snack';
+  phOpen();
+  try{ ph.img=await compressImageToDataUrl(file); }catch(e){ ph.busy=false; ph.err='Foto konnte nicht gelesen werden: '+e.message; phRender(); return; }
+  phRender();
+  if(!getAiKey()){ ph.busy=false; ph.err='NO_KEY'; phRender(); return; }
+  try{
+    const res=await phVision(ph.img.split(',')[1]);
+    ph.desc=res.beschreibung||''; ph.hint=res.hinweis||''; ph.conf=res.sicherheit||'';
+    ph.items=(res.lebensmittel||[]).filter(x=>x&&x.name).map(x=>{ const g=+x.gramm||100; const per=v=>g?(+v||0)*100/g:0; return phItem(x.name,g,{kcal:per(x.kcal),p:per(x.protein_g),kh:per(x.kh_g),f:per(x.fett_g),bs:x.ballaststoffe_g!=null?per(x.ballaststoffe_g):null}); });
+    if(!ph.items.length) ph.err='Auf dem Foto wurde kein Essen erkannt.';
+  }catch(e){ ph.err=e.message||'Analyse fehlgeschlagen'; }
+  ph.busy=false; phRender();
+}
+function phRender(){
+  const sh=document.getElementById('phSheet'); if(!sh) return;
+  const tot=ph.items.reduce((a,it)=>{ const n=phNut(it); if(n){ a.kcal+=n.kcal; a.p+=n.p; a.kh+=n.kh; a.f+=n.f; } return a; },{kcal:0,p:0,kh:0,f:0});
+  const warn=ph.items.map(it=>({it,s:ghFoodStatus(it.name)})).filter(x=>x.s.list==='meiden');
+  let body='';
+  if(ph.busy) body=`<div class="cap-busy"><span class="cap-spin"></span> Nährwerte werden ausgelesen …</div>`;
+  else if(ph.err==='NO_KEY') body=`<div class="ph-err">Für das Auslesen braucht es deinen Anthropic-API-Key. <button type="button" class="sc-link" onclick="phClose();showScreen('profil');setTimeout(()=>{const k=document.getElementById('aiApiKey');if(k){k.scrollIntoView({behavior:'smooth',block:'center'});k.focus();}},150)">Jetzt im Profil hinterlegen</button></div>`;
+  else if(ph.err) body=`<div class="ph-err">${escHtml(ph.err)}</div>`;
+  if(!ph.busy&&(ph.items.length||ph.err)){
+    body+=`<div class="ph-items">${ph.items.map((it,i)=>{ const n=phNut(it); const st=ghFoodStatus(it.name); return `<div class="ph-row">
+        <span class="mm-dot ${st.list||''}"></span>
+        <input class="ph-name" value="${escHtml(it.name)}" onchange="phSetName(${i},this.value)" aria-label="Lebensmittel">
+        <span class="ph-g"><button type="button" onclick="phStep(${i},-1)" aria-label="weniger">−</button><input type="number" inputmode="numeric" value="${it.g}" onchange="phSetG(${i},this.value)" aria-label="Gramm"><small>g</small><button type="button" onclick="phStep(${i},1)" aria-label="mehr">＋</button></span>
+        <span class="ph-k">${n?n.kcal:'–'}<small>kcal</small></span>
+        <button type="button" class="ph-del" onclick="ph.items.splice(${i},1);phRender()" aria-label="Entfernen">✕</button>
+        <div class="ph-mac">${n?`E ${String(n.p).replace('.',',')} g · KH ${String(n.kh).replace('.',',')} g · F ${String(n.f).replace('.',',')} g`:'Nährwerte unbekannt'}</div>
+      </div>`; }).join('')}
+      <button type="button" class="ph-add" onclick="phAdd()">＋ Lebensmittel hinzufügen</button></div>`;
+  }
+  sh.innerHTML=`<div class="qa-grip"></div>
+    <div class="ph-head">${ph.img?`<img src="${ph.img}" alt="">`:'<div class="ph-ph"></div>'}<div><b>${escHtml(ph.desc||'Mahlzeit vom Foto')}</b>
+      ${!ph.busy&&ph.items.length?`<span class="ph-tot"><b>${tot.kcal} kcal</b> · E ${Math.round(tot.p)} g · KH ${Math.round(tot.kh)} g · F ${Math.round(tot.f)} g</span>`:''}
+      ${ph.conf&&!ph.busy?`<span class="ph-conf">Schätzung · Sicherheit ${escHtml(ph.conf)}</span>`:''}</div>
+      <button type="button" class="cap-x" onclick="phClose()" aria-label="Schließen">✕</button></div>
+    <div class="ph-meta"><select onchange="ph.meal=this.value">${FS_MEALS.map(m=>`<option${m===ph.meal?' selected':''}>${m}</option>`).join('')}</select><input type="time" value="${ph.time}" onchange="ph.time=this.value"></div>
+    ${body}
+    ${warn.length?`<div class="ph-warn">⚠ Auf deiner Meiden-Liste: ${warn.map(x=>escHtml(x.it.name)).join(', ')}</div>`:''}
+    ${ph.hint&&!ph.busy?`<div class="ph-hint">${escHtml(ph.hint)}</div>`:''}
+    <div class="cap-actions"><button type="button" class="cap-sec" onclick="phClose()">Verwerfen</button><button type="button" class="cap-pri" ${ph.busy||!ph.items.length?'disabled':''} onclick="phSave()">${ph.items.length?'Bestätigen & speichern':'Speichern'}</button></div>`;
+}
+function phSetName(i,v){ const it=ph.items[i]; if(!it) return; it.name=v.trim()||it.name; if(it.src!=='ki'||!it.per100){ const l=lookupFoodLib(it.name), m=ghMatchFood(it.name); const p=(l&&l.per100)||(m?{kcal:m.kcal,p:m.p,kh:m.kh,f:m.f,bs:m.bs}:null); if(p){ it.per100=p; it.src='db'; } } phRender(); }
+function phSetG(i,v){ const it=ph.items[i]; if(!it) return; it.g=Math.max(0,Math.round(parseFloat(String(v).replace(',','.'))||0)); phRender(); }
+function phStep(i,d){ const it=ph.items[i]; if(!it) return; const step=it.g>=200?25:it.g>=50?10:5; it.g=Math.max(0,it.g+d*step); phRender(); }
+function phAdd(){ const n=prompt('Lebensmittel (z. B. Reis 150 g):'); if(!n) return; const g=ghParseGrams(n)||100; const name=n.replace(/\d+\s*(g|ml)\b/i,'').trim()||n; const l=lookupFoodLib(name), m=ghMatchFood(name); const p=(l&&l.per100)||(m?{kcal:m.kcal,p:m.p,kh:m.kh,f:m.f,bs:m.bs}:null); ph.items.push(phItem(name.charAt(0).toUpperCase()+name.slice(1),g||(m&&m.por)||100,p,'db')); phRender(); }
+function phSave(){
+  if(!ph.items.length) return;
+  const items=ph.items.filter(it=>it.g>0).map(it=>{ const n=phNut(it); const o={name:it.name,menge:String(it.g),portion:{label:'g',g:1,count:it.g},foto:true}; if(it.per100){ o.per100=it.per100; if(n) o.naehrwerte=n; } return o; });
+  const tot=items.reduce((a,o)=>{ const n=o.naehrwerte; if(n){ a.k+=n.kcal; a.p+=n.p; a.kh+=n.kh; a.f+=n.f; } return a; },{k:0,p:0,kh:0,f:0});
+  const ai={beschreibung:ph.desc,kalorien_geschaetzt:Math.round(tot.k),protein_g:Math.round(tot.p*10)/10,kh_g:Math.round(tot.kh*10)/10,fett_g:Math.round(tot.f*10)/10,
+    lebensmittel:items.map(o=>({name:o.name,menge:o.menge+' g',kalorien:o.naehrwerte?o.naehrwerte.kcal:null,protein_g:o.naehrwerte?o.naehrwerte.p:0,kh_g:o.naehrwerte?o.naehrwerte.kh:0,fett_g:o.naehrwerte?o.naehrwerte.f:0})),
+    fodmap_hinweis:ph.hint||'',bestaetigt:true};
+  const e={id:Date.now(),date:viewKey(),time:ph.time||nowTime(),type:ph.meal,food:itemsToFoodText(items),drink:'',note:'',photo:ph.img,aiAnalysis:ai,manualItems:items};
+  db.entries=db.entries||[]; db.entries.push(e);
+  items.forEach(o=>{ try{ addToFoodMemory(o.name); rememberFood(o); }catch(x){} });
+  save(); try{ renderToday(); }catch(x){} try{ renderTimeline(); }catch(x){}
+  phClose();
+  if(typeof capToastUndo==='function'){ cap.undo=null; const t=document.getElementById('capToast')||(()=>{ const d=document.createElement('div'); d.id='capToast'; d.className='cap-toast'; document.body.appendChild(d); return d; })();
+    t.innerHTML=`<span>✓ ${escHtml(ph.meal)} gespeichert · ${Math.round(tot.k)} kcal</span><button type="button" onclick="phUndo(${e.id})">Rückgängig</button>`; t.classList.add('show'); clearTimeout(t._tm); t._tm=setTimeout(()=>t.classList.remove('show'),6000); }
+}
+function phUndo(id){ db.entries=(db.entries||[]).filter(e=>e.id!==id); save(); try{ renderToday(); renderTimeline(); }catch(x){} const t=document.getElementById('capToast'); if(t) t.classList.remove('show'); toast('↩ Rückgängig gemacht'); }
+
+
+// ═════════════ UX-ÜBERARBEITUNG: Struktur, Gruppierung, Leerzustände ═════════════
+function uxTitleOf(c){ const t=c&&c.querySelector(':scope > .card-title, :scope > .toggle-card-header .card-title, :scope > .gs-head .card-title'); return t?t.textContent.trim():''; }
+function uxCardsIn(screen){ return [...screen.querySelectorAll(':scope > .card')]; }
+function uxFind(screen,re){ return uxCardsIn(screen).find(c=>re.test(uxTitleOf(c))); }
+function uxSection(label,hint){ const s=document.createElement('div'); s.className='ux-sec'; s.innerHTML=`<span>${label}</span>${hint?`<small>${hint}</small>`:''}`; return s; }
+// Karte einklappbar machen (Titel antippen)
+function uxCollapse(card,open){
+  if(!card||card.classList.contains('ux-col')) return;
+  const head=card.querySelector(':scope > .card-title')||card.querySelector(':scope > .toggle-card-header');
+  if(!head) return;
+  card.classList.add('ux-col'); if(open) card.classList.add('ux-open');
+  head.classList.add('ux-col-head'); head.setAttribute('role','button'); head.setAttribute('tabindex','0'); head.setAttribute('aria-expanded',open?'true':'false');
+  const chev=document.createElement('span'); chev.className='ux-chev'; chev.setAttribute('aria-hidden','true'); head.appendChild(chev);
+  const toggle=e=>{ if(e.target.closest('input,label.switch,button:not(.ux-col-head)')) return; const o=card.classList.toggle('ux-open'); head.setAttribute('aria-expanded',o?'true':'false'); };
+  head.addEventListener('click',toggle); head.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(e); } });
+}
+// ── Heute: Tages-Check entschlacken ──
+function uxTagesCheck(){
+  const card=oiCardByTitle('Tages-Check'); if(!card||card._ux) return; card._ux=true;
+  const blk=sel=>{ const el=card.querySelector(sel); return el&&el.closest('.check-block'); };
+  const stress=blk('#stressRange'), bef=blk('#befindenRange'), work=blk('.work-row'), ctx=blk('#ghContextRow'), act=blk('#aktivitaetChipRow');
+  const title=card.querySelector(':scope > .card-title');
+  // Reihenfolge: Befinden, Stress, Arbeit, Besonderheiten, Aktivität
+  let cur=title; [bef,stress,work,ctx,act].forEach(b=>{ if(b){ cur.after(b); cur=b; } });
+  // Details in einen Aufklapper
+  const det=document.createElement('details'); det.className='ux-more';
+  det.innerHTML='<summary>Details &amp; Notizen <small>Arbeitszeiten, Auslöser, Notiz zum Befinden</small></summary><div class="ux-more-body"></div>';
+  const body=det.querySelector('.ux-more-body');
+  const add=(label,els)=>{ els=els.filter(Boolean); if(!els.length) return; const g=document.createElement('div'); g.className='ux-field'; g.innerHTML=`<label class="ux-label">${label}</label>`; els.forEach(e=>g.appendChild(e)); body.appendChild(g); };
+  const times=card.querySelector('#arbeitBeginn'); add('Arbeitszeit',[times&&times.closest('.time-field-row'),card.querySelector('#arbeitDetail')]);
+  add('Stress-Auslöser',[card.querySelector('#stressFactorInput'),card.querySelector('#stressFactorSuggestions')]);
+  add('Notiz zum Befinden',[card.querySelector('#befindenNotiz')]);
+  add('Weitere Aktivität',[card.querySelector('#aktivitaetText')]);
+  (cur||title).after(det);
+  const ad=card.querySelector('#arbeitDetail'); if(ad) ad.placeholder='z. B. Nachtflug, Simulator, Standby';
+  const sf=card.querySelector('#stressFactorInput'); if(sf) sf.placeholder='z. B. Dienst, Schlafmangel';
+  const bn=card.querySelector('#befindenNotiz'); if(bn) bn.placeholder='z. B. müde nach Nachtflug, Bauch ruhig';
+  // Notizen vorhanden → Aufklapper offen anzeigen
+  const d=getTodayData(); if(d.arbeitDetail||d.befindenNotiz||d.arbeitBeginn) det.open=true;
+}
+// ── Insights: in Abschnitte gliedern ──
+function uxInsights(){
+  const ins=document.getElementById('screen-insights'); if(!ins||ins._ux) return; ins._ux=true;
+  const head=ins.querySelector('.oi-page-head');
+  const get=id=>document.getElementById(id);
+  const groups=[
+    ['Muster in deinen Daten','Was dir guttut – und was nicht',[get('tmCard'),get('ghTolCard'),uxFind(ins,/Ernährungs-Tests/)]],
+    ['Ernährung','Nährstoffe, Plan und Einkauf',[get('ghNutriCard'),get('ghPlanCard'),get('recipeCard'),get('shoppingListCard')]],
+    ['KI-Auswertungen','Brauchen deinen API-Key',[get('analyseCard'),get('tagesabschlussCard'),get('trendCard'),uxFind(ins,/Bericht erstellen/),document.querySelector('#screen-insights .gutty-card')]],
+    ['Referenz','',[uxFind(ins,/Statistiken/)]],
+  ];
+  let cur=head;
+  groups.forEach(([label,hint,cards])=>{ cards=cards.filter(Boolean); if(!cards.length) return; const s=uxSection(label,hint); cur.after(s); cur=s; cards.forEach(c=>{ cur.after(c); cur=c; }); });
+  uxCollapse(uxFind(ins,/Statistiken/),false);
+}
+// ── Profil: gruppieren, Anleitungen einklappen, Doppeltes ausblenden ──
+function uxProfile(){
+  const prof=document.getElementById('screen-profil'); if(!prof||prof._ux) return; prof._ux=true;
+  const f=re=>uxFind(prof,re);
+  const carb=f(/Gewicht\s*&\s*Carb/); if(carb) carb.classList.add('ux-hidden');   // durch „Aufbau-Ziel“ ersetzt
+  const zr=document.getElementById('profileZeitraum');
+  if(zr){ const g=zr.closest('.profile-field')||zr.parentElement; if(g) g.classList.add('ux-hidden'); }
+  const head=document.createElement('div'); head.className='oi-page-head'; head.innerHTML='<h2>Profil</h2><p>Ziele, Verbindungen und Einstellungen.</p>';
+  if(!prof.querySelector(':scope > .oi-page-head')) prof.prepend(head);
+  const groups=[
+    ['Ziele & Körper',[f(/Aufbau-Ziel/),f(/Nährstoffziele/),f(/Trink-Ziele/),f(/^Ziele/),f(/Mein Profil/)]],
+    ['App',[f(/Kernmodus/),f(/Motivation/),f(/Erinnerungen/)]],
+    ['Verbindungen',[f(/KI-Bilderkennung/),f(/Garmin-Trainings/),f(/Health-Daten automatisch/),f(/Arbeits-Kalender/)]],
+    ['Daten',[document.getElementById('oiBackupCard'),f(/^Daten$/)]],
+  ];
+  { const dc=f(/^Daten$/); const t=dc&&dc.querySelector('.card-title'); if(t){ const ic=t.querySelector('svg'); t.textContent=' Export & Löschen'; if(ic) t.prepend(ic); } }
+  let cur=prof.querySelector(':scope > .oi-page-head');
+  groups.forEach(([label,cards])=>{ cards=cards.filter(Boolean); if(!cards.length) return; const s=uxSection(label); cur.after(s); cur=s; cards.forEach(c=>{ cur.after(c); cur=c; }); });
+  // lange Karten einklappen (Titel zeigt Status)
+  [f(/Nährstoffziele/),f(/Trink-Ziele/),f(/^Ziele/),f(/Mein Profil/),f(/Erinnerungen/),f(/Garmin-Trainings/),f(/Health-Daten automatisch/),f(/Arbeits-Kalender/),f(/^Daten$/)].forEach(c=>uxCollapse(c,false));
+  const ki=f(/KI-Bilderkennung/); uxCollapse(ki,!getAiKey());
+  const bk=document.getElementById('oiBackupCard'); uxCollapse(bk,false);
+}
+// ── Verträglichkeit: Listen kürzen ──
+function uxTolLists(){
+  document.querySelectorAll('#ghTolCard .gh-list').forEach(list=>{
+    const items=[...list.querySelectorAll(':scope > .gh-food')]; if(items.length<=5) return;
+    items.slice(5).forEach(i=>i.classList.add('ux-hide'));
+    const b=document.createElement('button'); b.type='button'; b.className='ux-showall'; b.textContent=`Alle ${items.length} anzeigen`;
+    b.onclick=()=>{ const open=list.classList.toggle('ux-all'); b.textContent=open?'Weniger anzeigen':`Alle ${items.length} anzeigen`; };
+    items[items.length-1].after(b);
+  });
+}
+// ── Nährstoffbilanz: ehrlicher Leerzustand bei zu wenig Daten ──
+function uxNutriEmpty(){
+  const el=document.getElementById('ghNutriCard'); if(!el) return;
+  let w; try{ w=ghWeekNutrients(todayKey()); }catch(e){ return; }
+  if(!w.days||w.coverage>=0.3) return;
+  el.innerHTML=`<div class="card-title">${oiIcon('chart')} Nährstoffbilanz · letzte 7 Tage</div>
+    <div class="ux-empty">${oiIcon('chart')}<b>Noch zu wenig Nährstoffdaten</b><span>Nur für ${Math.round(w.coverage*100)} % deiner Lebensmittel sind Mikronährstoffe bekannt. Erfasse Mahlzeiten über die Suche oder per Foto – dann zeigt die Bilanz Zink, Omega-3, Magnesium und Vitamine verlässlich.</span></div>`;
+}
+function uxInit(){
+  try{ uxTagesCheck(); }catch(e){ console.warn('uxTagesCheck',e); }
+  try{ uxInsights(); }catch(e){ console.warn('uxInsights',e); }
+  try{ uxProfile(); }catch(e){ console.warn('uxProfile',e); }
+  const _rt=ghRenderTolerance; ghRenderTolerance=function(){ const r=_rt.apply(this,arguments); try{ uxTolLists(); }catch(e){} return r; };
+  const _rn=ghRenderNutrition; ghRenderNutrition=function(){ const r=_rn.apply(this,arguments); try{ uxNutriEmpty(); }catch(e){} return r; };
+  try{ uxTolLists(); uxNutriEmpty(); }catch(e){}
+  document.body.classList.add('ux-v2');
+}
 
 // ── EXPORT ────────────────────────────────────────────────────────────
 function exportData(){
