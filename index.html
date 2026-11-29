@@ -1546,6 +1546,10 @@ body.ux-v2{--ux-r-card:20px;--ux-r-ctl:12px;--ux-h:44px;--ux-line:rgba(25,61,53,
 .jm-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
 .jm-legend .g{background:#D7EBC0}.jm-legend .m{background:#F4E3B5}.jm-legend .b{background:#F6CFC4}.jm-legend .h{background:#CFDCEB}.jm-legend .r{background:none;border:2px solid var(--oi-forest,#193D35)}
 @media (prefers-color-scheme:dark){.jm-fill.g{fill:#3C5A35}.jm-fill.m{fill:#5E5230}.jm-fill.b{fill:#6A3B31}.jm-fill.h{fill:#33465C}.jm-fill.none{fill:rgba(255,255,255,.05)}.jm-track{stroke:rgba(255,255,255,.1)}.jm-arc{stroke:var(--oi-lime,#D5EF8B)}.jm-day.sel{outline-color:var(--oi-lime,#D5EF8B)}}
+.tm-month{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:2px 0 10px}.tm-month b{font-size:15px}.tm-month .cal-nav-btn:disabled{opacity:.3;cursor:default}
+/* Stuhlgang im Tagesvergleich besser sichtbar */
+.ux-v2 .tm-st{width:7px;height:16px;top:1px;margin-left:-3.5px;border-radius:3px;box-shadow:0 0 0 1.5px var(--oi-surface,#fff)}
+.ux-v2 .tm-l-st{width:6px!important;height:12px!important}
 </style>
 </head>
 <body>
@@ -6204,7 +6208,7 @@ function renderWeek(){
     if(dd.aktivitaet&&(dd.aktivitaet.items||[]).length) chips.push(`🏃 ${dd.aktivitaet.items.map(it=>it.act).join(', ')}`);
   if(dd.supplements&&(dd.supplements.items||[]).length) chips.push(`💊 ${dd.supplements.items.map(it=>it.name.split(' ').slice(1).join(' ')).join(', ')}`);
     if(dd.arbeit) chips.push(`💼 ${dd.arbeit}`);
-    if((dd.stuhlgang||[]).length) chips.push(`🚽 ×${dd.stuhlgang.length}`);
+    (dd.stuhlgang||[]).slice().sort((x,z)=>String(x.time).localeCompare(String(z.time))).forEach(st=>chips.push(`🚽 ${st.time||''} ${stoolLabelFor(key,st.skala).replace(/^\S+\s/,'')}`));
     if(db.water?.[key]) chips.push(`💧 ${Math.round(db.water[key]*10)/10}×`);
     const caff=db.caffeine?.[key];
     if(caff&&(caff.kaffee||caff.espresso)) chips.push(`☕ ${caff.kaffee||0}${caff.milch?' 🥛':''} · 🍵 ${caff.espresso||0}`);
@@ -9504,7 +9508,7 @@ function oiBindPlus(btn){
 
 
 // ═════════════ INSIGHTS: TAGESVERLÄUFE VERGLEICHEN & BESTES TIMING ═════════════
-let tm={range:14,filter:'alle',inclConf:false};
+let tm={range:14,filter:'alle',inclConf:false,month:null};
 const tmHM=m=>{ if(m==null||isNaN(m)) return '–'; m=Math.round(m); const mm=((m%1440)+1440)%1440; return `${String(Math.floor(mm/60)).padStart(2,'0')}:${String(mm%60).padStart(2,'0')}`; };
 const tmMin=t=>{ const x=String(t||'').match(/^(\d{1,2}):(\d{2})/); return x?(+x[1])*60+(+x[2]):null; };
 const tmDur=m=>{ if(m==null) return '–'; const s=m<0?'−':''; m=Math.abs(Math.round(m)); const h=Math.floor(m/60), r=m%60; return s+(h?`${h} h${r?' '+r+' min':''}`:`${r} min`); };
@@ -9602,10 +9606,18 @@ function tmBuild(){
   const head=ins.querySelector('.oi-page-head'); head?head.after(c):ins.prepend(c);
 }
 function tmSet(key,val){ tm[key]=val; tmRender(); }
+function tmFirstKey(){ const ks=[...(db.entries||[]).map(e=>e.date),...Object.keys(db.dayData||{})].filter(Boolean).sort(); return ks[0]||todayKey(); }
+function tmCanShift(d){ if(!tm.month) return false; const n=new Date(tm.month.y,tm.month.m+d,1); const t=swissTodayAsLocalDate(); if(d>0) return n<=new Date(t.getFullYear(),t.getMonth(),1); const f=tmFirstKey(); return n>=new Date(+f.slice(0,4),+f.slice(5,7)-1,1); }
+function tmShiftMonth(d){ if(!tmCanShift(d)) return; const n=new Date(tm.month.y,tm.month.m+d,1); tm.month={y:n.getFullYear(),m:n.getMonth()}; tmRender(); }
 function tmRender(){
   const c=document.getElementById('tmCard'); if(!c) return;
   const end=addDaysToDateKey(todayKey(),-1);
-  const keys=[]; for(let i=0;i<tm.range;i++) keys.push(addDaysToDateKey(end,-i));
+  const keys=[];
+  if(tm.range==='monat'){
+    if(!tm.month){ const t=swissTodayAsLocalDate(); tm.month={y:t.getFullYear(),m:t.getMonth()}; }
+    const dim=new Date(tm.month.y,tm.month.m+1,0).getDate();
+    for(let d=dim;d>=1;d--){ const k=`${tm.month.y}-${String(tm.month.m+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`; if(k<=end) keys.push(k); }
+  } else for(let i=0;i<tm.range;i++) keys.push(addDaysToDateKey(end,-i));
   // Auswertung über ALLE vorhandenen Tage (inkl. Daten aus der alten Version)
   const known=[...(db.entries||[]).map(e=>e.date),...Object.keys(db.dayData||{})].filter(Boolean).sort();
   const span=known.length?Math.min(730,Math.max(1,Math.round((new Date(end+'T12:00:00')-new Date(known[0]+'T12:00:00'))/864e5)+1)):60;
@@ -9674,8 +9686,9 @@ function tmRender(){
     ${enough?bestLine+tips+table:`<div class="tm-empty">Für Timing-Hinweise braucht es je mindestens 3 gute und 3 schlechte Tage mit erfasstem Stuhl am Folgetag. Bisher: <b>${A.good}</b> gute, <b>${A.bad}</b> schlechte. Die Verläufe unten kannst du schon vergleichen.</div>`}
     <div class="tm-ctrl">
       <div class="tm-seg">${[['alle','Alle'],['gut','Gute'],['schlecht','Schlechte']].map(([v,l])=>`<button type="button" class="${tm.filter===v?'on':''}" onclick="tmSet('filter','${v}')">${l}</button>`).join('')}</div>
-      <div class="tm-seg">${[[14,'14 T'],[28,'28 T']].map(([v,l])=>`<button type="button" class="${tm.range===v?'on':''}" onclick="tmSet('range',${v})">${l}</button>`).join('')}</div>
+      <div class="tm-seg">${[[14,'14 T'],[28,'28 T'],["'monat'",'Monat']].map(([v,l])=>`<button type="button" class="${String(tm.range)===String(v).replace(/'/g,'')?'on':''}" onclick="tmSet('range',${v})">${l}</button>`).join('')}</div>
     </div>
+    ${tm.range==='monat'?`<div class="tm-month"><button type="button" class="cal-nav-btn" onclick="tmShiftMonth(-1)" aria-label="Vorheriger Monat"${tmCanShift(-1)?'':' disabled'}>‹</button><b>${MONTH_NAMES[tm.month.m]} ${tm.month.y}</b><button type="button" class="cal-nav-btn" onclick="tmShiftMonth(1)" aria-label="Nächster Monat"${tmCanShift(1)?'':' disabled'}>›</button></div>`:''}
     <div class="tm-grid">
       <div class="tm-row tm-axis"><div class="tm-lbl"></div><div class="tm-strip">${[0,6,12,18,24].map(h=>`<i style="left:${h/24*100}%">${h}</i>`).join('')}</div><div class="tm-out"></div></div>
       ${enough?medianRow('Ø gut','g',goodMed)+medianRow('Ø schlecht','b',badMed):''}
@@ -9815,7 +9828,7 @@ function bulkKcalTraining(){ const c=bulkCfg(), w=ghWeight(); if(!c.target||!w) 
 
 
 // ═════════════ UPDATE-CHECK: neue Version auf GitHub erkennen und auf Tipp laden ═════════════
-const APP_VERSION='2026-11-29.10';
+const APP_VERSION='2026-11-29.12';
 let _updShown=false;
 async function appCheckUpdate(){
   if(_updShown||navigator.onLine===false||!/^https?:/.test(location.protocol)) return;
