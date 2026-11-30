@@ -115,12 +115,12 @@ body{font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 .nutrient-streak-row{display:flex;align-items:center;gap:8px;background:var(--orange-light);border-radius:12px;padding:9px 12px;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--orange)}
 .food-test-card{background:var(--gray);border-radius:16px;padding:13px 14px;margin-bottom:10px}
 .food-test-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-.food-test-title{font-family:var(--font-serif);font-size:14.5px;font-weight:700}
+.food-test-title{overflow-wrap:anywhere;font-family:var(--font-serif);font-size:14.5px;font-weight:700}
 .food-test-del{background:none;border:none;color:var(--gray-dark);font-size:16px;cursor:pointer;padding:2px 6px}
 .food-test-meta{font-size:10.5px;color:var(--gray-dark);margin-bottom:10px}
-.food-test-compare{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.food-test-col{background:var(--surface);border-radius:12px;padding:10px}
-.food-test-col-label{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;color:var(--gray-dark);margin-bottom:6px}
+.food-test-compare{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.food-test-col{min-width:0;background:var(--surface);border-radius:12px;padding:10px}
+.food-test-col-label{overflow-wrap:anywhere;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;color:var(--gray-dark);margin-bottom:6px}
 .food-test-col.with .food-test-col-label{color:var(--orange)}
 .food-test-col.without .food-test-col-label{color:var(--green)}
 .food-test-stat{display:flex;justify-content:space-between;font-size:12px;margin-top:4px}
@@ -444,11 +444,12 @@ textarea.form-input{min-height:68px;resize:none}
 .akt-row-del:active{transform:scale(.85)}
 
 /* ── AKTIVITÄTEN-KACHELN (Icon-Grid) ──────────────────────────── */
-.akt-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.akt-tile{background:var(--gray);border:2px solid transparent;border-radius:16px;padding:11px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:all .15s;position:relative}
+.akt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media (max-width:340px){.akt-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.akt-tile{min-width:0;background:var(--gray);border:2px solid transparent;border-radius:16px;padding:11px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:all .15s;position:relative}
 .akt-tile:active{transform:scale(.93)}
 .akt-tile-icon{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;background:var(--surface);box-shadow:0 1px 3px rgba(16,24,40,.08)}
-.akt-tile-label{font-size:10.5px;font-weight:700;color:var(--text);text-align:center;line-height:1.15}
+.akt-tile-label{font-size:10.5px;font-weight:700;color:var(--text);text-align:center;line-height:1.15;max-width:100%;overflow-wrap:anywhere;hyphens:auto}
 .akt-tile.selected{background:var(--green-light);border-color:var(--green)}
 .akt-tile.picking{background:var(--blue-light);border-color:var(--blue);box-shadow:0 0 0 2px var(--blue-light)}
 .akt-tile-check{position:absolute;top:5px;right:5px;width:16px;height:16px;border-radius:50%;background:var(--green);color:#fff;font-size:9px;display:none;align-items:center;justify-content:center;font-weight:800}
@@ -1608,6 +1609,11 @@ body.ux-v2{--ux-r-card:20px;--ux-r-ctl:12px;--ux-h:44px;--ux-line:rgba(25,61,53,
 /* Kontrast im Dunkelmodus & Spruch umbrechen */
 .hd-quote{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;max-width:min(36ch,calc(100vw - 150px))}
 @media (prefers-color-scheme:dark){.gh-tags span{background:rgba(213,239,139,.16)!important;color:#D5EF8B!important}.gs-toggle{color:#E8F0E8!important;border-color:rgba(255,255,255,.14)!important}}
+.fs-ai-row{display:flex;gap:12px;align-items:center;width:calc(100% - 32px);margin:10px 16px 14px;padding:12px 14px;border:1px dashed var(--oi-line,#cfd8d3);border-radius:14px;background:transparent;text-align:left;font:inherit;color:inherit;cursor:pointer}
+.fs-ai-row b{display:block;font-size:14px;font-weight:600}.fs-ai-row small{display:block;font-size:12px;opacity:.65;margin-top:2px}
+.fs-ai-ic{flex:0 0 32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--oi-lime,#D5EF8B);color:var(--oi-forest,#193D35)}
+.fs-ai-ic svg{width:18px;height:18px}.fs-ai-row:disabled{opacity:.6}
+body.dark .fs-ai-row{border-color:rgba(255,255,255,.18)}
 </style>
 </head>
 <body>
@@ -2582,6 +2588,7 @@ function persistToIdb(){
   return idbSet('db',db).catch(e=>{ console.warn('IndexedDB-Speichern fehlgeschlagen',e); toast('⚠️ Speichern fehlgeschlagen'); });
 }
 function save(){
+  if(window._ghWiping) return;   // nach „Alle Daten löschen“ nichts mehr zurückschreiben
   db._savedAt=Date.now();
   if(localStorage.getItem(DB_IDB_ONLY_FLAG)!=='1'){
     try{ localStorage.setItem(DB_KEY,JSON.stringify(db)); }
@@ -2606,6 +2613,15 @@ async function loadDbFromIdb(){
 function flushPendingSave(){ if(_idbSaveTimer) persistToIdb(); }
 window.addEventListener('pagehide',flushPendingSave);
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') flushPendingSave(); });
+// Tageswechsel: Wer „heute“ angesehen hat, landet nach Mitternacht bzw. beim Zurückkehren in die App automatisch beim neuen Tag
+let _ghLastToday=null, _ghViewWasToday=true;
+function ghCheckDayRollover(){
+  const t=todayKey();
+  if(_ghLastToday&&t!==_ghLastToday&&_ghViewWasToday&&viewKey()===_ghLastToday){ try{ goToToday(); }catch(e){} }
+  _ghLastToday=t; _ghViewWasToday=viewKey()===t;
+}
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'){ _ghLastToday=todayKey(); _ghViewWasToday=viewKey()===_ghLastToday; } else ghCheckDayRollover(); });
+setInterval(()=>{ if(document.visibilityState==='visible') ghCheckDayRollover(); },60000);
 
 // ── SCHWEIZER LOKALZEIT — alle Uhrzeiten/Daten in der App laufen auf
 // Europe/Zurich, unabhängig vom tatsächlichen Standort/Zeitzone des Geräts ──
@@ -2913,13 +2929,14 @@ window.onload=async function(){
   coreBuild(); coreApply(); { const _rdC=renderDay; renderDay=function(){ const r=_rdC.apply(this,arguments); try{ coreRenderExtras(); }catch(e){} return r; }; }
   setTimeout(uxInit,0);
   setTimeout(ghBrandInit,30);
+  setTimeout(()=>{ try{ if(ghBackfillNutrients()){ save(); if(typeof oiScheduleRefresh==='function') oiScheduleRefresh(); } }catch(_){ } },80);
   tmBuild(); { const _ss=showScreen; showScreen=function(n){ const r=_ss.apply(this,arguments); if(n==='insights') try{ tmRender(); }catch(e){ console.warn(e); } return r; }; }
   { const _rt2=renderToday; renderToday=function(){ const r=_rt2.apply(this,arguments); ghRenderMeals(); return r; }; ghRenderMeals(); }
   renderHeaderDate();
   loadProfile();
   renderDay();
   setTimeNow();
-  handleURLHealth();   // Automatisierung: Schlaf via Kurzbefehle aus Health/Garmin
+  try{ handleURLHealth(); }catch(e){ console.warn('Health-Import',e); toast('Kurzbefehl-Daten konnten nicht gelesen werden'); }   // Automatisierung: Schlaf via Kurzbefehle aus Health/Garmin
   if(db.profile&&db.profile.calendarIcsUrl) fetchWorkCalendar(true); // leiser Versuch, Arbeit heute automatisch zu erkennen
   updateAiStatus();
   applyBudenofalkVisibility();
@@ -2971,7 +2988,7 @@ window.addEventListener('scroll',updateScrollTopVisibility,{passive:true});
 //  ernahrungstagebuch.html#health=schlaf:7.5  (Stunden, optional :Qualität 1-5)
 // ══════════════════════════════════════════════════════════════════════════
 function handleURLHealth(){
-  const hash=decodeURIComponent(window.location.hash||'');
+  let hash=window.location.hash||''; try{ hash=decodeURIComponent(hash); }catch(e){ hash=hash.replace(/%(?![0-9A-Fa-f]{2})/g,'%25'); try{ hash=decodeURIComponent(hash); }catch(_){ } }   // fehlerhafte %-Zeichen aus Kurzbefehlen dürfen den Start nicht abbrechen
   if(!hash.startsWith('#health=')) return;
   history.replaceState(null,'',window.location.pathname+window.location.search);
   // Zahlen aus Kurzbefehlen robust lesen: "8’432", "8.432", "8 432 Anzahl", "512,4 kcal"
@@ -3447,27 +3464,39 @@ function selectWork(btn){
   saveDayField('arbeit',btn.dataset.w);
 }
 // ── KALENDER-ABO (ICS) — bestmögliche automatische Erkennung des Arbeitstyps ──
+function icsParseDate(v){
+  // YYYYMMDD | YYYYMMDDTHHMMSS | YYYYMMDDTHHMMSSZ → lokaler Kalendertag als Date (00:00)
+  const m=String(v||'').match(/(\d{4})(\d{2})(\d{2})(?:T(\d{2})(\d{2})(\d{2})?(Z)?)?/); if(!m) return null;
+  if(m[4]==null) return {d:new Date(+m[1],+m[2]-1,+m[3]),allDay:true};
+  const t=m[7]?new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0))):new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0));
+  return {d:t,allDay:false};
+}
 function matchTodayWorkFromICS(icsText,dateKey){
-  const todayStr=(dateKey||todayKey()).replace(/-/g,''); // YYYYMMDD, ICS-übliches Format
-  const events=icsText.split('BEGIN:VEVENT').slice(1);
+  const dk=dateKey||todayKey(); const [y,mo,da]=dk.split('-').map(Number);
+  const dayStart=new Date(y,mo-1,da), dayEnd=new Date(y,mo-1,da+1);
+  const text=String(icsText||'').replace(/\r?\n[ \t]/g,'');   // gefaltete Zeilen (RFC 5545) zusammenfügen
+  const events=text.split('BEGIN:VEVENT').slice(1);
+  const hits=[];
   for(const ev of events){
-    const dtMatch=ev.match(/DTSTART[^:]*:(\d{8})/);
-    if(!dtMatch||dtMatch[1]!==todayStr) continue;
-    const summaryMatch=ev.match(/SUMMARY:(.*)/);
-    const summary=summaryMatch?summaryMatch[1].trim():'';
+    const st=icsParseDate((ev.match(/\nDTSTART[^:\n]*:([^\r\n]+)/)||[])[1]); if(!st) continue;
+    let en=icsParseDate((ev.match(/\nDTEND[^:\n]*:([^\r\n]+)/)||[])[1]);
+    const endD=en?en.d:(st.allDay?new Date(st.d.getFullYear(),st.d.getMonth(),st.d.getDate()+1):new Date(st.d.getTime()+1));
+    if(!(st.d<dayEnd&&endD>dayStart)) continue;   // Ereignis überlappt den Tag (auch mehrtägige Umläufe)
+    const summary=((ev.match(/\nSUMMARY[^:\n]*:([^\r\n]*)/)||[])[1]||'').replace(/\\,/g,',').trim();
     const lower=summary.toLowerCase();
     let label=null;
-    if(/flug|flight|fdp|dienst|duty/.test(lower)) label='Fliegen';
+    if(/dienstfrei|\bfrei\b|\boff\b|urlaub|ferien|vacation|leave/.test(lower)) label='Frei';
+    else if(/flug|flight|fdp|duty|dienst|umlauf|rotation|standby|reserve/.test(lower)) label='Fliegen';
     else if(/home\s?office|hoffice/.test(lower)) label='Homeoffice';
-    else if(/büro|office|meeting/.test(lower)) label='Büro';
-    else if(/frei|off\b|urlaub|vacation|leave/.test(lower)) label='Frei';
-    if(label) return {label,summary};
+    else if(/büro|office|meeting|simulator|sim\b|training|schulung/.test(lower)) label='Büro';
+    if(label) hits.push({label,summary});
   }
-  return null;
+  // Fliegen hat Vorrang, wenn mehrere Einträge den Tag betreffen
+  return hits.find(h=>h.label==='Fliegen')||hits[0]||null;
 }
 async function fetchWorkCalendar(silent){
   const urlInput=document.getElementById('calendarIcsUrl');
-  const url=(urlInput&&urlInput.value||'').trim();
+  const url=((urlInput&&urlInput.value)||(db.profile&&db.profile.calendarIcsUrl)||'').trim();
   const statusEl=document.getElementById('calendarIcsStatus');
   if(!url){ if(!silent&&statusEl) statusEl.textContent='Bitte zuerst eine ICS-Adresse eintragen.'; return; }
   db.profile=db.profile||{}; db.profile.calendarIcsUrl=url; save();
@@ -3483,7 +3512,7 @@ async function fetchWorkCalendar(silent){
         : `⚠️ Kalender erfolgreich geladen, aber kein passender Eintrag für heute gefunden (oder Stichworte nicht erkannt).`;
       statusEl.style.color=match?'var(--green)':'var(--gray-dark)';
     }
-    if(match&&viewKey()===todayKey()){
+    if(match&&viewKey()===todayKey()&&!(silent&&getTodayData().arbeit)){   // manuelle Auswahl nicht still überschreiben
       applyWork(match.label);
       saveDayField('arbeit',match.label);
       if(!silent) toast('📅 Arbeit heute automatisch erkannt: '+match.label);
@@ -4474,7 +4503,7 @@ function renderFoodItemsHTML(items){
       it.ballaststoffe_g?`${it.ballaststoffe_g}g Ballaststoffe`:''
     ].filter(Boolean).join(' · ');
     return `<div class="food-item-row">
-      <div class="food-item-name">${it.name||''}${it.menge?` <span class="food-item-menge">(${it.menge})</span>`:''}</div>
+      <div class="food-item-name">${escHtml(it.name||'')}${it.menge?` <span class="food-item-menge">(${escHtml(it.menge)})</span>`:''}</div>
       <div class="food-item-macros">${macros}</div>
       ${it.mikros?`<div class="food-item-mikros">🔬 ${it.mikros}</div>`:''}
     </div>`;
@@ -4507,14 +4536,14 @@ function renderAnalysisHTML(p){
   const glabel=p.gluten_risiko==='hoch'?'🌾 Gluten hoch':p.gluten_risiko==='mittel'?'🌾 Gluten mittel':'🌾 Gluten niedrig';
   const macros=[p.kalorien_geschaetzt?`≈ ${p.kalorien_geschaetzt} kcal`:'',p.protein_g?`${p.protein_g}g Protein`:'',p.kh_g?`${p.kh_g}g KH`:'',p.fett_g?`${p.fett_g}g Fett`:''].filter(Boolean).join(' · ');
   return `
-    <strong>🍽 ${p.beschreibung||'—'}</strong><br>
+    <strong>🍽 ${escHtml(p.beschreibung||'—')}</strong><br>
     ${macros?`${macros}<br>`:''}
     ${renderFoodItemsHTML(p.lebensmittel)}
     ${macroDistributionHTML(p)}
-    ${p.sportziel_fit?`<div style="margin-top:6px">🏃 ${p.sportziel_fit}</div>`:''}
-    ${p.gluten_hinweis?`<div style="margin-top:4px">${p.gluten_hinweis}</div>`:''}
-    ${p.fodmap_hinweis?`<div style="margin-top:4px">${p.fodmap_hinweis}</div>`:''}
-    ${p.empfehlung?`<div style="margin-top:5px;font-style:italic">💡 ${p.empfehlung}</div>`:''}
+    ${p.sportziel_fit?`<div style="margin-top:6px">🏃 ${escHtml(p.sportziel_fit)}</div>`:''}
+    ${p.gluten_hinweis?`<div style="margin-top:4px">${escHtml(p.gluten_hinweis)}</div>`:''}
+    ${p.fodmap_hinweis?`<div style="margin-top:4px">${escHtml(p.fodmap_hinweis)}</div>`:''}
+    ${p.empfehlung?`<div style="margin-top:5px;font-style:italic">💡 ${escHtml(p.empfehlung)}</div>`:''}
     <div style="margin-top:8px">
       <span class="fodmap-badge ${glevel}">${glabel}</span>
       <span class="fodmap-badge ${level}">${levelLabel}</span>
@@ -4757,7 +4786,7 @@ function renderZiele(){
     <div class="akt-row" style="${z.done?'opacity:.5':''}" onclick="toggleZielDone(${z.id})">
       <div class="akt-row-icon">${z.done?'✅':'🎯'}</div>
       <div class="akt-row-info">
-        <span class="akt-row-name" style="${z.done?'text-decoration:line-through':''}">${z.text}</span>
+        <span class="akt-row-name" style="${z.done?'text-decoration:line-through':''}">${escHtml(z.text)}</span>
         <span class="akt-row-meta ziel-due ${due.cls}">${due.text}</span>
       </div>
       <button type="button" class="akt-row-del" onclick="event.stopPropagation();removeZiel(${z.id})">−</button>
@@ -4796,8 +4825,13 @@ function applyTeeVisibility(){
   if(row) row.style.display=enabled?'':'none';
 }
 function saveProfile(){
-  db.profile={name:document.getElementById('profileName').value,ziel:document.getElementById('profileZiel').value,zeitraum:document.getElementById('profileZeitraum').value};
-  save(); loadProfile();
+  // nur die drei Textfelder übernehmen – alle übrigen Profilwerte (Zielgewicht, Eiweiß, Kernmodus, Kalender …) bleiben erhalten
+  db.profile=db.profile||{};
+  db.profile.name=document.getElementById('profileName').value;
+  db.profile.ziel=document.getElementById('profileZiel').value;
+  db.profile.zeitraum=document.getElementById('profileZeitraum').value;
+  save();
+  try{ oiGreeting(); }catch(e){}
 }
 
 // ── MANUELLE LEBENSMITTEL-TABELLE (Speisen tabellarisch mit Gramm-Menge) ──
@@ -5004,7 +5038,7 @@ function applyStressFactorSuggestion(name){
 }
 function renderManualItemsHTML(items){
   if(!items||!items.length) return '';
-  return `<div class="food-item-list">${items.map(it=>`<div class="food-item-row"><div class="food-item-name">${it.name}${it.menge?` <span class="food-item-menge">(${it.menge} g)</span>`:''}${it.naehrwerte&&it.naehrwerte.kcal!=null?` <span class="food-item-menge">· ${it.naehrwerte.kcal} kcal</span>`:''}</div></div>`).join('')}</div>`;
+  return `<div class="food-item-list">${items.map(it=>`<div class="food-item-row"><div class="food-item-name">${escHtml(it.name)}${it.menge?` <span class="food-item-menge">(${escHtml(it.menge)} g)</span>`:''}${it.naehrwerte&&it.naehrwerte.kcal!=null?` <span class="food-item-menge">· ${it.naehrwerte.kcal} kcal</span>`:''}</div></div>`).join('')}</div>`;
 }
 
 // ══════════════════════════════════════════════════════════════════════════
@@ -5018,12 +5052,8 @@ async function generateRecipeSuggestions(){
   const dateKey=viewKey();
   const entries=(db.entries||[]).filter(e=>e.date===dateKey);
   const consumed=entries.reduce((acc,e)=>{
-    if(e.aiAnalysis){
-      acc.kcal+=e.aiAnalysis.kalorien_geschaetzt||0;
-      acc.p+=e.aiAnalysis.protein_g||0;
-      acc.kh+=e.aiAnalysis.kh_g||0;
-      acc.f+=e.aiAnalysis.fett_g||0;
-    }
+    const m=ghEntryMacros(e); if(!m.known) return acc;   // zählt auch manuell erfasste Lebensmittel mit
+    acc.kcal+=m.kcal||0; acc.p+=m.p||0; acc.kh+=m.kh||0; acc.f+=m.f||0;
     return acc;
   },{kcal:0,p:0,kh:0,f:0});
   const hour=swissNowParts().hour;
@@ -5045,7 +5075,7 @@ function renderRecipeSuggestions(list){
   body.innerHTML=list.map(r=>`
     <div class="akt-item" style="margin-top:10px">
       <div class="akt-item-header"><span class="akt-item-name">🍽 ${r.titel||''}</span></div>
-      ${r.beschreibung?`<div style="font-size:12px;color:var(--gray-dark);margin:4px 0">${r.beschreibung}</div>`:''}
+      ${r.beschreibung?`<div style="font-size:12px;color:var(--gray-dark);margin:4px 0">${escHtml(r.beschreibung)}</div>`:''}
       ${r.zutaten&&r.zutaten.length?`<div style="font-size:12px;margin-top:5px"><b>Zutaten:</b> ${r.zutaten.join(', ')}</div>`:''}
       ${r.zubereitung?`<div style="font-size:12px;margin-top:5px"><b>Zubereitung:</b> ${r.zubereitung}</div>`:''}
       <div style="font-size:11.5px;color:var(--gray-dark);margin-top:7px">≈ ${r.kalorien||'?'} kcal · ${r.protein_g||0}g P · ${r.kh_g||0}g KH · ${r.fett_g||0}g F</div>
@@ -5185,10 +5215,10 @@ function renderTagesabschluss(){
   const zieleHtml=data.ziele.map(z=>`
     <div style="padding:6px 0;border-bottom:1px solid var(--gray)">
       <div style="display:flex;justify-content:space-between;font-size:12px">
-        <span>${statusIcon[z.status]||''} ${z.name}</span>
+        <span>${statusIcon[z.status]||''} ${escHtml(z.name)}</span>
         <span style="font-weight:700">${z.geschaetzter_wert||'–'}</span>
       </div>
-      ${z.fokus_tipp?`<div style="font-size:11px;color:var(--gray-dark);margin-top:2px">• ${z.fokus_tipp}</div>`:''}
+      ${z.fokus_tipp?`<div style="font-size:11px;color:var(--gray-dark);margin-top:2px">• ${escHtml(z.fokus_tipp)}</div>`:''}
     </div>`).join('');
   body.innerHTML=`
     ${data.tagesfazit?`<div style="font-size:12.5px;line-height:1.5;margin-bottom:10px">• ${data.tagesfazit}${buildInfoToggle('ta-fz',data.tagesfazit_detail)}</div>`:''}
@@ -5245,18 +5275,10 @@ function renderTrendChart(){
 //  HEUTIGE MAKROS — Fortschrittsbalken für Protein/KH/Fett/Ballaststoffe
 // ══════════════════════════════════════════════════════════════════════════
 function computeMacroTotalsForDay(dateKey){
-  const entries=(db.entries||[]).filter(e=>e.date===dateKey);
-  return entries.reduce((acc,e)=>{
-    if(e.aiAnalysis){
-      acc.kcal+=e.aiAnalysis.kalorien_geschaetzt||0;
-      acc.protein+=e.aiAnalysis.protein_g||0;
-      acc.kh+=e.aiAnalysis.kh_g||0;
-      acc.fett+=e.aiAnalysis.fett_g||0;
-      acc.ballaststoffe+=e.aiAnalysis.ballaststoffe_g||0;
-    } else if(e.manualItems&&e.manualItems.length){
-      e.manualItems.forEach(it=>{ const n=it.naehrwerte; if(!n) return;
-        acc.kcal+=n.kcal||0; acc.protein+=n.p||0; acc.kh+=n.kh||0; acc.fett+=n.f||0; acc.ballaststoffe+=n.bs||0; });
-    }
+  // gleiche Rechenregel wie die Mahlzeiten-Karte (ghEntryMacros), damit Tagesziele und Mahlzeiten-Summe übereinstimmen
+  return (db.entries||[]).filter(e=>e.date===dateKey).reduce((acc,e)=>{
+    const m=ghEntryMacros(e); if(!m.known) return acc;
+    acc.kcal+=m.kcal||0; acc.protein+=m.p||0; acc.kh+=m.kh||0; acc.fett+=m.f||0; acc.ballaststoffe+=m.bs||0;
     return acc;
   },{kcal:0,protein:0,kh:0,fett:0,ballaststoffe:0});
 }
@@ -5313,11 +5335,11 @@ function renderNutrientStats(){
         return `
     <div class="nutrient-row">
       <div class="nutrient-row-top">
-        <span class="nutrient-name">${statusIcon[z.status]||''} ${z.name}</span>
+        <span class="nutrient-name">${statusIcon[z.status]||''} ${escHtml(z.name)}</span>
         <span class="nutrient-value" style="color:${color}">${z.geschaetzter_wert||'–'} / ${z.zielwert||'–'}</span>
       </div>
       <div class="nutrient-gauge"><div class="nutrient-gauge-fill" style="width:${pct}%;background:${color}"></div></div>
-      ${z.fokus_tipp?`<div class="nutrient-tip">💡 ${z.fokus_tipp}</div>`:''}
+      ${z.fokus_tipp?`<div class="nutrient-tip">💡 ${escHtml(z.fokus_tipp)}</div>`:''}
     </div>`;
       }).join('');
     }
@@ -5489,20 +5511,20 @@ function renderFoodTests(){
     return `
     <div class="food-test-card">
       <div class="food-test-header">
-        <span class="food-test-title">🔍 "${test.keyword}"</span>
+        <span class="food-test-title">🔍 "${escHtml(test.keyword)}"</span>
         <button type="button" class="food-test-del" onclick="removeFoodTest(${test.id})">✕</button>
       </div>
       <div class="food-test-meta">Läuft seit ${formatShortDate(test.startDate)} · automatische Erkennung in deinen Mahlzeiten-Einträgen</div>
       <div class="food-test-compare">
         <div class="food-test-col with">
-          <div class="food-test-col-label">Mit "${test.keyword}"</div>
+          <div class="food-test-col-label">Mit "${escHtml(test.keyword)}"</div>
           <div class="food-test-stat"><span>Tage</span><b>${stats.with.days}</b></div>
           <div class="food-test-stat"><span>Ø ${stoolUnit}</span><b>${stats.with.avgStool!=null?stats.with.avgStool:'–'}</b></div>
           <div class="food-test-stat"><span>Ø Blähung</span><b>${stats.with.avgBlaeh!=null?stats.with.avgBlaeh:'–'}</b></div>
           <div class="food-test-stat"><span>Ø Energie</span><b>${stats.with.avgEnergie!=null?stats.with.avgEnergie:'–'}</b></div>
         </div>
         <div class="food-test-col without">
-          <div class="food-test-col-label">Ohne "${test.keyword}"</div>
+          <div class="food-test-col-label">Ohne "${escHtml(test.keyword)}"</div>
           <div class="food-test-stat"><span>Tage</span><b>${stats.without.days}</b></div>
           <div class="food-test-stat"><span>Ø ${stoolUnit}</span><b>${stats.without.avgStool!=null?stats.without.avgStool:'–'}</b></div>
           <div class="food-test-stat"><span>Ø Blähung</span><b>${stats.without.avgBlaeh!=null?stats.without.avgBlaeh:'–'}</b></div>
@@ -5597,7 +5619,7 @@ function checkReminders(){
   const entries=(db.entries||[]).filter(e=>e.date===tKey);
   const water=(db.water||{})[tKey]||0;
   const lastKey='ernaehrung_last_reminder_'+tKey;
-  const fired=JSON.parse(localStorage.getItem(lastKey)||'[]');
+  let fired=[]; try{ fired=JSON.parse(localStorage.getItem(lastKey)||'[]')||[]; }catch(e){ fired=[]; }
   const fire=(id,title,body)=>{
     if(fired.includes(id)) return;
     try{ new Notification(title,{body}); }catch(e){}
@@ -6060,7 +6082,7 @@ Trackingdaten: ${JSON.stringify(summary)}`
 
 function entryHTML(e){
   const metas=[];
-  if(e.note) metas.push(`<span class="entry-tag">💬 ${e.note}</span>`);
+  if(e.note) metas.push(`<span class="entry-tag">💬 ${escHtml(e.note)}</span>`);
   const esc=s=>(s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 
   // Type buttons for inline edit
@@ -6074,12 +6096,12 @@ function entryHTML(e){
         <div class="entry-time">${e.time}</div>
         <div class="entry-body">
           <span class="entry-type">${e.type}</span>
-          ${e.food?`<div class="entry-food">${e.food}</div>`:''}
-          ${e.drink?`<div class="entry-drink">💧 ${e.drink}</div>`:''}
+          ${e.food?`<div class="entry-food">${escHtml(e.food)}</div>`:''}
+          ${e.drink?`<div class="entry-drink">💧 ${escHtml(e.drink)}</div>`:''}
           ${metas.length?`<div class="entry-meta">${metas.join('')}</div>`:''}
           
           ${e.manualItems&&e.manualItems.length?renderManualItemsHTML(e.manualItems):''}
-          ${e.aiAnalysis?(()=>{const p=e.aiAnalysis;const level=p.warnstufe==='hoch'?'high':p.warnstufe==='mittel'?'mid':'low';const label=p.warnstufe==='hoch'?'⚠️ Hoch':p.warnstufe==='mittel'?'⚠ Mittel':'✅ Niedrig';const glevel=p.gluten_risiko==='hoch'?'high':p.gluten_risiko==='mittel'?'mid':'low';const glabel=p.gluten_risiko==='hoch'?'🌾 Hoch':p.gluten_risiko==='mittel'?'🌾 Mittel':'🌾 Niedrig';const fit=p.sportziel_fit?`<div style="font-size:11px;color:var(--gray-dark);margin-top:4px">🏃 ${p.sportziel_fit}</div>`:'';const empf=p.empfehlung?`<div style="font-size:11px;color:var(--gray-dark);margin-top:4px">💡 ${p.empfehlung}</div>`:'';const items=renderFoodItemsHTML(p.lebensmittel);const dist=macroDistributionHTML(p);const korrBadge=p.korrigiert?'<span class="fodmap-badge low">✏️ Korrigiert</span> ':'';return `${items}${dist}<div style="margin-top:5px">${korrBadge}<span class="fodmap-badge ${glevel}" title="${(p.gluten_hinweis||'').replace(/"/g,'&quot;')}">Gluten: ${glabel}</span> <span class="fodmap-badge ${level}" title="${(p.fodmap_hinweis||'').replace(/"/g,'&quot;')}">FODMAP: ${label}</span></div>${fit}${empf}`;})():(e.food?`<button type="button" class="analyze-text-btn" onclick="event.stopPropagation();analyzeTextEntry(${e.id})" id="analyze-btn-${e.id}">🤖 Nährwerte schätzen (zählt sonst nicht in Makros/Auswertung mit)</button>`:'')}
+          ${e.aiAnalysis?(()=>{const p=e.aiAnalysis;const level=p.warnstufe==='hoch'?'high':p.warnstufe==='mittel'?'mid':'low';const label=p.warnstufe==='hoch'?'⚠️ Hoch':p.warnstufe==='mittel'?'⚠ Mittel':'✅ Niedrig';const glevel=p.gluten_risiko==='hoch'?'high':p.gluten_risiko==='mittel'?'mid':'low';const glabel=p.gluten_risiko==='hoch'?'🌾 Hoch':p.gluten_risiko==='mittel'?'🌾 Mittel':'🌾 Niedrig';const fit=p.sportziel_fit?`<div style="font-size:11px;color:var(--gray-dark);margin-top:4px">🏃 ${escHtml(p.sportziel_fit)}</div>`:'';const empf=p.empfehlung?`<div style="font-size:11px;color:var(--gray-dark);margin-top:4px">💡 ${escHtml(p.empfehlung)}</div>`:'';const items=renderFoodItemsHTML(p.lebensmittel);const dist=macroDistributionHTML(p);const korrBadge=p.korrigiert?'<span class="fodmap-badge low">✏️ Korrigiert</span> ':'';return `${items}${dist}<div style="margin-top:5px">${korrBadge}<span class="fodmap-badge ${glevel}" title="${(p.gluten_hinweis||'').replace(/"/g,'&quot;')}">Gluten: ${glabel}</span> <span class="fodmap-badge ${level}" title="${(p.fodmap_hinweis||'').replace(/"/g,'&quot;')}">FODMAP: ${label}</span></div>${fit}${empf}`;})():(e.food?`<button type="button" class="analyze-text-btn" onclick="event.stopPropagation();analyzeTextEntry(${e.id})" id="analyze-btn-${e.id}">🤖 Nährwerte schätzen (zählt sonst nicht in Makros/Auswertung mit)</button>`:'')}
         </div>
         <div class="entry-actions">
           <button class="entry-edit" onclick="toggleEdit(${e.id})" title="Bearbeiten">✏️</button>
@@ -6510,7 +6532,7 @@ function renderGuttyChat(){
   const box=document.getElementById('guttyChat');
   if(!box) return;
   const hist=db.guttyChat||[];
-  box.innerHTML=hist.slice(-8).map(m=>`<div class="gutty-msg ${m.role}">${m.text}</div>`).join('');
+  box.innerHTML=hist.slice(-8).map(m=>`<div class="gutty-msg ${m.role==='user'?'user':'gutty'}">${escHtml(String(m.text||'').replace(/&lt;/g,'<')).replace(/\n/g,'<br>')}</div>`).join('');
   box.scrollTop=box.scrollHeight;
 }
 async function sendGuttyChat(){
@@ -6519,7 +6541,7 @@ async function sendGuttyChat(){
   if(!q) return;
   if(!getAiKey()){ toast('❗ Bitte zuerst API-Key im Profil hinterlegen'); return; }
   if(!db.guttyChat) db.guttyChat=[];
-  db.guttyChat.push({role:'user',text:q.replace(/</g,'&lt;')});
+  db.guttyChat.push({role:'user',text:q});
   input.value='';
   renderGuttyChat();
   db.guttyChat.push({role:'gutty',text:'🤖 …'});
@@ -6538,10 +6560,10 @@ async function sendGuttyChat(){
 ${getZieleContextText()}Kontext zum heutigen Tag: ${JSON.stringify(context)}
 Frage: "${q}"`
     );
-    db.guttyChat[db.guttyChat.length-1]={role:'gutty',text:raw.replace(/</g,'&lt;')};
+    db.guttyChat[db.guttyChat.length-1]={role:'gutty',text:raw};
   }catch(err){
     const msg=err&&err.message==='NO_KEY'?'Kein API-Key im Profil hinterlegt':(err.message||'Unbekannter Fehler');
-    db.guttyChat[db.guttyChat.length-1]={role:'gutty',text:'❌ '+msg.replace(/</g,'&lt;')};
+    db.guttyChat[db.guttyChat.length-1]={role:'gutty',text:'❌ '+msg};
   }
   save();
   renderGuttyChat();
@@ -6552,7 +6574,7 @@ function renderReportChat(){
   const box=document.getElementById('reportChatMessages');
   if(!box) return;
   const hist=db.reportChat||[];
-  box.innerHTML=hist.map(m=>`<div class="gutty-msg ${m.role==='user'?'user':'gutty'}">${m.text}</div>`).join('');
+  box.innerHTML=hist.map(m=>`<div class="gutty-msg ${m.role==='user'?'user':'gutty'}">${escHtml(String(m.text||'').replace(/&lt;/g,'<')).replace(/\n/g,'<br>')}</div>`).join('');
   box.scrollTop=box.scrollHeight;
 }
 async function sendReportChatMessage(){
@@ -6562,7 +6584,7 @@ async function sendReportChatMessage(){
   if(!getAiKey()){ toast('❗ Bitte zuerst API-Key im Profil hinterlegen'); return; }
   if(!window._lastReport){ toast('❗ Bitte zuerst einen Bericht erstellen'); return; }
   if(!db.reportChat) db.reportChat=[];
-  db.reportChat.push({role:'user',text:q.replace(/</g,'&lt;')});
+  db.reportChat.push({role:'user',text:q});
   input.value='';
   renderReportChat();
   db.reportChat.push({role:'gutty',text:'🤖 …'});
@@ -6576,10 +6598,10 @@ async function sendReportChatMessage(){
 ${getZieleContextText()}Trackingdaten des Zeitraums (JSON): ${JSON.stringify(payload)}
 ${history?'Bisheriger Chatverlauf:\n'+history+'\n':''}Frage: "${q}"`
     );
-    db.reportChat[db.reportChat.length-1]={role:'gutty',text:raw.replace(/</g,'&lt;')};
+    db.reportChat[db.reportChat.length-1]={role:'gutty',text:raw};
   }catch(err){
     const msg=err&&err.message==='NO_KEY'?'Kein API-Key im Profil hinterlegt':(err.message||'Unbekannter Fehler');
-    db.reportChat[db.reportChat.length-1]={role:'gutty',text:'❌ '+msg.replace(/</g,'&lt;')};
+    db.reportChat[db.reportChat.length-1]={role:'gutty',text:'❌ '+msg};
   }
   save();
   renderReportChat();
@@ -7127,7 +7149,7 @@ function fsRenderBrowse(){
       const g=f.lastPortion?f.lastPortion.g*(f.lastPortion.count||1):f.lastGrams;
       html+=fsRowHTML(i,f.name,fsSub([per100&&g?`${Math.round(per100.kcal*g/100)} Kcal`:'',f.lastPortion?fsServingText({portion:f.lastPortion}):(g?`${g} g`:''),f.brand]));
     });
-    html+='<div class="fs-subhead">Grundnahrungsmittel (Richtwerte)</div>';
+    html+=`<div class="fs-subhead">Grundnahrungsmittel (Richtwerte) · über ${typeof GH_FOOD_LIB!=='undefined'?Math.floor(GH_FOOD_LIB.length/50)*50:500} weitere über die Suche</div>`;
     GENERIC_FOODS.forEach(gf=>{
       const i=fs.rows.length;
       fs.rows.push({src:'generic',name:gf.n,per100:{kcal:gf.kcal,p:gf.p,kh:gf.kh,f:gf.f,bs:gf.bs},grams:gf.por,por:gf.por});
@@ -8078,7 +8100,8 @@ function oiBuildProfileExtras(){
 const OI_BACKUP_SKIP=['ernaehrung_ai_key',DB_KEY,DB_IDB_ONLY_FLAG];
 function oiExportBackup(){
   const settings={}; Object.keys(localStorage).filter(k=>k.startsWith('ernaehrung_')&&!OI_BACKUP_SKIP.includes(k)).forEach(k=>settings[k]=localStorage.getItem(k));
-  const data={app:'GutHealth Log',format:1,exportedAt:new Date().toISOString(),db,settings};
+  const dbOut=JSON.parse(JSON.stringify(db)); if(dbOut.profile) delete dbOut.profile.calendarIcsUrl;   // persönliches Kalender-Token bleibt auf dem Gerät
+  const data={app:'GutHealth Log',format:1,exportedAt:new Date().toISOString(),db:dbOut,settings};
   const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=`guthealth-backup-${todayKey()}.json`;
   document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500);
@@ -8102,7 +8125,9 @@ function oiImportBackup(evt){
       }
       if(!confirm(`Backup vom ${(data.exportedAt||'').slice(0,10)||'unbekannten Datum'} mit ${n} Mahlzeiten-Einträgen und ${d} Tagen wiederherstellen? Die aktuellen Daten auf diesem Gerät werden ersetzt.`)) return;
       await idbSet('backup-vor-import',{savedAt:Date.now(),db:JSON.parse(JSON.stringify(db))}).catch(()=>{});
+      const keepIcs=db.profile&&db.profile.calendarIcsUrl;
       db=incoming; normalizeDb(); db._savedAt=Date.now();
+      if(keepIcs){ db.profile=db.profile||{}; if(!db.profile.calendarIcsUrl) db.profile.calendarIcsUrl=keepIcs; }
       Object.entries(data.settings||{}).forEach(([k,v])=>{ if(k.startsWith('ernaehrung_')&&!OI_BACKUP_SKIP.includes(k)) localStorage.setItem(k,v); });
       save(); await persistToIdb(); location.reload();
     }catch(e){ toast('Wiederherstellen fehlgeschlagen: '+e.message,5000); }
@@ -8451,7 +8476,8 @@ function ghDayNutrients(date){
     else if(e.aiAnalysis&&e.aiAnalysis.lebensmittel){ items=e.aiAnalysis.lebensmittel.filter(x=>x.name); fromAi=true; }
     else if(e.food) items=e.food.split(',').map(x=>x.trim()).filter(Boolean).map(n=>({name:n.replace(/\s*\(([^)]*)\)\s*$/,''),mengeText:(n.match(/\(([^)]*)\)/)||[])[1]}));
     let macroDone=false;
-    if(e.aiAnalysis&&!(e.manualItems&&e.manualItems.length)){ const a=e.aiAnalysis; out.kcal+=a.kalorien_geschaetzt||0; out.p+=a.protein_g||0; out.kh+=a.kh_g||0; out.f+=a.fett_g||0; out.bs+=a.ballaststoffe_g||0; macroDone=true; }
+    const em=ghEntryMacros(e);   // Makros nach derselben Regel wie die Mahlzeiten-Karte
+    if(em.known){ out.kcal+=em.kcal||0; out.p+=em.p||0; out.kh+=em.kh||0; out.f+=em.f||0; out.bs+=em.bs||0; macroDone=true; }
     items.forEach(it=>{
       out.items++;
       const n=ghItemNutrients(it,fromAi);
@@ -9163,8 +9189,8 @@ function ghMealRowHTML(e){
   if(open){
     h+=`<div class="mm-detail">`;
     if(e.photo) h+=`<img class="mm-photo" src="${e.photo}" alt="">`;
-    h+=`<div class="mm-items">${items.map(it=>{ const s=ghFoodStatus(it.name); return `<div class="mm-item"><span class="mm-dot ${s.list||''}" title="${s.list?GH_LIST_LABEL[s.list]:'noch keine Einstufung'}"></span><span class="mm-iname">${escHtml(it.name)}</span><span class="mm-iamt">${escHtml(it.amount||'')}</span><span class="mm-ikcal">${it.kcal!=null?Math.round(it.kcal)+' kcal':''}</span></div>`; }).join('')}</div>`;
-    if(m.known) h+=`<div class="mm-macros"><span>Eiweiß <b>${Math.round(m.p)} g</b></span><span>KH <b>${Math.round(m.kh)} g</b></span><span>Fett <b>${Math.round(m.f)} g</b></span>${m.partial?'<span class="mm-part">teilweise</span>':''}</div>`;
+    h+=`<div class="mm-items">${items.map(it=>{ const s=ghFoodStatus(it.name); return `<div class="mm-item"><span class="mm-dot ${s.list||''}" title="${s.list?GH_LIST_LABEL[s.list]:'noch keine Einstufung'}"></span><span class="mm-iname">${escHtml(it.name)}</span><span class="mm-iamt">${escHtml(it.amount||'')}</span><span class="mm-ikcal"${it.est?' title="geschätzt aus Richtwerten"':''}>${it.kcal!=null?(it.est?'≈ ':'')+Math.round(it.kcal)+' kcal':''}</span></div>`; }).join('')}</div>`;
+    if(m.known) h+=`<div class="mm-macros"><span>Eiweiß <b>${Math.round(m.p)} g</b></span><span>KH <b>${Math.round(m.kh)} g</b></span><span>Fett <b>${Math.round(m.f)} g</b></span>${m.partial?'<span class="mm-part">teilweise</span>':(m.est?'<span class="mm-part">teils geschätzt</span>':'')}</div>`;
     if(e.aiAnalysis&&(e.aiAnalysis.empfehlung||e.aiAnalysis.fodmap_hinweis)) h+=`<div class="mm-note">${escHtml([e.aiAnalysis.fodmap_hinweis&&('FODMAP: '+e.aiAnalysis.fodmap_hinweis),e.aiAnalysis.gluten_hinweis&&('Gluten: '+e.aiAnalysis.gluten_hinweis),e.aiAnalysis.empfehlung].filter(Boolean).join(' · '))}</div>`;
     if(e.note) h+=`<div class="mm-note">${escHtml(e.note)}</div>`;
     const armed=_ghDelArm===e.id;
@@ -9230,7 +9256,7 @@ function capFoodItem(raw){
   s=s.replace(/\b(stück|scheiben?|portion(en)?|schüssel|teller|glas|becher|tasse|handvoll|riegel)\b/gi,w=>{ if(/hand/i.test(w)) handful=true; return ' '; }).replace(/^(von|vom|voll)\s+/i,'').replace(/\s+/g,' ').trim();
   if(!s||s.length<2) return null;
   const name=s.charAt(0).toUpperCase()+s.slice(1);
-  const lib=lookupFoodLib(name), db2=ghMatchFood(name);
+  const lib=lookupFoodLib(name), db2=ghMatchFoodLoose(name);
   const per100=(lib&&lib.per100)||(db2?{kcal:db2.kcal,p:db2.p,kh:db2.kh,f:db2.f,bs:db2.bs}:null);
   const por=(lib&&lib.lastGrams)||(db2&&db2.por)||null;
   if(!grams){ if(handful) grams=30; else if(por) grams=Math.round(por*(count||1)); }
@@ -9238,7 +9264,7 @@ function capFoodItem(raw){
 }
 function capLooksLikeFood(s){
   if(capMealOf(s)||/gegessen|\bessen\b|hatte .*(zum|als)|genascht/.test(s)) return true;
-  return s.split(/,| und | mit /).some(p=>{ const w=p.replace(CAP_FILLER,' ').trim(); return w.length>2&&(ghMatchFood(w)||(db.foodLibrary||{})[foodLibKey(w)]); });
+  return s.split(/,| und | mit /).some(p=>{ const w=p.replace(CAP_FILLER,' ').trim(); return w.length>2&&(ghMatchFoodLoose(w)||(db.foodLibrary||{})[foodLibKey(w)]); });
 }
 
 // Regelbasierte Auswertung (ohne KI, funktioniert offline)
@@ -9313,7 +9339,7 @@ function capParseLocal(text){
     });
     if(!foodParts.length) continue;
     const joined=foodParts.join(', ').toLowerCase();
-    const foodish=sentMeal||/gegessen|\bessen\b|genascht|gefrühstückt/.test(sl)||foodParts.some(p=>{ const w=p.replace(CAP_FILLER,' ').trim(); return /^(ein|eine|einen|zwei|drei|vier|\d+)\s+\S/i.test(w)&&w.split(/\s+/).length<=4&&!/(gelaufen|gegangen|runde|stunde|minute|km|mal)\b/i.test(w); })||foodParts.some(p=>{ const w=p.replace(CAP_FILLER,' ').replace(/\b(mit|eine?n?|zwei|drei|\d+\s*g)\b/gi,' ').trim(); return w.length>2&&(ghMatchFood(w)||(db.foodLibrary||{})[foodLibKey(w)]); });
+    const foodish=sentMeal||/gegessen|\bessen\b|genascht|gefrühstückt/.test(sl)||foodParts.some(p=>{ const w=p.replace(CAP_FILLER,' ').trim(); return /^(ein|eine|einen|zwei|drei|vier|\d+)\s+\S/i.test(w)&&w.split(/\s+/).length<=4&&!/(gelaufen|gegangen|runde|stunde|minute|km|mal)\b/i.test(w); })||foodParts.some(p=>{ const w=p.replace(CAP_FILLER,' ').replace(/\b(mit|eine?n?|zwei|drei|\d+\s*g)\b/gi,' ').trim(); return w.length>2&&(ghMatchFoodLoose(w)||(db.foodLibrary||{})[foodLibKey(w)]); });
     if(foodish&&!CAP_SYMPTOM.test(joined)){
       const tf=capTime(joined)||(foodParts.length===clauses.length?t:null);
       const meal=sentMeal||capMealForTime(tf)||lastMeal||guessTypeFromTime(); lastMeal=meal;
@@ -9844,12 +9870,17 @@ function bulkPlan(date){
 function bulkSet(field,v){
   db.profile=db.profile||{};
   if(field==='aufbauTempo') db.profile.aufbauTempo=v;
-  else { const n=parseFloat(String(v).replace(',','.')); if(n>0) db.profile[field]=n; else delete db.profile[field]; }
+  else {
+    const n=parseFloat(String(v).replace(',','.'));
+    const ok=field==='zielGewicht'?(n>30&&n<250):(n>0);
+    if(ok) db.profile[field]=n;
+    else { delete db.profile[field]; if(String(v).trim()!=='') toast(field==='zielGewicht'?'Bitte ein Zielgewicht zwischen 30 und 250 kg eingeben':'Ungültiger Wert'); }
+  }
   if(field==='zielGewicht'&&db.profile.zielGewicht&&!db.profile.aufbauStart) db.profile.aufbauStart={date:todayKey(),w:ghWeight()};
   save(); bulkRenderProfile(); try{ renderToday(); }catch(e){}
 }
 function bulkSetWeight(v){
-  const n=parseFloat(String(v).replace(',','.')); if(!(n>30&&n<250)) return;
+  const n=parseFloat(String(v).replace(',','.')); if(!(n>30&&n<250)){ if(String(v).trim()!=='') toast('Bitte Gewicht zwischen 30 und 250 kg eingeben'); return; }
   const k=todayKey(); if(!db.dayData[k]) db.dayData[k]={stuhlgang:[]}; db.dayData[k].gewicht=n;
   db.profile=db.profile||{}; db.profile.currentWeight=n;
   save(); bulkRenderProfile(); try{ renderToday(); }catch(e){}
@@ -9889,7 +9920,7 @@ function bulkKcalTraining(){ const c=bulkCfg(), w=ghWeight(); if(!c.target||!w) 
 
 
 // ═════════════ UPDATE-CHECK: neue Version auf GitHub erkennen und auf Tipp laden ═════════════
-const APP_VERSION='2026-11-30.6';
+const APP_VERSION='2026-11-30.9';
 let _updShown=false;
 async function appCheckUpdate(){
   if(_updShown||navigator.onLine===false||!/^https?:/.test(location.protocol)) return;
@@ -10178,6 +10209,203 @@ function ghBrandInit(){
   setTimeout(ghSplashHide,650);
 }
 
+// ── Nährwerte für alle Zutaten: fehlende Werte aus der Grundtabelle schätzen, damit Mahlzeiten vollständig summiert werden ──
+[['Pistazien',570,20,17,46,10,2.2,0,120,26,.87,.16,51,0,5,0,3.9,30,'nut'],
+ ['Buchweizenflocken',340,10,68,2.5,4,2.4,0,230,0,.1,.4,30,0,0,0,2.2,50,'cereal'],
+ ['Hirseflocken',360,11,69,4,4,1.7,0,114,0,.4,.3,85,0,0,0,3,50,'cereal'],
+ ['Blutorange',50,.9,10,.2,2.2,.07,0,11,20,.09,.04,30,0,50,0,.1,150,'fruit'],
+ ['Matcha Latte (Hafermilch)',55,1,8,1.8,.6,.2,0,10,0,0,0,0,0,0,0,.4,250,'misc']
+].forEach(r=>{ if(GH_FOOD_DB.some(f=>f.n===r[0])) return; const f={n:r[0],kcal:r[1],p:r[2],kh:r[3],f:r[4],bs:r[5],zn:r[6],o3:r[7],mg:r[8],a:r[9],b1:r[10],b2:r[11],fol:r[12],b12:r[13],c:r[14],d:r[15],fe:r[16],por:r[17],cat:r[18]}; GH_FOOD_DB.push(f); if(!GENERIC_FOODS.includes(f)) GENERIC_FOODS.push(f); });
+Object.assign(GH_ALIASES,{'salmon':'Lachs','lachsfilet':'Lachs','süsskartoffel':'Süßkartoffel (gegart)','süßkartoffeln':'Süßkartoffel (gegart)','süsskartoffeln':'Süßkartoffel (gegart)',
+  'blutorange':'Blutorange','blutorangen':'Blutorange','orangen':'Orange','spiegeleier':'Ei (gekocht)','egg':'Ei (gekocht)','eggs':'Ei (gekocht)',
+  'buchweizen':'Buchweizenflocken','buchweizenflocken':'Buchweizenflocken','hirse':'Hirseflocken','hirseflocken':'Hirseflocken','pistazie':'Pistazien','pistazien':'Pistazien',
+  'matcha':'Matcha Latte (Hafermilch)','olivenöl':'Olivenöl','öl':'Olivenöl','rice':'Reis (gekocht)','chicken':'Hähnchenbrust','potato':'Kartoffeln (gekocht)','potatoes':'Kartoffeln (gekocht)',
+  'spinach':'Spinat (gegart)','carrot':'Karotten (gegart)','carrots':'Karotten (gegart)','oats':'Haferflocken','kürbiskern':'Kürbiskerne','kürbiskerne':'Kürbiskerne','walnuss':'Walnüsse','mandel':'Mandeln'});
+function ghMatchFoodLoose(name){
+  if(!name) return null;
+  let f=ghMatchFood(name); if(f) return f;
+  const canon=ghCanonName(name); if(canon&&canon!==name){ f=ghMatchFood(canon); if(f) return f; }
+  const s=String(name).toLowerCase().replace(/\([^)]*\)/g,' ').replace(/sweet ?potato(es)?/g,'süßkartoffel').replace(/blood ?orange/g,'blutorange');
+  const words=s.replace(/[^a-zäöüß ]/g,' ').split(/\s+/).filter(w=>w.length>1);
+  const keys=Object.keys(GH_ALIASES).filter(k=>k.length>=4).sort((a,b)=>b.length-a.length);
+  const byName=n=>GH_FOOD_DB.find(x=>x.n===n)||null;
+  for(const w0 of words){
+    const vars=new Set([w0,w0.replace(/ss/g,'ß')]);
+    [...vars].forEach(w=>{ ['en','n','e','s'].forEach(suf=>{ if(w.length>suf.length+3&&w.endsWith(suf)) vars.add(w.slice(0,-suf.length)); }); });
+    for(const w of vars){
+      if(GH_ALIASES[w]) return byName(GH_ALIASES[w]);
+      const direct=GH_FOOD_DB.find(x=>x.n.toLowerCase().replace(/\s*\(.*\)/,'')===w); if(direct) return direct;
+    }
+    for(const w of vars){ const k=keys.find(k=>w.endsWith(k)); if(k) return byName(GH_ALIASES[k]); }
+  }
+  return null;
+}
+function ghItemGrams(it){
+  const m=String(it.menge==null?'':it.menge).trim().replace(',','.');
+  if(/^\d+(\.\d+)?$/.test(m)&&parseFloat(m)>0) return parseFloat(m);
+  if(it.portion&&it.portion.g>0) return it.portion.g*(it.portion.count||1);
+  return ghParseGrams(it.menge)||ghParseGrams(it.mengeText)||null;
+}
+const _ghNfTried=new WeakSet(), _ghNfTried_name=new WeakMap();   // Zutaten ohne Treffer nicht bei jedem Speichern erneut suchen
+function ghFillItemNutrients(it){
+  if(!it||!it.name) return false;
+  if(it.naehrwerte&&it.naehrwerte.kcal!=null) return false;
+  if(_ghNfTried.has(it)&&_ghNfTried_name.get(it)===it.name+'|'+(it.menge||'')+'|'+JSON.stringify(it.portion||'')) return false;
+  let per100=it.per100&&it.per100.kcal!=null?it.per100:null, est=false, base=null;
+  if(!per100){ const own=(db.foodLibrary||{})[foodLibKey(it.name)]; if(own&&own.per100&&own.per100.kcal!=null) per100=own.per100; }
+  if(!per100){ base=ghMatchFoodLoose(it.name); if(base){ per100={kcal:base.kcal,p:base.p,kh:base.kh,f:base.f,bs:base.bs}; est=true; } }
+  if(!per100){ _ghNfTried.add(it); _ghNfTried_name.set(it,it.name+'|'+(it.menge||'')+'|'+JSON.stringify(it.portion||'')); return false; }
+  let g=ghItemGrams(it), gEst=false;
+  if(!(g>0)){ base=base||ghMatchFoodLoose(it.name); g=(base&&base.por)||100; gEst=true; }
+  const n=nutrientsFor(per100,g); if(!n||n.kcal==null) return false;
+  it.naehrwerte=n; if(est||gEst) it.naehrwerte.est=true;
+  if(!it.per100){ it.per100=per100; if(est) it.per100Est=true; }
+  return true;
+}
+function ghBackfillNutrients(){
+  let changed=0;
+  (db.entries||[]).forEach(e=>{ (e.manualItems||[]).forEach(it=>{ if(ghFillItemNutrients(it)) changed++; }); });
+  return changed;
+}
+(function(){
+  const _save=save;
+  save=function(){ try{ ghBackfillNutrients(); }catch(_){ } return _save.apply(this,arguments); };
+})();
+ghEntryMacros=function(e){
+  const items=e.manualItems||[];
+  if(items.length){
+    items.forEach(ghFillItemNutrients);
+    const withN=items.filter(it=>it.naehrwerte&&it.naehrwerte.kcal!=null);
+    if(withN.length){ const sum=k=>withN.reduce((s,it)=>s+(it.naehrwerte[k]||0),0);
+      return {kcal:sum('kcal'),p:sum('p'),kh:sum('kh'),f:sum('f'),bs:sum('bs'),known:true,partial:withN.length<items.length,est:withN.some(it=>it.naehrwerte.est)}; }
+  }
+  if(e.aiAnalysis&&e.aiAnalysis.kalorien_geschaetzt) return {kcal:e.aiAnalysis.kalorien_geschaetzt,p:e.aiAnalysis.protein_g||0,kh:e.aiAnalysis.kh_g||0,f:e.aiAnalysis.fett_g||0,bs:e.aiAnalysis.ballaststoffe_g||0,known:true};
+  return {known:false};
+};
+ghEntryItems=function(e){
+  if(e.manualItems&&e.manualItems.length) return e.manualItems.map(it=>({name:it.name,amount:it.portion?fsServingText(it):(it.menge?(/^\d+([.,]\d+)?$/.test(String(it.menge).trim())?it.menge+' g':it.menge):(it.mengeText||'')),kcal:it.naehrwerte&&it.naehrwerte.kcal,est:!!(it.naehrwerte&&it.naehrwerte.est)}));
+  if(e.aiAnalysis&&e.aiAnalysis.lebensmittel) return e.aiAnalysis.lebensmittel.filter(x=>x.name).map(it=>({name:it.name,amount:it.menge||'',kcal:it.kalorien}));
+  return (e.food||'').split(',').map(x=>x.trim()).filter(Boolean).map(n=>({name:n.replace(/\s*\(([^)]*)\)\s*$/,''),amount:(n.match(/\(([^)]*)\)\s*$/)||[])[1]||''}));
+};
+
+const GH_FOOD_LIB_RAW=[["Haferflocken zart",370,13.5,58.7,7,10,50,"oats|haferflocke","Getreide"],["Haferflocken kernig",370,13.5,58.7,7,10,50,"","Getreide"],["Glutenfreie Haferflocken",372,13,60,7,9,50,"gf haferflocken|glutenfreier hafer","Getreide"],["Haferkleie",360,17,48,7,15,20,"oat bran","Getreide"],["Porridge (mit Wasser)",70,2.5,12,1.4,1.7,250,"haferbrei|oatmeal","Getreide"],["Porridge (mit Milch)",110,4.5,14,3.5,1.5,250,"haferbrei mit milch","Getreide"],["Overnight Oats",150,6,20,4.5,2.5,250,"overnight oat","Getreide"],["Granola",450,9,62,17,6,50,"knuspermüsli|crunchy","Getreide"],["Birchermüesli",140,4,20,4.5,2.5,200,"bircher|birchermüsli|bircher müsli","Getreide"],["Cornflakes",380,7,84,0.9,3,30,"corn flakes|maisflocken","Getreide"],["Dinkelflocken",350,13,63,2.5,9,50,"","Getreide"],["Hirseflocken",360,11,69,4,4,50,"","Getreide"],["Buchweizenflocken",340,10,68,2.5,4,50,"","Getreide"],["Reisflocken",360,7,79,0.8,1.5,50,"","Getreide"],["Quinoaflocken",370,14,64,6,7,40,"","Getreide"],["Amaranth (gepufft)",375,14,65,7,9,30,"amaranth pops|amarant","Getreide"],["Quinoa-Pops",375,13,66,6,6,30,"quinoa pops|gepuffte quinoa","Getreide"],["Hirse (roh)",355,10.6,69,3.9,3.8,70,"","Getreide"],["Hirse (gekocht)",119,3.5,23.7,1,1.3,180,"","Getreide"],["Buchweizen (roh)",343,13,71,3.4,10,70,"buckwheat","Getreide"],["Buchweizen (gekocht)",92,3.4,20,0.6,2.7,180,"","Getreide"],["Quinoa (roh)",368,14,64,6,7,70,"","Getreide"],["Quinoa (gekocht)",120,4.4,21,1.9,2.8,180,"","Getreide"],["Amaranth (gekocht)",102,3.8,19,1.6,2.1,150,"","Getreide"],["Reis (roh)",350,7,78,0.6,1.4,70,"rice roh","Getreide"],["Reis (gekocht)",130,2.7,28,0.3,0.4,180,"rice|weisser reis|weißer reis","Getreide"],["Basmatireis (gekocht)",121,3.5,25,0.4,0.4,180,"basmati","Getreide"],["Jasminreis (gekocht)",129,2.7,28,0.2,0.4,180,"jasmin reis","Getreide"],["Vollkornreis (gekocht)",112,2.6,23,0.9,1.8,180,"naturreis|brauner reis|brown rice","Getreide"],["Wildreis (gekocht)",101,4,21,0.3,1.8,150,"","Getreide"],["Risottoreis (gekocht)",130,2.4,29,0.3,0.4,180,"arborio|carnaroli","Getreide"],["Risotto",165,4,22,6,0.5,300,"","Getreide"],["Milchreis",120,3.5,20,2.5,0.3,250,"rice pudding","Getreide"],["Sushi-Reis",150,2.6,33,0.3,0.3,150,"","Getreide"],["Reisnudeln (gekocht)",109,1.8,24,0.2,1,200,"rice noodles","Getreide"],["Glasnudeln (gekocht)",110,0.1,27,0.1,0.5,150,"","Getreide"],["Nudeln (roh)",355,12,71,1.5,3,100,"pasta roh|teigwaren roh","Getreide"],["Nudeln (gekocht)",158,5.8,31,0.9,1.8,220,"pasta|teigwaren|spaghetti|penne|fusilli|makkaroni|hörnli","Getreide"],["Vollkornnudeln (gekocht)",149,6,28,1.5,4,220,"vollkornpasta","Getreide"],["Glutenfreie Nudeln (gekocht)",150,3,32,1,1.5,220,"gf nudeln|gf pasta|glutenfreie pasta","Getreide"],["Linsennudeln (gekocht)",150,11,21,1.5,5,200,"linsenpasta|red lentil pasta","Getreide"],["Kichererbsennudeln (gekocht)",160,10,24,2.5,6,200,"kichererbsenpasta","Getreide"],["Spätzli",180,6,31,3.5,1.5,200,"spätzle","Getreide"],["Gnocchi",150,3.5,32,0.5,1.5,200,"","Getreide"],["Ravioli (gefüllt)",200,8,28,6,2,250,"tortellini","Getreide"],["Lasagne",150,8,14,7,1.2,350,"","Getreide"],["Couscous (gekocht)",112,3.8,23,0.2,1.4,180,"","Getreide"],["Bulgur (gekocht)",83,3.1,19,0.2,4.5,180,"","Getreide"],["Polenta (gekocht)",70,1.6,15,0.4,0.8,200,"maisgriess","Getreide"],["Maisgriess (roh)",360,8.5,75,1.5,4,60,"","Getreide"],["Hartweizengriess",350,12,70,1,4,40,"griess","Getreide"],["Kartoffeln (gekocht)",77,2,17,0.1,2,200,"kartoffel|potato|salzkartoffeln|pellkartoffeln|gschwellti|härdöpfel|erdäpfel","Getreide"],["Ofenkartoffeln",110,2.5,19,3,2.2,200,"bratkartoffeln aus dem ofen|backkartoffel","Getreide"],["Bratkartoffeln",150,2.5,20,7,2,200,"brägel","Getreide"],["Rösti",170,2.5,19,9,2,200,"roesti","Getreide"],["Kartoffelstock",100,2,14,4,1.3,200,"kartoffelpüree|stock|kartoffelbrei|mashed potatoes","Getreide"],["Pommes frites",290,3.5,36,15,3,150,"pommes|fries|pommes frites","Getreide"],["Kartoffelgratin",130,4,12,7,1.2,250,"gratin","Getreide"],["Kroketten",210,3,27,10,2,120,"","Getreide"],["Süßkartoffel (gegart)",90,2,21,0.1,3.3,200,"süsskartoffel|sweet potato|batate","Getreide"],["Süßkartoffel-Pommes",180,2,27,7,3.5,150,"süsskartoffel pommes|sweet potato fries","Getreide"],["Maniok (gekocht)",160,1.4,38,0.3,1.8,150,"cassava|yuca","Getreide"],["Kochbanane (gekocht)",120,0.8,31,0.2,2.3,150,"plantain","Getreide"],["Vollkornbrot",220,8,38,2.5,7,50,"","Brot & Backwaren"],["Ruchbrot",240,8,46,1.5,5,50,"","Brot & Backwaren"],["Halbweissbrot",250,8,49,1.5,3.5,50,"","Brot & Backwaren"],["Weißbrot / Toast",265,8,49,3.5,2.5,30,"weissbrot|toast|toastbrot","Brot & Backwaren"],["Dinkelbrot",240,9,44,2,5,50,"","Brot & Backwaren"],["Roggenbrot",210,6,40,1.2,7,50,"","Brot & Backwaren"],["Pumpernickel",180,5,34,1,9,40,"","Brot & Backwaren"],["Sauerteigbrot",240,8,46,1.5,3,50,"sourdough","Brot & Backwaren"],["Zopf",300,9,48,8,2,50,"butterzopf|hefezopf","Brot & Backwaren"],["Brötchen (Weizen)",270,9,52,2,3,55,"semmel|weggli|brötli|schrippe|brötchen","Brot & Backwaren"],["Vollkornbrötchen",250,10,43,3,6,60,"","Brot & Backwaren"],["Laugenbrezel",280,8,56,2,2.5,80,"brezel|bretzel|laugenbrötchen|laugengipfel","Brot & Backwaren"],["Gipfeli",410,8,45,22,2,50,"croissant|buttergipfeli","Brot & Backwaren"],["Glutenfreies Brot",250,3,45,6,5,50,"gf brot|glutenfrei brot|gluten free bread","Brot & Backwaren"],["Glutenfreies Toastbrot",250,2.5,46,5.5,6,30,"gf toast","Brot & Backwaren"],["Glutenfreie Brötchen",255,3,48,5,5,60,"gf brötchen","Brot & Backwaren"],["Glutenfreies Knäckebrot",380,6,77,4,6,10,"gf knäckebrot","Brot & Backwaren"],["Knäckebrot",370,10,66,3,14,10,"knäcke|wasa","Brot & Backwaren"],["Reiswaffeln",390,8,82,3,4,10,"reiswaffel|rice cakes","Brot & Backwaren"],["Maiswaffeln",385,8,80,3,6,8,"","Brot & Backwaren"],["Zwieback",410,10,74,6,5,10,"","Brot & Backwaren"],["Tortilla-Wrap",300,8,50,7,3,60,"wrap|tortilla|weizentortilla","Brot & Backwaren"],["Mais-Tortilla",220,6,45,3,6,30,"corn tortilla","Brot & Backwaren"],["Pita-Brot",275,9,56,1.2,2.2,60,"pita|fladenbrot","Brot & Backwaren"],["Naan",290,9,50,6,2,90,"","Brot & Backwaren"],["Bagel",260,10,50,1.5,2.5,90,"","Brot & Backwaren"],["Burgerbrötchen",270,9,48,4.5,2.5,60,"burger bun","Brot & Backwaren"],["Pancakes",225,6,29,9,1,80,"pfannkuchen amerikanisch|pancake","Brot & Backwaren"],["Crêpes",200,6,25,8,0.8,60,"crepe|omelette sucrée","Brot & Backwaren"],["Waffeln",300,7,37,14,1,60,"waffel","Brot & Backwaren"],["Pizza Margherita",250,10,31,9,2,350,"pizza","Brot & Backwaren"],["Pizza Salami",270,11,29,12,2,350,"","Brot & Backwaren"],["Glutenfreie Pizza",240,7,34,8,2,300,"gf pizza","Brot & Backwaren"],["Quiche",260,8,17,18,1,200,"wähe|käsewähe","Brot & Backwaren"],["Gemüsewähe",200,6,17,12,1.5,200,"","Brot & Backwaren"],["Fruchtwähe",220,3.5,30,10,1.5,150,"apfelwähe|früchtewähe","Brot & Backwaren"],["Blätterteig",390,5,37,24,1.5,50,"","Brot & Backwaren"],["Kuchen (Rührkuchen)",400,6,50,20,1,80,"rührkuchen|marmorkuchen|cake","Brot & Backwaren"],["Schokoladenkuchen",420,6,50,22,3,80,"brownie|schokokuchen","Brot & Backwaren"],["Käsekuchen",300,7,25,19,0.5,120,"cheesecake","Brot & Backwaren"],["Apfelkuchen",260,3,35,12,1.5,120,"apfelstrudel","Brot & Backwaren"],["Muffin",400,6,50,19,1.5,90,"","Brot & Backwaren"],["Donut",420,5,50,22,1.5,60,"berliner|krapfen","Brot & Backwaren"],["Kekse (Butterkekse)",450,7,72,15,2,10,"keks|cookies|guetzli|butterkeks","Brot & Backwaren"],["Schokoladenkekse",490,6,63,24,3,12,"cookie|schoko cookie","Brot & Backwaren"],["Haferkekse",450,7,65,18,4,15,"","Brot & Backwaren"],["Glutenfreie Kekse",470,4,70,19,2,10,"gf kekse","Brot & Backwaren"],["Hähnchenbrust",165,31,0,3.6,0,150,"poulet|pouletbrust|chicken breast|hähnchen|huhn|hühnchen|hühnerbrust|pouletbrüstli","Fleisch"],["Hähnchenschenkel",210,26,0,12,0,150,"pouletschenkel|chicken thigh|hähnchenkeule","Fleisch"],["Hähnchen-Geschnetzeltes",150,24,2,5,0,150,"poulet geschnetzeltes","Fleisch"],["Chicken Nuggets",270,15,17,16,1,120,"nuggets","Fleisch"],["Grillhähnchen",215,24,0,13,0,200,"brathähnchen|güggeli|rotisserie chicken","Fleisch"],["Putenbrust",135,30,0,1.5,0,150,"truthahn|trute|turkey","Fleisch"],["Putenaufschnitt",105,20,1,2,0,30,"truthahn aufschnitt","Fleisch"],["Rindfleisch (mager)",170,26,0,7,0,150,"rind|beef|rindfleisch","Fleisch"],["Rindersteak",180,27,0,8,0,200,"steak|rumpsteak|entrecôte|entrecote|filet|rinderfilet","Fleisch"],["Rinderhack",250,20,0,19,0,125,"hackfleisch|hack|gehacktes|minced beef|ground beef","Fleisch"],["Rinderhack (mager)",170,21,0,9,0,125,"tatar","Fleisch"],["Hackbraten",220,15,6,15,0.5,150,"fleischkäse hausgemacht","Fleisch"],["Burger-Patty",250,19,1,19,0,120,"burger|patty","Fleisch"],["Rindsragout",150,25,0,5,0,150,"gulasch|ragout","Fleisch"],["Kalbfleisch",120,21,0,4,0,150,"kalb|kalbsschnitzel","Fleisch"],["Kalbsbratwurst",250,12,1,22,0,130,"bratwurst|olma","Fleisch"],["Schweinefilet",120,22,0,3.5,0,150,"schweinefleisch|schwein|pork","Fleisch"],["Schweinekotelett",220,24,0,14,0,180,"kotelett","Fleisch"],["Schweinebauch",350,17,0,31,0,100,"bauch","Fleisch"],["Schnitzel (paniert)",230,20,10,12,0.5,150,"wiener schnitzel|paniertes schnitzel","Fleisch"],["Cordon bleu",270,20,10,17,0.5,200,"","Fleisch"],["Lammfleisch",230,23,0,15,0,150,"lamm|lammkotelett","Fleisch"],["Hirsch",120,22,0,3,0,150,"wild|reh","Fleisch"],["Rinderleber",135,20,4,3.6,0,100,"leber","Fleisch"],["Speck",450,14,0,43,0,20,"bacon|frühstücksspeck","Fleisch"],["Schinken (gekocht)",110,19,1,3.5,0,30,"kochschinken|hinterschinken|schinken","Fleisch"],["Rohschinken",250,27,0,16,0,30,"prosciutto|parmaschinken|serrano|rohschinken","Fleisch"],["Bündnerfleisch",180,38,1,3,0,25,"trockenfleisch|bresaola","Fleisch"],["Salami",390,23,1,33,0,25,"","Fleisch"],["Cervelat",270,12,2,24,0,100,"cervela|klöpfer","Fleisch"],["Wienerli",270,13,1,24,0,50,"wiener|würstchen|frankfurter","Fleisch"],["Lyoner",290,12,1,27,0,30,"fleischwurst","Fleisch"],["Leberkäse",290,12,1,27,0,100,"fleischkäse","Fleisch"],["Chorizo",450,24,2,38,0,30,"","Fleisch"],["Döner Kebab",230,12,20,11,1.5,350,"kebab|döner","Fleisch"],["Hotdog",250,10,24,13,1,150,"hot dog","Fleisch"],["Lachs",208,20,0,13,0,125,"salmon|lachsfilet","Fisch & Meeresfrüchte"],["Räucherlachs",180,23,0,10,0,50,"smoked salmon|rauchlachs","Fisch & Meeresfrüchte"],["Forelle",150,21,0,7,0,150,"trout","Fisch & Meeresfrüchte"],["Makrele",205,19,0,14,0,125,"mackerel","Fisch & Meeresfrüchte"],["Hering",160,18,0,10,0,100,"matjes","Fisch & Meeresfrüchte"],["Sardinen (Dose)",210,25,0,12,0,80,"sardinen","Fisch & Meeresfrüchte"],["Thunfisch (Dose, natur)",116,26,0,1,0,80,"thon|tuna|thunfisch","Fisch & Meeresfrüchte"],["Thunfisch (frisch)",130,24,0,3,0,150,"thunfischsteak","Fisch & Meeresfrüchte"],["Kabeljau",82,18,0,0.7,0,150,"dorsch|cod","Fisch & Meeresfrüchte"],["Seelachs",80,18,0,0.9,0,150,"köhler","Fisch & Meeresfrüchte"],["Zander",84,19,0,0.7,0,150,"","Fisch & Meeresfrüchte"],["Egli",90,19,0,1,0,150,"eglifilet|barsch|perch","Fisch & Meeresfrüchte"],["Dorade",120,20,0,4,0,150,"dorade royale|goldbrasse","Fisch & Meeresfrüchte"],["Wolfsbarsch",120,20,0,4,0,150,"loup de mer|branzino","Fisch & Meeresfrüchte"],["Pangasius",90,15,0,3,0,150,"","Fisch & Meeresfrüchte"],["Tilapia",96,20,0,1.7,0,150,"","Fisch & Meeresfrüchte"],["Fischstäbchen",200,12,18,9,1,120,"fish sticks","Fisch & Meeresfrüchte"],["Garnelen",100,20,0.5,1.5,0,100,"crevetten|shrimps|prawns|scampi","Fisch & Meeresfrüchte"],["Muscheln",90,14,3.5,2.2,0,150,"miesmuscheln|mussels","Fisch & Meeresfrüchte"],["Tintenfisch",90,16,3,1.4,0,150,"calamari|octopus","Fisch & Meeresfrüchte"],["Sushi (Maki)",150,5,27,2,1,150,"maki|sushi","Fisch & Meeresfrüchte"],["Lachs-Sushi (Nigiri)",170,7,27,3,0.5,150,"nigiri","Fisch & Meeresfrüchte"],["Ei (gekocht)",155,13,1.1,11,0,60,"ei|eier|gekochtes ei|egg|eggs","Eier & Milchprodukte"],["Spiegelei",195,13.5,0.8,15,0,60,"spiegeleier|fried egg","Eier & Milchprodukte"],["Rührei",150,10,1.5,11,0,120,"scrambled eggs","Eier & Milchprodukte"],["Omelett",155,11,1,12,0,150,"omelette","Eier & Milchprodukte"],["Eiklar",48,11,0.7,0.2,0,33,"eiweiss|eiweiß ei|egg white","Eier & Milchprodukte"],["Eigelb",320,16,0.3,28,0,17,"eidotter","Eier & Milchprodukte"],["Milch (3,5 %)",64,3.3,4.8,3.5,0,200,"vollmilch|milch","Eier & Milchprodukte"],["Milch (1,5 %)",47,3.4,4.9,1.5,0,200,"drink milch|halbfett milch","Eier & Milchprodukte"],["Magermilch",35,3.5,4.9,0.1,0,200,"","Eier & Milchprodukte"],["Laktosefreie Milch",47,3.4,4.9,1.5,0,200,"laktosefrei milch|lactosefreie milch","Eier & Milchprodukte"],["Buttermilch",37,3.5,4,0.5,0,200,"","Eier & Milchprodukte"],["Kefir",60,3.5,4,3.5,0,200,"","Eier & Milchprodukte"],["Laktosefreier Kefir",55,3.3,4,3,0,200,"","Eier & Milchprodukte"],["Joghurt nature (3,5 %)",66,3.8,4.6,3.5,0,180,"naturjoghurt|jogurt|joghurt","Eier & Milchprodukte"],["Joghurt nature (1,5 %)",50,4,4.5,1.5,0,180,"magerjoghurt","Eier & Milchprodukte"],["Laktosefreier Joghurt",60,4,5,2.5,0,180,"laktosefrei joghurt","Eier & Milchprodukte"],["Fruchtjoghurt",95,3.5,14,2.7,0.2,180,"erdbeerjoghurt|joghurt frucht","Eier & Milchprodukte"],["Griechischer Joghurt",120,6,4,10,0,150,"greek yogurt","Eier & Milchprodukte"],["Griechischer Joghurt (0 %)",57,10,3.6,0.4,0,150,"greek yogurt 0","Eier & Milchprodukte"],["Skyr",63,11,4,0.2,0,150,"","Eier & Milchprodukte"],["Magerquark",67,12,4,0.3,0,250,"quark mager","Eier & Milchprodukte"],["Quark (20 %)",110,12,3,5,0,150,"speisequark|rahmquark","Eier & Milchprodukte"],["Hüttenkäse",100,12,3,4.5,0,200,"cottage cheese|körniger frischkäse","Eier & Milchprodukte"],["Frischkäse",250,6,3,24,0,30,"philadelphia|cream cheese","Eier & Milchprodukte"],["Frischkäse light",150,9,4,11,0,30,"","Eier & Milchprodukte"],["Proteinpudding",80,10,7,1.5,0,200,"high protein pudding|ehrmann","Eier & Milchprodukte"],["Pudding",110,3,18,3,0,150,"vanillepudding|schokopudding","Eier & Milchprodukte"],["Sahne",300,2.4,3.2,31,0,30,"rahm|vollrahm|schlagrahm|schlagsahne","Eier & Milchprodukte"],["Halbrahm",160,2.8,4,15,0,30,"kaffeerahm|kochsahne","Eier & Milchprodukte"],["Saure Sahne",190,3,4,18,0,30,"sauerrahm|schmand|crème fraîche","Eier & Milchprodukte"],["Crème fraîche",290,2.4,2.6,30,0,30,"creme fraiche","Eier & Milchprodukte"],["Butter",740,0.7,0.6,82,0,10,"anke","Eier & Milchprodukte"],["Ghee",880,0.3,0,99.5,0,10,"butterschmalz","Eier & Milchprodukte"],["Mascarpone",440,4.5,4,45,0,30,"","Eier & Milchprodukte"],["Ricotta",150,10,3.5,11,0,60,"","Eier & Milchprodukte"],["Mozzarella",250,18,1,19,0,60,"","Eier & Milchprodukte"],["Burrata",300,14,2,27,0,100,"","Eier & Milchprodukte"],["Feta",265,14,4,21,0,40,"schafskäse","Eier & Milchprodukte"],["Halloumi",320,21,2,25,0,60,"grillkäse","Eier & Milchprodukte"],["Käse (Gouda)",356,25,0,27,0,30,"gouda|käse|cheese","Eier & Milchprodukte"],["Emmentaler",380,29,0,30,0,30,"emmental","Eier & Milchprodukte"],["Gruyère",410,29,0,33,0,30,"greyerzer|gruyere","Eier & Milchprodukte"],["Appenzeller",380,25,0,31,0,30,"","Eier & Milchprodukte"],["Tilsiter",350,26,0,27,0,30,"","Eier & Milchprodukte"],["Raclettekäse",350,23,0,28,0,150,"raclette","Eier & Milchprodukte"],["Fondue",250,14,4,17,0,250,"käsefondue","Eier & Milchprodukte"],["Parmesan",400,35,0,29,0,10,"grana padano|sbrinz|hartkäse","Eier & Milchprodukte"],["Camembert",300,20,0,24,0,30,"brie|weichkäse","Eier & Milchprodukte"],["Bergkäse",400,27,0,32,0,30,"","Eier & Milchprodukte"],["Cheddar",400,25,1,33,0,30,"","Eier & Milchprodukte"],["Ziegenkäse",290,19,1,23,0,30,"chèvre","Eier & Milchprodukte"],["Hafermilch",46,1,6.7,1.5,0.8,200,"oatly|haferdrink|oat milk","Eier & Milchprodukte"],["Mandelmilch",24,0.5,3,1.1,0.3,200,"mandeldrink|almond milk","Eier & Milchprodukte"],["Mandelmilch ungesüsst",13,0.4,0,1.1,0.3,200,"","Eier & Milchprodukte"],["Sojamilch",40,3.3,2,2,0.5,200,"sojadrink|soy milk","Eier & Milchprodukte"],["Reismilch",50,0.3,10,1,0,200,"reisdrink","Eier & Milchprodukte"],["Kokosmilch (Dose)",180,1.8,3,18,0,50,"coconut milk","Eier & Milchprodukte"],["Kokosdrink",20,0.1,2.7,0.9,0,200,"","Eier & Milchprodukte"],["Sojajoghurt",50,4,2.5,2.5,0.8,150,"alpro joghurt|soja joghurt","Eier & Milchprodukte"],["Kokosjoghurt",110,1,5,10,0.5,150,"kokosnussjoghurt|coconut yogurt","Eier & Milchprodukte"],["Haferjoghurt",90,1.5,12,3.5,1.2,150,"oatgurt","Eier & Milchprodukte"],["Tofu",144,15,3,8,2,100,"","Pflanzliche Proteine & Hülsenfrüchte"],["Räuchertofu",170,17,2,10,1,100,"smoked tofu","Pflanzliche Proteine & Hülsenfrüchte"],["Tempeh",190,19,9,11,6,100,"","Pflanzliche Proteine & Hülsenfrüchte"],["Seitan",140,25,5,2,0.5,100,"","Pflanzliche Proteine & Hülsenfrüchte"],["Edamame",120,11,9,5,5,100,"","Pflanzliche Proteine & Hülsenfrüchte"],["Linsen (roh)",330,24,48,1.5,11,70,"linsen trocken","Pflanzliche Proteine & Hülsenfrüchte"],["Linsen (gekocht)",116,9,17,0.4,8,180,"linse|lentils|rote linsen|berglinsen","Pflanzliche Proteine & Hülsenfrüchte"],["Kichererbsen (gekocht)",164,9,24,2.6,7.6,150,"kichererbse|chickpeas","Pflanzliche Proteine & Hülsenfrüchte"],["Kidneybohnen (gekocht)",127,8.7,20,0.5,6.4,150,"kidney|rote bohnen","Pflanzliche Proteine & Hülsenfrüchte"],["Weisse Bohnen (gekocht)",140,9.7,21,0.4,6.3,150,"cannellini|weiße bohnen","Pflanzliche Proteine & Hülsenfrüchte"],["Schwarze Bohnen (gekocht)",132,8.9,21,0.5,8.7,150,"black beans","Pflanzliche Proteine & Hülsenfrüchte"],["Erbsen (gegart)",81,5.4,10,0.4,5.5,150,"grüne erbsen|erbsli","Pflanzliche Proteine & Hülsenfrüchte"],["Hummus",250,7,14,18,6,50,"hommus","Pflanzliche Proteine & Hülsenfrüchte"],["Falafel",330,13,31,18,5,100,"","Pflanzliche Proteine & Hülsenfrüchte"],["Sojageschnetzeltes (trocken)",340,50,16,1,18,50,"tvp|soja schnetzel","Pflanzliche Proteine & Hülsenfrüchte"],["Proteinpulver (Whey)",380,78,6,5,0,30,"whey|proteinshake|protein shake|eiweisspulver","Pflanzliche Proteine & Hülsenfrüchte"],["Veganes Proteinpulver",380,75,8,6,4,30,"erbsenprotein|vegan protein","Pflanzliche Proteine & Hülsenfrüchte"],["Proteinriegel",360,33,35,12,5,60,"protein bar|proteinbar","Pflanzliche Proteine & Hülsenfrüchte"],["Kollagenpulver",360,90,0,0,0,10,"kollagen|collagen","Pflanzliche Proteine & Hülsenfrüchte"],["Brokkoli (gegart)",34,2.8,4,0.4,2.6,150,"brokkoli|broccoli","Gemüse"],["Blumenkohl (gegart)",25,2,3,0.3,2.3,150,"karfiol|blumenkohl|cauliflower","Gemüse"],["Karotten (roh)",41,0.9,8,0.2,2.8,100,"karotte|rüebli|möhre|möhren|carrot","Gemüse"],["Karotten (gegart)",35,0.8,7,0.2,3,150,"gekochte karotten","Gemüse"],["Zucchini (gegart)",17,1.2,2.2,0.3,1,150,"zucchetti|zucchini|courgette","Gemüse"],["Kürbis (gegart)",26,1,5,0.1,1.5,200,"kürbis|hokkaido|butternut","Gemüse"],["Spinat (gegart)",23,2.9,1.4,0.4,2.2,150,"spinat|blattspinat|spinach","Gemüse"],["Babyspinat (roh)",23,2.9,1.4,0.4,2.2,50,"spinat roh","Gemüse"],["Fenchel (gegart)",30,1.3,3,0.2,3,150,"fenchel","Gemüse"],["Pastinake (gegart)",70,1.3,14,0.3,3.6,150,"pastinake","Gemüse"],["Rote Bete (gegart)",44,1.7,8,0.2,2,100,"randen|rande|rote beete|rote rübe|beetroot","Gemüse"],["Sellerie (Knolle)",20,1.5,2,0.3,4,100,"knollensellerie","Gemüse"],["Stangensellerie",16,0.7,2,0.2,1.6,100,"staudensellerie|celery","Gemüse"],["Grüne Bohnen (gegart)",31,1.8,5,0.2,3.4,150,"bohnen|buschbohnen|grüne bohnen|green beans","Gemüse"],["Paprika (roh)",31,1,5,0.3,2,100,"peperoni|paprika|peperone|bell pepper","Gemüse"],["Paprika (gegart)",28,1,5,0.2,2,150,"","Gemüse"],["Champignons (gegart)",28,3,1,0.5,2,100,"pilze|champignon|mushrooms","Gemüse"],["Shiitake",34,2.2,7,0.5,2.5,80,"","Gemüse"],["Austernpilze",33,3.3,6,0.4,2.3,100,"","Gemüse"],["Aubergine (gegart)",35,0.8,6,0.2,2.5,150,"aubergine|eggplant","Gemüse"],["Tomate",18,0.9,2.6,0.2,1.2,100,"tomaten|tomato","Gemüse"],["Cherrytomaten",20,1,3,0.2,1.3,100,"cherry tomaten|datteltomaten","Gemüse"],["Tomatensauce",45,1.5,7,1.5,1.5,100,"passata|tomatensosse|sugo","Gemüse"],["Tomatenmark",80,4.5,13,0.5,4,15,"","Gemüse"],["Getrocknete Tomaten",210,5,30,5,12,20,"","Gemüse"],["Gurke",15,0.6,2.4,0.1,0.5,100,"salatgurke|cucumber","Gemüse"],["Essiggurken",15,0.5,2.5,0.2,1,30,"gurken eingelegt|cornichons","Gemüse"],["Blattsalat",17,1.3,1.7,0.2,1.5,80,"salat|kopfsalat|eisberg|lattich|romana|salad","Gemüse"],["Feldsalat",21,1.8,1,0.4,1.5,50,"nüsslisalat|nüssler|rapunzel","Gemüse"],["Rucola",25,2.6,2,0.7,1.6,40,"rucola|rauke|arugula","Gemüse"],["Chicorée",17,1.3,2.4,0.2,1.3,100,"","Gemüse"],["Gemischter Salat",20,1.3,3,0.2,1.6,150,"","Gemüse"],["Grünkohl (gegart)",35,3,3,0.5,3,150,"federkohl|kale","Gemüse"],["Weisskohl (gegart)",25,1.3,4,0.2,2.5,150,"kohl|weißkohl|kabis","Gemüse"],["Rotkohl (gegart)",30,1.5,5,0.2,2.5,150,"rotkraut|blaukraut","Gemüse"],["Sauerkraut",20,1.5,1,0.3,2.5,100,"","Gemüse"],["Rosenkohl (gegart)",40,3.4,4,0.5,3.8,150,"rosenkohl|brussels sprouts","Gemüse"],["Kohlrabi",27,1.9,4,0.2,1.4,100,"","Gemüse"],["Spargel (gegart)",20,2,2,0.2,1.4,200,"spargel|asparagus","Gemüse"],["Lauch (gegart)",30,1.5,5,0.3,2,100,"porree","Gemüse"],["Zwiebel",40,1.2,7.4,0.1,1.8,50,"zwiebeln|onion","Gemüse"],["Frühlingszwiebel",32,1.8,4.7,0.2,2.6,20,"lauchzwiebel","Gemüse"],["Knoblauch",150,6.4,29,0.5,2,5,"garlic","Gemüse"],["Ingwer",80,1.8,15,0.8,2,5,"ginger","Gemüse"],["Mais (Dose)",90,3,16,1.2,2.5,80,"zuckermais|corn","Gemüse"],["Maiskolben (gekocht)",96,3.4,19,1.5,2.4,150,"","Gemüse"],["Erbsen und Karotten",55,3,9,0.3,4,150,"","Gemüse"],["Artischocke",47,3.3,6,0.2,5,100,"","Gemüse"],["Avocado",160,2,2,15,7,80,"","Gemüse"],["Oliven",145,1,1,15,3.3,30,"","Gemüse"],["Radieschen",16,0.7,2,0.1,1.6,50,"","Gemüse"],["Rettich",18,0.6,2.6,0.1,1.6,80,"","Gemüse"],["Pak Choi",13,1.5,1.2,0.2,1,100,"bok choy","Gemüse"],["Gemüsemix (gegart)",40,2,6,0.4,3,200,"gemüse|mischgemüse|ofengemüse","Gemüse"],["Wokgemüse",35,1.8,5,0.3,2.5,200,"","Gemüse"],["Gemüsesuppe",35,1.2,5,1,1.2,300,"","Gemüse"],["Kartoffelsuppe",60,1.8,8,2.3,1,300,"","Gemüse"],["Kürbissuppe",50,1,6,2.5,1,300,"","Gemüse"],["Tomatensuppe",45,1,7,1.5,0.8,300,"","Gemüse"],["Apfel",52,0.3,12,0.2,2.4,150,"äpfel|apple","Obst"],["Birne",57,0.4,13,0.1,3.1,150,"birnen|pear","Obst"],["Banane",89,1.1,20,0.3,2.6,120,"bananen|banana","Obst"],["Orange",47,0.9,9,0.1,2.4,150,"orangen|orange|apfelsine","Obst"],["Blutorange",50,0.9,10,0.2,2.2,150,"blutorangen|blood orange","Obst"],["Mandarine",53,0.8,12,0.3,1.8,80,"mandarinen|clementine|clementinen","Obst"],["Grapefruit",42,0.8,9,0.1,1.6,200,"","Obst"],["Zitrone",29,1.1,3,0.3,2.8,30,"zitronensaft|lemon","Obst"],["Kiwi",61,1.1,12,0.5,3,75,"","Obst"],["Gelbe Kiwi",63,1,14,0.3,1.4,75,"kiwi gold|sungold","Obst"],["Heidelbeeren",57,0.7,12,0.3,2.4,100,"blaubeeren|blueberries","Obst"],["Himbeeren",52,1.2,5,0.7,6.5,100,"raspberries","Obst"],["Erdbeeren",32,0.7,6,0.3,2,150,"erdbeere|strawberries","Obst"],["Brombeeren",43,1.4,5,0.5,5.3,100,"","Obst"],["Johannisbeeren",45,1.1,7,0.2,6.8,100,"cassis","Obst"],["Beerenmix (TK)",45,1,8,0.4,4,100,"beeren|gefrorene beeren|mixed berries","Obst"],["Kirschen",63,1,13,0.2,1.6,150,"cherries","Obst"],["Trauben",69,0.7,16,0.2,1.5,125,"weintrauben|grapes","Obst"],["Ananas",50,0.5,12,0.1,1.4,150,"pineapple","Obst"],["Mango",60,0.8,14,0.4,1.6,150,"","Obst"],["Papaya",43,0.5,10,0.3,1.7,150,"","Obst"],["Melone",34,0.8,8,0.2,0.9,200,"honigmelone|cantaloupe","Obst"],["Wassermelone",30,0.6,7.5,0.2,0.4,250,"watermelon","Obst"],["Pfirsich",39,0.9,9,0.3,1.5,150,"pfirsiche|peach","Obst"],["Nektarine",44,1.1,10,0.3,1.7,150,"","Obst"],["Aprikose",48,1.4,10,0.4,2,50,"aprikosen|marille","Obst"],["Pflaume",46,0.7,10,0.3,1.4,50,"zwetschge|zwetschgen|pflaumen","Obst"],["Granatapfel",83,1.7,14,1.2,4,80,"granatapfelkerne","Obst"],["Feige (frisch)",74,0.8,16,0.3,2.9,50,"feigen","Obst"],["Litschi",66,0.8,15,0.4,1.3,100,"lychee","Obst"],["Passionsfrucht",97,2.2,13,0.7,10,30,"maracuja","Obst"],["Kaki",70,0.6,16,0.2,3.6,150,"sharon","Obst"],["Rhabarber (gegart)",21,0.9,3,0.2,1.8,100,"","Obst"],["Apfelmus",70,0.2,16,0.1,1.2,100,"apfelmuss","Obst"],["Datteln (getrocknet)",280,2.5,64,0.4,8,10,"dattel|medjool","Obst"],["Rosinen",300,3,69,0.5,3.7,20,"sultaninen","Obst"],["Getrocknete Aprikosen",240,3.4,55,0.5,7,25,"","Obst"],["Getrocknete Feigen",250,3.3,54,0.9,9.8,25,"","Obst"],["Getrocknete Mango",320,2,75,1,4,25,"","Obst"],["Cranberries (getrocknet)",320,0.1,80,1,5.5,20,"","Obst"],["Bananenchips",520,2.3,58,33,7.7,25,"","Obst"],["Obstsalat",55,0.6,12,0.2,1.8,200,"fruchtsalat","Obst"],["Kokosnuss (frisch)",350,3.3,6,33,9,30,"kokos","Obst"],["Kokosraspeln",660,6,7,62,16,10,"kokosflocken","Obst"],["Walnüsse",654,15,7,65,7,25,"walnuss|baumnüsse|baumnuss|walnuts","Nüsse"],["Mandeln",580,21,9,50,12,25,"mandel|almonds","Nüsse"],["Haselnüsse",630,15,10,61,8,25,"haselnuss|hazelnuts","Nüsse"],["Cashewkerne",580,18,30,44,3,25,"cashew|cashews","Nüsse"],["Pistazien",570,20,17,46,10,30,"pistazie|pistachios","Nüsse"],["Erdnüsse",590,26,12,49,8,25,"erdnuss|peanuts","Nüsse"],["Erdnüsse (geröstet, gesalzen)",600,25,14,50,8,25,"salted peanuts","Nüsse"],["Macadamia",720,8,5,76,8,25,"macadamianüsse","Nüsse"],["Paranüsse",660,14,4,67,7.5,20,"paranuss|brazil nuts","Nüsse"],["Pekannüsse",690,9,4,72,9.6,25,"pecan","Nüsse"],["Nussmix",600,18,14,52,7,30,"nussmischung|studentenfutter (ohne rosinen)|mixed nuts","Nüsse"],["Studentenfutter",460,13,35,29,6,40,"trail mix","Nüsse"],["Kürbiskerne",560,30,11,49,6,20,"kürbiskern","Nüsse"],["Sonnenblumenkerne",580,21,12,51,9,20,"sonnenblumenkern","Nüsse"],["Pinienkerne",670,14,4,68,3.7,15,"","Nüsse"],["Sesam",570,18,10,50,12,10,"sesamsamen","Nüsse"],["Chiasamen",486,17,8,31,34,15,"chia|chia samen","Nüsse"],["Leinsamen (geschrotet)",534,18,2,42,27,15,"leinsamen","Nüsse"],["Hanfsamen (geschält)",570,31,3,49,4,20,"hanfsamen|hemp seeds","Nüsse"],["Flohsamenschalen",200,2,4,0.6,85,5,"flohsamen|psyllium","Nüsse"],["Erdnussbutter",590,25,16,50,6,20,"peanut butter|erdnussmus","Nüsse"],["Mandelmus",610,24,6,53,12,20,"mandelbutter|almond butter","Nüsse"],["Cashewmus",600,18,27,48,3,20,"","Nüsse"],["Haselnussmus",650,14,6,62,9,20,"","Nüsse"],["Tahini",600,18,10,54,10,15,"sesammus|tahin","Nüsse"],["Nutella",540,6,57,31,3,15,"nuss nougat creme|schokoaufstrich|ovomaltine crunchy","Nüsse"],["Konfitüre",250,0.4,60,0.1,1,20,"marmelade|konfi|jam","Nüsse"],["Honig",304,0.3,82,0,0,15,"honey","Nüsse"],["Ahornsirup",260,0,67,0.1,0,15,"maple syrup","Nüsse"],["Agavendicksaft",310,0,76,0,0,15,"agave","Nüsse"],["Zucker",400,0,100,0,0,5,"haushaltszucker|sugar","Nüsse"],["Olivenöl",884,0,0,100,0,10,"olivenoel|olive oil|öl","Nüsse"],["Rapsöl",884,0,0,100,0,10,"rapsoel","Nüsse"],["Sonnenblumenöl",884,0,0,100,0,10,"","Nüsse"],["Kokosöl",862,0,0,100,0,10,"kokosfett","Nüsse"],["Leinöl",884,0,0,100,0,10,"","Nüsse"],["Margarine",720,0.2,0.4,80,0,10,"","Nüsse"],["Mayonnaise",680,1,1,75,0,15,"mayo|majo","Nüsse"],["Ketchup",100,1.2,23,0.1,0.3,15,"","Saucen"],["Senf",80,5,5,4,3,10,"mostrich","Saucen"],["Sojasauce",55,8,5,0,0.8,10,"sojasosse|soy sauce|shoyu","Saucen"],["Pesto",450,5,5,45,2,20,"pesto genovese","Saucen"],["Salatsauce (Joghurt)",150,2,6,13,0,30,"dressing|salatsauce|french dressing","Saucen"],["Balsamico",90,0.5,17,0,0,10,"balsamicoessig|aceto","Saucen"],["Essig",20,0,1,0,0,10,"","Saucen"],["Bratensauce",50,1,6,2.5,0.2,50,"sauce|sosse|jus","Saucen"],["Currysauce",120,2,8,9,1,80,"","Saucen"],["Hollandaise",480,2,4,51,0,30,"sauce hollandaise","Saucen"],["Tzatziki",100,4,4,7,0.3,50,"","Saucen"],["Guacamole",150,2,7,13,5,50,"","Saucen"],["Salsa",35,1.5,7,0.2,1.5,50,"","Saucen"],["Kokos-Curry-Sauce",140,1.5,5,13,0.5,100,"","Saucen"],["Gemüsebouillon",5,0.3,0.5,0.2,0,250,"bouillon|brühe|gemüsebrühe","Saucen"],["Knochenbrühe",20,4,0.3,0.4,0,250,"bone broth|rinderbrühe","Saucen"],["Hühnerbrühe",15,2,0.5,0.5,0,250,"hühnersuppe","Saucen"],["Zartbitterschokolade (70 %)",600,8,34,43,11,20,"dunkle schokolade|dark chocolate|zartbitter","Süsses & Snacks"],["Zartbitterschokolade (85 %)",600,10,20,50,13,20,"85 prozent","Süsses & Snacks"],["Milchschokolade",540,7,56,31,2,20,"schokolade|milchschoggi|schoggi|chocolate","Süsses & Snacks"],["Weisse Schokolade",550,6,59,32,0,20,"","Süsses & Snacks"],["Pralinen",500,5,55,29,3,15,"truffes","Süsses & Snacks"],["Schokoriegel",480,5,63,23,2,50,"mars|snickers|twix|schokoladenriegel","Süsses & Snacks"],["Müsliriegel",420,6,66,14,5,25,"getreideriegel|granola bar","Süsses & Snacks"],["Energy Balls",400,8,50,18,7,30,"energy ball|dattelkugeln","Süsses & Snacks"],["Gummibärchen",340,7,77,0.2,0,25,"gummibärli|fruchtgummi|haribo","Süsses & Snacks"],["Lakritze",350,3,80,0.5,1,25,"","Süsses & Snacks"],["Bonbons",390,0,97,0.2,0,5,"","Süsses & Snacks"],["Glace (Vanille)",200,3.5,24,10,0,80,"eis|eiscreme|glace|ice cream","Süsses & Snacks"],["Sorbet",120,0.3,30,0,0.5,80,"","Süsses & Snacks"],["Frozen Joghurt",130,3.5,24,2,0,100,"frozen yogurt","Süsses & Snacks"],["Tiramisu",290,5,28,17,0.5,120,"","Süsses & Snacks"],["Mousse au Chocolat",300,5,25,20,1.5,100,"","Süsses & Snacks"],["Panna cotta",230,3,20,15,0,120,"","Süsses & Snacks"],["Crème brûlée",300,4,22,22,0,120,"","Süsses & Snacks"],["Chips",530,6,50,34,4,30,"kartoffelchips|crisps|pommes chips","Süsses & Snacks"],["Tortilla-Chips",490,7,62,23,5,30,"nachos","Süsses & Snacks"],["Salzstangen",380,10,77,3.5,3,30,"salzbrezeln","Süsses & Snacks"],["Popcorn (gesalzen)",430,9,60,19,10,25,"","Süsses & Snacks"],["Popcorn (gezuckert)",480,6,75,18,7,25,"","Süsses & Snacks"],["Reiscracker",390,7,83,2,1,20,"cracker","Süsses & Snacks"],["Cracker",440,9,70,14,3,20,"","Süsses & Snacks"],["Oliven-Snack",145,1,1,15,3.3,30,"","Süsses & Snacks"],["Wasser",0,0,0,0,0,250,"mineralwasser|leitungswasser|sprudel|water","Getränke (pro 100 ml)"],["Kaffee schwarz",2,0.1,0.3,0,0,150,"kaffee|espresso|café|coffee","Getränke (pro 100 ml)"],["Cappuccino",40,2.2,3.2,2,0,200,"milchkaffee|café crème|flat white","Getränke (pro 100 ml)"],["Latte Macchiato",45,2.5,3.6,2.3,0,300,"latte|caffè latte","Getränke (pro 100 ml)"],["Cappuccino (Hafermilch)",35,0.8,5,1.3,0.6,200,"hafer cappuccino|oat cappuccino","Getränke (pro 100 ml)"],["Matcha Latte (Hafermilch)",55,1,8,1.8,0.6,250,"matcha latte|matcha","Getränke (pro 100 ml)"],["Chai Latte",70,2,12,1.8,0,250,"chai","Getränke (pro 100 ml)"],["Heisse Schokolade",80,3.5,11,2.5,0.5,250,"kakao|hot chocolate|ovomaltine","Getränke (pro 100 ml)"],["Tee (ungesüsst)",1,0,0.2,0,0,250,"tee|grüntee|schwarztee|kräutertee|pfefferminztee|ingwertee","Getränke (pro 100 ml)"],["Eistee",30,0,7.5,0,0,330,"ice tea","Getränke (pro 100 ml)"],["Orangensaft",45,0.7,10,0.2,0.2,200,"oj|o-saft|orange juice","Getränke (pro 100 ml)"],["Apfelsaft",46,0.1,11,0.1,0.1,200,"süssmost|apple juice","Getränke (pro 100 ml)"],["Apfelschorle",24,0,5.5,0,0,300,"schorle","Getränke (pro 100 ml)"],["Multivitaminsaft",50,0.3,11,0.1,0.2,200,"","Getränke (pro 100 ml)"],["Smoothie",55,0.6,12,0.3,1.2,250,"","Getränke (pro 100 ml)"],["Proteinshake (mit Milch)",75,9,5,1.6,0,300,"shake","Getränke (pro 100 ml)"],["Cola",42,0,10.6,0,0,330,"coca cola|coke","Getränke (pro 100 ml)"],["Cola Zero",0.3,0,0,0,0,330,"cola light|coke zero","Getränke (pro 100 ml)"],["Limonade",40,0,10,0,0,330,"fanta|sprite|süssgetränk","Getränke (pro 100 ml)"],["Rivella",30,0.1,7,0,0,330,"","Getränke (pro 100 ml)"],["Energy Drink",45,0,11,0,0,250,"red bull","Getränke (pro 100 ml)"],["Kombucha",15,0,3.5,0,0,330,"","Getränke (pro 100 ml)"],["Kokoswasser",19,0.7,3.7,0.2,1.1,330,"coconut water","Getränke (pro 100 ml)"],["Bier",43,0.5,3,0,0,330,"lager|pils|beer","Getränke (pro 100 ml)"],["Alkoholfreies Bier",25,0.4,5,0,0,330,"","Getränke (pro 100 ml)"],["Weisswein",82,0.1,2.6,0,0,150,"weißwein|wein|white wine","Getränke (pro 100 ml)"],["Rotwein",85,0.1,2.6,0,0,150,"red wine","Getränke (pro 100 ml)"],["Prosecco",75,0.2,1.5,0,0,100,"sekt|champagner","Getränke (pro 100 ml)"],["Aperol Spritz",100,0.1,10,0,0,200,"spritz","Getränke (pro 100 ml)"],["Gin Tonic",80,0,7,0,0,200,"","Getränke (pro 100 ml)"],["Spaghetti Bolognese",150,7,18,5,1.5,400,"bolognese|spaghetti bolo","Gerichte"],["Spaghetti Carbonara",210,8,22,10,1,350,"carbonara","Gerichte"],["Pasta mit Tomatensauce",130,4,23,2.5,1.8,350,"","Gerichte"],["Älplermagronen",190,7,20,9,1,350,"älplermakkaroni","Gerichte"],["Mac and Cheese",200,8,20,10,1,300,"","Gerichte"],["Chili con Carne",110,8,9,5,3,350,"chili","Gerichte"],["Curry mit Huhn",130,9,7,7,1.5,350,"chicken curry|poulet curry","Gerichte"],["Curry mit Reis",140,6,19,4.5,1,450,"","Gerichte"],["Thai Curry",120,6,6,8,1.2,350,"rotes curry|grünes curry","Gerichte"],["Gemüsecurry",90,2.5,9,5,2.5,350,"","Gerichte"],["Dal",110,6,15,3,4,300,"linsencurry|dahl","Gerichte"],["Bowl (Poké)",140,8,17,4,2,450,"poke|poké bowl|buddha bowl|bowl","Gerichte"],["Gebratener Reis",165,5,22,6,1,350,"fried rice|nasi goreng","Gerichte"],["Gebratene Nudeln",170,5,23,6,1.5,350,"bami goreng|pad thai|chow mein","Gerichte"],["Ramen",90,5,12,2.5,0.8,500,"","Gerichte"],["Pho",60,4,8,1,0.5,500,"","Gerichte"],["Sushi-Platte",150,6,26,2.5,0.8,300,"sushi platte","Gerichte"],["Wrap mit Huhn",210,12,22,8,2,250,"chicken wrap","Gerichte"],["Sandwich (Schinken-Käse)",250,12,27,10,2,180,"sandwich|schinken käse sandwich|belegtes brot","Gerichte"],["Club Sandwich",240,13,20,12,1.5,250,"","Gerichte"],["Burger mit Pommes",250,10,25,12,2,450,"","Gerichte"],["Cheeseburger",260,14,24,12,1.5,200,"","Gerichte"],["Kebab-Teller",180,12,12,9,1.5,450,"","Gerichte"],["Schnitzel mit Pommes",250,13,22,13,2,400,"","Gerichte"],["Zürcher Geschnetzeltes",150,14,3,9,0.3,250,"geschnetzeltes|züri gschnätzlets","Gerichte"],["Hackbraten mit Kartoffelstock",150,9,10,8,1,400,"","Gerichte"],["Rindsgulasch",120,14,4,5,0.8,300,"gulasch","Gerichte"],["Hühnerfrikassee",140,12,5,8,0.5,300,"","Gerichte"],["Lachs mit Gemüse",140,12,5,8,2,400,"","Gerichte"],["Fisch mit Reis",130,10,17,2.5,0.5,400,"","Gerichte"],["Ofengemüse mit Feta",110,4,8,7,2.5,350,"","Gerichte"],["Salat mit Huhn",100,10,4,5,1.5,350,"caesar salad|chicken salad","Gerichte"],["Griechischer Salat",110,4,4,9,1.5,300,"greek salad","Gerichte"],["Thunfischsalat",130,12,4,7,1.5,300,"","Gerichte"],["Kartoffelsalat",140,2,14,8,1.5,200,"","Gerichte"],["Nudelsalat",180,4,20,9,1.5,200,"","Gerichte"],["Couscous-Salat",150,4,20,6,2,250,"taboulé|tabouleh","Gerichte"],["Quinoasalat",140,4.5,18,6,2.5,250,"","Gerichte"],["Linsensalat",130,7,15,4.5,5,250,"","Gerichte"],["Shakshuka",100,6,5,6,1.5,350,"","Gerichte"],["Omelett mit Gemüse",120,9,3,8,1,250,"","Gerichte"],["Frühstücksbowl (Joghurt, Beeren, Granola)",150,6,20,5,2.5,300,"joghurt bowl|smoothie bowl","Gerichte"],["Avocado-Toast",220,5,20,13,5,150,"avocado toast","Gerichte"],["Pancakes mit Ahornsirup",250,5,40,7,1,200,"","Gerichte"],["Rösti mit Spiegelei",180,5,15,11,1.5,350,"","Gerichte"],["Raclette (Portion)",230,12,12,15,1,500,"","Gerichte"],["Käsefondue (Portion)",280,14,18,16,1,400,"fondue moitié-moitié","Gerichte"],["Lasagne Bolognese",150,8,13,7,1,400,"lasagne","Gerichte"],["Moussaka",130,7,8,8,2,400,"","Gerichte"],["Paella",150,8,18,5,1,400,"","Gerichte"],["Pizza (Stück)",260,11,30,10,2,120,"pizzastück","Gerichte"],["Flammkuchen",230,7,24,12,1,300,"","Gerichte"],["Suppe mit Einlage",50,2.5,6,1.5,0.8,400,"suppe","Gerichte"],["Gerstensuppe",70,3,9,2.5,1.5,300,"bündner gerstensuppe","Gerichte"],["Minestrone",40,1.8,6,1,1.5,350,"","Gerichte"],["Linsensuppe",80,5,11,1.5,3,350,"","Gerichte"]];
+// ── Grosse Lebensmittel-Bibliothek: ~600 Grundnahrungsmittel und Gerichte (Richtwerte pro 100 g) + tolerante Suche + KI-Schätzung ──
+const GH_FOOD_LIB=(function(){
+  const out=[], seen={};
+  GH_FOOD_DB.forEach(f=>{ const o={n:f.n,kcal:f.kcal,p:f.p,kh:f.kh,f:f.f,bs:f.bs,por:f.por||100,al:[],base:f}; out.push(o); seen[f.n.toLowerCase()]=o; });
+  GH_FOOD_LIB_RAW.forEach(r=>{
+    const al=r[7]?r[7].split('|'):[];
+    const ex=seen[r[0].toLowerCase()];
+    if(ex){ ex.al.push(...al); return; }
+    const o={n:r[0],kcal:r[1],p:r[2],kh:r[3],f:r[4],bs:r[5],por:r[6],al,cat:r[8]}; out.push(o); seen[r[0].toLowerCase()]=o;
+  });
+  Object.entries(GH_ALIASES).forEach(([a,n])=>{ const o=seen[n.toLowerCase()]; if(o&&!o.al.includes(a)) o.al.push(a); });
+  return out;
+})();
+function ghNorm(s){ return String(s||'').toLowerCase().replace(/ß/g,'ss').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\([^)]*\)/g,' ').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
+function ghStemVariants(w){ const v=new Set([w]); ['en','n','e','s','li'].forEach(s=>{ if(w.length>s.length+3&&w.endsWith(s)) v.add(w.slice(0,-s.length)); }); return [...v]; }
+GH_FOOD_LIB.forEach(o=>{ o._n=ghNorm(o.n); o._al=o.al.map(ghNorm).filter(Boolean); o._full=ghNorm(o.n+' '+(o.n.match(/\(([^)]*)\)/)||[])[1]||''); });
+function ghScoreText(t,q,qVars,qTok){
+  if(!t) return 0;
+  if(t===q||qVars.includes(t)) return 100;
+  if(t.startsWith(q)) return 85-Math.min(10,(t.length-q.length)/3);
+  const words=t.split(' ');
+  if(words.some(w=>qVars.some(v=>w===v))) return 78;
+  if(words.some(w=>w.startsWith(q))) return 72;
+  if(qTok.length>1&&qTok.every(tk=>ghStemVariants(tk).some(v=>t.includes(v)))) return 62;
+  if(qVars.some(v=>v.length>=4&&words.some(w=>w.endsWith(v)))) return 50;   // Wortende, z. B. "orange" in "blutorange"
+  return 0;
+}
+function ghLibSearch(q,limit){
+  const qn=ghNorm(q); if(qn.length<2) return [];
+  const qVars=ghStemVariants(qn), qTok=qn.split(' ');
+  const scored=[];
+  GH_FOOD_LIB.forEach(o=>{
+    let s=ghScoreText(o._n,qn,qVars,qTok);
+    o._al.forEach(a=>{ s=Math.max(s,ghScoreText(a,qn,qVars,qTok)-3); });
+    if(s>0) scored.push([s-(o.n.length/200),o]);
+  });
+  return scored.sort((a,b)=>b[0]-a[0]).slice(0,limit||12).map(x=>({score:x[0],food:x[1]}));
+}
+function ghLibBest(name,minScore){ const h=ghLibSearch(name,1)[0]; return h&&h.score>=(minScore||75)?h.food:null; }
+function ghLibHit(o){ return {src:'generic',name:o.n,per100:{kcal:o.kcal,p:o.p,kh:o.kh,f:o.f,bs:o.bs},grams:o.por,por:o.por}; }
+
+// Suche: eigene Einträge + Bibliothek, tolerant gegenüber Umlauten, ss/ß, Mehrzahl, Schweizer und englischen Begriffen
+localFoodHits=function(q){
+  q=(q||'').trim(); if(q.length<2) return [];
+  const qn=ghNorm(q), qVars=ghStemVariants(qn), qTok=qn.split(' ');
+  const mine=Object.values(db.foodLibrary||{}).filter(f=>f.name)
+    .map(f=>({f,s:ghScoreText(ghNorm(f.name),qn,qVars,qTok)})).filter(x=>x.s>0)
+    .sort((a,b)=>(b.s+(b.f.uses||0))-(a.s+(a.f.uses||0))).slice(0,5)
+    .map(({f})=>({src:'mine',name:f.name,brand:f.brand,code:f.code,per100:f.per100||(ghLibBest(f.name,85)?ghLibHit(ghLibBest(f.name,85)).per100:null),portion:f.lastPortion||null,grams:f.lastGrams}));
+  const lib=ghLibSearch(q,12).map(h=>ghLibHit(h.food)).filter(h=>!mine.some(m=>foodLibKey(m.name)===foodLibKey(h.name)));
+  return [...mine,...lib];
+};
+// genericFood / Schätzung nutzen die Bibliothek ebenfalls
+(function(){
+  const _gen=genericFood;
+  genericFood=function(name){ const g=_gen(name); if(g) return g; const o=ghLibBest(name,95); return o?{name:o.n,per100:{kcal:o.kcal,p:o.p,kh:o.kh,f:o.f,bs:o.bs},lastGrams:o.por,generic:true}:null; };
+  const _loose=ghMatchFoodLoose;
+  ghMatchFoodLoose=function(name){ const f=_loose(name); if(f) return f; const o=ghLibBest(name,72); return o?(o.base||o):null; };
+})();
+
+// KI-Schätzung für Lebensmittel, die weder in der Bibliothek noch in Open Food Facts sind
+async function ghAiFoodEstimate(q){
+  const key=getAiKey(); if(!key) throw new Error('NO_KEY');
+  const prompt=`Lebensmittel oder Gericht: """${q}"""
+Gib realistische Durchschnitts-Nährwerte pro 100 g (bei Getränken pro 100 ml) im essfertigen Zustand und eine typische Portion in Gramm an. Region: Schweiz/Deutschland.
+Antworte NUR mit JSON: {"name":"kurzer deutscher Name","kcal":Zahl,"protein_g":Zahl,"kh_g":Zahl,"fett_g":Zahl,"ballaststoffe_g":Zahl,"portion_g":Zahl}`;
+  const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),20000);
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+      body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:300,messages:[{role:'user',content:prompt}]})});
+    if(!r.ok) throw new Error('HTTP '+r.status);
+    const j=await r.json(); const raw=((j.content||[]).filter(c=>c.type==='text').pop()||{}).text||'';
+    const js=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));
+    if(!(js.kcal>=0)) throw new Error('BAD');
+    const name=(js.name||q).trim(), por=Math.round(js.portion_g)||100;
+    const per100={kcal:Math.round(js.kcal),p:+js.protein_g||0,kh:+js.kh_g||0,f:+js.fett_g||0,bs:+js.ballaststoffe_g||0};
+    db.foodLibrary=db.foodLibrary||{};
+    const k=foodLibKey(name), prev=db.foodLibrary[k]||{};
+    db.foodLibrary[k]={...prev,name,per100,aiEstimated:true,lastGrams:prev.lastGrams||por,uses:prev.uses||0,lastUsed:Date.now()};
+    save();
+    return {src:'mine',name,per100,grams:por,por};
+  }finally{ clearTimeout(tm); }
+}
+function ghAiRowHTML(q,fn){
+  if(!q||q.trim().length<2) return '';
+  const has=!!getAiKey();
+  return `<button type="button" class="fs-ai-row" onclick="${fn}"><span class="fs-ai-ic">${oiIcon('spark')}</span><span><b>Nicht dabei? „${escHtml(q.trim())}“ mit KI schätzen</b><small>${has?'Nährwerte pro 100 g, danach in „Meine Nahrungsmittel“ gespeichert':'Dafür im Profil einen API-Schlüssel hinterlegen'}</small></span></button>`;
+}
+async function fsAiEstimate(btn){
+  const q=fs.query.trim(); if(!q) return;
+  if(!getAiKey()){ toast('Bitte zuerst im Profil einen API-Schlüssel hinterlegen'); return; }
+  if(btn){ btn.disabled=true; btn.querySelector('b').textContent='Schätze Nährwerte…'; }
+  try{ const r=await ghAiFoodEstimate(q); fsOpenDetail(r); }
+  catch(e){ toast('Schätzung fehlgeschlagen – bitte erneut versuchen'); if(btn){ btn.disabled=false; btn.querySelector('b').textContent=`Nicht dabei? „${q}“ mit KI schätzen`; } }
+}
+async function fdbAiEstimate(btn){
+  const i=document.getElementById('foodDbSearch'); const q=(i&&i.value||'').trim(); if(!q) return;
+  if(!getAiKey()){ toast('Bitte zuerst im Profil einen API-Schlüssel hinterlegen'); return; }
+  if(btn){ btn.disabled=true; btn.querySelector('b').textContent='Schätze Nährwerte…'; }
+  try{ const r=await ghAiFoodEstimate(q); window._fdbHits=[r]; pickFoodDbHit(0); }
+  catch(e){ toast('Schätzung fehlgeschlagen'); if(btn) btn.disabled=false; }
+}
+(function(){
+  const _fr=fsRenderResults;
+  fsRenderResults=function(){
+    _fr();
+    const box=document.getElementById('fsResultList'); if(!box||!fs.query||fs.query.trim().length<2||fs.offPending) return;
+    box.insertAdjacentHTML('beforeend',ghAiRowHTML(fs.query,'fsAiEstimate(this)'));
+  };
+  const _rd=renderFoodDbResults;
+  renderFoodDbResults=function(q,offHits,err){
+    _rd(q,offHits,err);
+    const box=document.getElementById('foodDbResults'); if(!box||offHits===null) return;
+    box.insertAdjacentHTML('beforeend',ghAiRowHTML(q,'fdbAiEstimate(this)'));
+  };
+})();
+
 // ── EXPORT ────────────────────────────────────────────────────────────
 function exportData(){
   const entries=db.entries||[];
@@ -10255,6 +10483,7 @@ function clearToday(){
 function clearAll(){
   if(!confirm('ALLE Daten löschen?')) return;
   if(!confirm('Wirklich alles dauerhaft löschen?')) return;
+  window._ghWiping=true; clearTimeout(_idbSaveTimer); _idbSaveTimer=null; _idbReady=false;   // verhindert, dass ein ausstehender Speichervorgang die Daten beim Neuladen zurückschreibt
   localStorage.removeItem(DB_KEY);
   localStorage.removeItem(DB_IDB_ONLY_FLAG);
   idbDel('db').catch(()=>{}).finally(()=>location.reload());
