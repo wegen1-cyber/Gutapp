@@ -1614,6 +1614,103 @@ body.ux-v2{--ux-r-card:20px;--ux-r-ctl:12px;--ux-h:44px;--ux-line:rgba(25,61,53,
 .fs-ai-ic{flex:0 0 32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--oi-lime,#D5EF8B);color:var(--oi-forest,#193D35)}
 .fs-ai-ic svg{width:18px;height:18px}.fs-ai-row:disabled{opacity:.6}
 body.dark .fs-ai-row{border-color:rgba(255,255,255,.18)}
+/* ── Muster-Erkennung: Tagesabschluss, Herkunft/Gluten, Insights ── */
+.pm-score{display:inline-flex;align-items:baseline;gap:1px;font-weight:700;font-size:15px;padding:4px 10px;border-radius:999px;background:var(--oi-sage-tint);color:var(--oi-ink);font-variant-numeric:tabular-nums}
+.pm-score small{font-size:10.5px;font-weight:600;opacity:.6}
+.pm-score.good{background:var(--oi-lime-tint)}.pm-score.mid{background:rgba(201,162,39,.16)}.pm-score.bad{background:rgba(194,103,79,.16)}
+.pm-lead{font-size:13px;color:var(--oi-muted);margin:-4px 0 12px;line-height:1.45}
+.pm-row{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.pm-row-l{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--oi-ink)}
+.pm-row-l .ico{width:17px;height:17px;color:var(--oi-forest)}
+.pm-seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.pm-seg button{min-height:44px;border:1px solid var(--oi-line-2);background:var(--oi-surface);color:var(--oi-ink);border-radius:12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;padding:0 4px;transition:background .15s,border-color .15s}
+.pm-seg button.hint{border-style:dashed;border-color:var(--oi-sage)}
+.pm-seg button.on{background:var(--oi-forest);border-color:var(--oi-forest);color:#F7F7F2}
+.pm-seg button:focus-visible,.pm-chip:focus-visible,.pm-close:focus-visible{outline:2px solid var(--oi-forest);outline-offset:2px}
+.pm-stool{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--oi-muted);margin:4px 0 12px}
+.pm-stool .ico{width:16px;height:16px}
+.pm-close{margin-top:2px}.pm-close small{font-weight:500;opacity:.75;font-size:12px}
+.pm-note{font-size:12px;color:var(--oi-muted);margin:8px 0 0;line-height:1.4}
+.pm-done{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;background:var(--oi-lime-tint);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45;color:var(--oi-ink)}
+.pm-link{background:none;border:none;color:var(--oi-forest);font:inherit;font-weight:600;font-size:13px;cursor:pointer;padding:2px 0;white-space:nowrap;text-decoration:underline;text-underline-offset:3px}
+.pm-yesterday{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:rgba(201,162,39,.12);border:1px solid rgba(201,162,39,.35);color:var(--oi-ink);border-radius:12px;padding:10px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;margin:-2px 0 12px;min-height:44px}
+.pm-yesterday .ico{width:16px;height:16px;flex:0 0 auto}
+.pm-strip{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:3px;height:34px;margin-top:16px;align-items:end}
+.pm-cell{height:100%;display:flex;align-items:flex-end;border-radius:4px;background:var(--oi-surface-2);overflow:hidden}
+.pm-cell i{display:block;width:100%;border-radius:4px}
+.pm-cell.good i{background:var(--oi-forest)}.pm-cell.mid i{background:#C9A227}.pm-cell.bad i{background:#C2674F}
+.pm-cell.none i{background:repeating-linear-gradient(135deg,transparent 0 3px,var(--oi-line-2) 3px 5px)}
+.pm-cell.cur{box-shadow:0 0 0 1.5px var(--oi-forest)}
+.pm-strip-l{display:flex;justify-content:space-between;font-size:10.5px;color:var(--oi-muted);margin-top:4px}
+/* Chips */
+.pm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pm-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid var(--oi-line-2);background:var(--oi-surface);color:var(--oi-ink);border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.pm-chip .ico{width:15px;height:15px}
+.pm-chip.on{background:var(--oi-forest);border-color:var(--oi-forest);color:#F7F7F2}
+.pm-chip.sug{border-color:var(--oi-forest);border-width:1.5px}
+.pm-chip.g-unsicher.on{background:#C9A227;border-color:#C9A227;color:#1d1a0c}
+.pm-chip.g-kontaminiert.on{background:#C2674F;border-color:#C2674F;color:#fff}
+.pm-medit{display:flex;flex-direction:column;gap:10px;margin:10px 0 4px;padding:12px;border-radius:14px;background:var(--oi-surface-2)}
+.pm-mrow{display:flex;flex-direction:column;gap:6px}.pm-mrow>span{font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--oi-muted)}
+.pm-mtagline{display:block;margin-top:4px;line-height:1}
+.pm-mtag{display:inline-block;margin-left:0;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:600;background:var(--oi-sage-tint);color:var(--oi-ink);font-style:normal}
+.pm-mtag.unsicher{background:rgba(201,162,39,.2)}.pm-mtag.kontaminiert{background:rgba(194,103,79,.22)}
+/* Nachfrage nach dem Speichern */
+.pm-ask{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:900;background:var(--oi-surface);border:1px solid var(--oi-line-2);border-radius:18px;padding:12px 12px 14px;box-shadow:0 12px 32px rgba(10,20,16,.18);transform:translateY(140%);opacity:0;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .2s;max-width:520px;margin:0 auto}
+.pm-ask.open{transform:none;opacity:1}
+.pm-ask-h{display:flex;align-items:center;gap:8px;margin-bottom:10px;min-width:0}
+.pm-ask-h b{font-size:14.5px;white-space:nowrap}.pm-ask-h span{font-size:12.5px;color:var(--oi-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.pm-x{flex:0 0 auto;width:36px;height:36px;border-radius:50%;border:none;background:var(--oi-surface-2);color:var(--oi-ink);display:grid;place-items:center;cursor:pointer}
+.pm-x .ico{width:15px;height:15px}
+@media (prefers-reduced-motion:reduce){.pm-ask{transition:none}}
+/* Insights */
+.pm-range{grid-template-columns:repeat(3,minmax(0,1fr));margin:-4px 0 10px}
+.pm-range button{min-height:38px}
+.pm-sum{font-size:12.5px;color:var(--oi-muted);margin:0 0 6px}
+.pm-chart{width:100%;height:auto;display:block;overflow:visible}
+.pm-c-good{fill:var(--oi-forest)}.pm-c-mid{fill:#C9A227}.pm-c-bad{fill:#C2674F}.pm-c-miss{fill:var(--oi-surface-2)}
+.pm-c-avg{fill:none;stroke:var(--oi-ink);stroke-width:1.6;stroke-linejoin:round;opacity:.55}
+.pm-c-grid{stroke:var(--oi-line-2);stroke-width:1;stroke-dasharray:2 3}
+.pm-c-ax{font-size:10px;fill:var(--oi-muted)}
+.pm-c-fl{fill:#4E7F8C}
+.pm-legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11px;color:var(--oi-muted);margin:6px 0 12px}
+.pm-legend span{display:inline-flex;align-items:center;gap:5px}
+.pm-legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.pm-legend i.pm-c-good{background:var(--oi-forest)}.pm-legend i.pm-c-mid{background:#C9A227}.pm-legend i.pm-c-bad{background:#C2674F}.pm-legend i.pm-c-miss{background:var(--oi-surface-2);border:1px solid var(--oi-line-2)}
+.pm-dot{width:7px;height:7px;border-radius:50%;background:#4E7F8C;display:inline-block}.pm-ln{width:14px;height:2px;background:var(--oi-ink);opacity:.55;display:inline-block}
+.pm-quality{display:flex;gap:10px;align-items:flex-start;background:var(--oi-surface-2);border-radius:14px;padding:11px 13px;margin:0 0 12px;font-size:12.5px;line-height:1.45}
+.pm-quality .ico{width:18px;height:18px;flex:0 0 auto;color:var(--oi-forest);margin-top:1px}
+.pm-quality b{display:block;font-size:13px}.pm-quality span{color:var(--oi-muted)}
+.pm-empty{background:var(--oi-lime-tint);border-radius:14px;padding:14px;font-size:13px;line-height:1.5;margin-bottom:10px}
+.pm-empty b{display:block;margin-bottom:3px}.pm-empty span{color:var(--oi-ink);opacity:.85}
+.pm-prog{height:8px;border-radius:99px;background:var(--oi-surface);margin-top:10px;overflow:hidden}.pm-prog i{display:block;height:100%;background:var(--oi-forest);border-radius:99px}
+.pm-sec{margin-top:14px}.pm-sec h4{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;margin:0 0 8px;color:var(--oi-ink)}
+.pm-sec h4 .ico{width:16px;height:16px}
+.pm-res{border:1px solid var(--oi-line);border-radius:16px;padding:12px 13px;margin-bottom:8px;background:var(--oi-surface)}
+.pm-res.neg{border-left:4px solid #C2674F}.pm-res.pos{border-left:4px solid var(--oi-forest)}
+.pm-res-h{display:flex;gap:10px;align-items:flex-start}
+.pm-res-ic{flex:0 0 32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--oi-surface-2)}.pm-res-ic .ico{width:17px;height:17px}
+.pm-res.neg .pm-res-ic{color:#C2674F}.pm-res.pos .pm-res-ic{color:var(--oi-forest)}
+.pm-res-t{font-size:14px;line-height:1.35;overflow-wrap:anywhere}.pm-res-s{font-size:13px;color:var(--oi-ink);margin-top:2px;line-height:1.4}
+.pm-ci{color:var(--oi-muted);font-size:12px;white-space:nowrap}
+.pm-res-m{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:8px;font-size:11.5px;color:var(--oi-muted)}
+.pm-tier{font-weight:700;border-radius:999px;padding:1px 8px}.pm-tier.strong{background:var(--oi-forest);color:#F7F7F2}.pm-tier.weak{background:rgba(201,162,39,.18);color:var(--oi-ink)}
+.pm-act{margin-top:10px;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--oi-line-2);background:var(--oi-surface);color:var(--oi-forest);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.pm-act .ico{width:15px;height:15px}
+.pm-none{font-size:13px;color:var(--oi-muted);margin:0 0 4px}
+.pm-more{margin-top:12px;border-top:1px solid var(--oi-line);padding-top:10px}
+.pm-more summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--oi-ink);min-height:32px;display:flex;align-items:center}
+.pm-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pm-list span{font-size:12px;background:var(--oi-surface-2);border-radius:999px;padding:4px 10px;overflow-wrap:anywhere}.pm-list small{color:var(--oi-muted)}
+.pm-small{font-size:12px;color:var(--oi-muted);line-height:1.45;margin:8px 0 0}
+.pm-how p{font-size:12.5px;line-height:1.55;color:var(--oi-ink);margin:8px 0}
+@media (prefers-color-scheme:dark){
+  .pm-seg button.on,.pm-chip.on{background:var(--oi-lime);border-color:var(--oi-lime);color:#132017}
+  .pm-cell.good i,.pm-c-good,.pm-legend i.pm-c-good{fill:var(--oi-lime);background:var(--oi-lime)}
+  .pm-row-l .ico,.pm-quality .ico,.pm-res.pos .pm-res-ic,.pm-act,.pm-link{color:var(--oi-lime)}
+  .pm-res.pos{border-left-color:var(--oi-lime)}.pm-prog i{background:var(--oi-lime)}
+  .pm-tier.strong{background:var(--oi-lime);color:#132017}.pm-chip.sug{border-color:var(--oi-lime)}
+  .pm-cell.cur{box-shadow:0 0 0 1.5px var(--oi-lime)}.pm-c-avg{stroke:#E6EEE8}
+}
 </style>
 </head>
 <body>
@@ -9487,6 +9584,7 @@ async function capSave(){
       } else if(it.kind==='beziehung'){ d.beziehungScore=Math.max(1,Math.min(10,Math.round(it.value))); done.push('Beziehung');
       } else if(it.kind==='note'){
         db.notizen=db.notizen||{}; db.notizen[k]=[db.notizen[k],`${now} ${it.text}`].filter(Boolean).join('\n'); done.push('Notiz');
+        try{ pmNoteToSymptoms(d,it.text,done); }catch(_){ }
       }
     }catch(e){ console.warn('capSave',it,e); }
   });
@@ -9920,7 +10018,7 @@ function bulkKcalTraining(){ const c=bulkCfg(), w=ghWeight(); if(!c.target||!w) 
 
 
 // ═════════════ UPDATE-CHECK: neue Version auf GitHub erkennen und auf Tipp laden ═════════════
-const APP_VERSION='2026-11-30.9';
+const APP_VERSION='2026-12-01.1';
 let _updShown=false;
 async function appCheckUpdate(){
   if(_updShown||navigator.onLine===false||!/^https?:/.test(location.protocol)) return;
@@ -10404,6 +10502,458 @@ async function fdbAiEstimate(btn){
     const box=document.getElementById('foodDbResults'); if(!box||offHits===null) return;
     box.insertAdjacentHTML('beforeend',ghAiRowHTML(q,'fdbAiEstimate(this)'));
   };
+})();
+
+// ═════════════ MUSTER-ERKENNUNG: Tagesabschluss · Beschwerde-Score · Glutenrisiko/Herkunft · Zeitversatz-Analyse ═════════════
+// Ziel: belastbare, persönliche Muster statt Zufallstreffern. Grundsätze:
+//  · nur Tage mit vollständigen Angaben zählen (Lücke ≠ „nichts passiert“)
+//  · Wirkung mit Zeitversatz: gleicher Tag, Folgetag, 2–3 Tage später
+//  · Flugtage werden herausgerechnet (geschichteter Vergleich)
+//  · Signifikanz per Zirkular-Verschiebungstest (berücksichtigt, dass aufeinanderfolgende Tage sich ähneln)
+//  · Schutz vor Scheinmustern durch Benjamini-Hochberg über alle Tests; immer mit Fallzahl
+const PM_SYM=[{k:'blaeh',label:'Blähbauch',ic:'bloat'},{k:'schmerz',label:'Bauchschmerz',ic:'waves'},{k:'drang',label:'Dringlichkeit',ic:'bolt'}];
+const PM_LVL=['Keine','Leicht','Mittel','Stark'];
+const PM_ORIGINS=[{k:'zuhause',label:'Zuhause',ic:'home'},{k:'restaurant',label:'Restaurant',ic:'meal'},{k:'crew',label:'Crew',ic:'plane'},{k:'hotel',label:'Hotel',ic:'building'},{k:'unterwegs',label:'Unterwegs',ic:'pin'}];
+const PM_GLUTEN=[{k:'sicher',label:'Sicher glutenfrei',short:'sicher'},{k:'unsicher',label:'Unsicher',short:'unsicher'},{k:'kontaminiert',label:'Wahrscheinlich kontaminiert',short:'kontaminiert'}];
+const PM_LAGS=[{id:'0',label:'am selben Tag',off:[0]},{id:'1',label:'am Folgetag',off:[1]},{id:'23',label:'2–3 Tage später',off:[2,3]}];
+const PM_BAD=4, PM_GOOD=1.5;   // ab 4 = belasteter Tag (z. B. zwei wässrige Stühle), unter 1,5 = ruhiger Tag (ein breiiger Stuhl zählt schon als „leicht belastet“)
+
+function pmDD(k,create){ db.dayData=db.dayData||{}; if(!db.dayData[k]&&create) db.dayData[k]={stuhlgang:[]}; return db.dayData[k]||{}; }
+function pmFmt(x,d){ return (Math.round(x*Math.pow(10,d==null?1:d))/Math.pow(10,d==null?1:d)).toFixed(d==null?1:d).replace('.',','); }
+function pmSign(x){ return (x>0?'+':x<0?'−':'±')+pmFmt(Math.abs(x)); }
+function pmDateLabel(k){ const [y,m,d]=k.split('-'); return `${d}.${m}.`; }
+
+// ── Tageswerte ──
+function pmStools(k){ const d=pmDD(k); return (d.stuhlgang||[]).map(s=>({b:tmBristol(k,s),drang:+s.drang||0,krampf:+s.krampf||0,blaeh:+s.blaehbauch||1,blut:Array.isArray(s.auff)&&s.auff.includes('blut'),time:s.time})); }
+function pmSymptoms(k){
+  const d=pmDD(k), s=d.symptome;
+  if(s&&PM_SYM.some(x=>s[x.k]!=null)) return {blaeh:+s.blaeh||0,schmerz:+s.schmerz||0,drang:+s.drang||0,src:'check'};
+  const st=pmStools(k); if(!st.length) return null;
+  return {blaeh:Math.max(...st.map(x=>(x.blaeh-1)*0.75)),schmerz:Math.max(...st.map(x=>x.krampf)),drang:Math.max(...st.map(x=>x.drang)),src:'stuhl'};
+}
+// Vollständigkeit: bestätigt (Tag abgeschlossen oder „kein Stuhlgang“) · auto (Stuhl erfasst, nicht bestätigt) · offen (heute) · fehlt
+function pmDayStatus(k){
+  const d=pmDD(k);
+  if(d.complete||d.noStool) return 'bestaetigt';
+  if(k>=todayKey()) return 'offen';
+  return (d.stuhlgang||[]).length?'auto':'fehlt';
+}
+// Beschwerde-Score 0–10 (0 = beschwerdefrei): Stuhl bis 7 Punkte, Beschwerden bis 3 Punkte
+function pmDayScore(k,allowOpen){
+  const status=pmDayStatus(k);
+  if(status==='fehlt'||(status==='offen'&&!allowOpen)) return null;
+  const st=pmStools(k), d=pmDD(k);
+  if(!st.length&&!d.noStool&&!(d.complete)&&!(d.symptome)) return null;
+  const n=st.length;
+  // Konsistenz zählt am stärksten (wässrig/breiig = Kriterium der klinischen Remission), Häufigkeit ab dem 3. Stuhlgang
+  const cons=st.reduce((a,x)=>a+(x.b>=6.5?2.5:x.b>=5.5?1.5:x.b>=4.5?0.5:x.b<=2.5?0.5:0),0);
+  const freq=Math.min(3,Math.max(0,n-2));
+  const stoolPart=Math.min(7,Math.min(6,cons)+freq);
+  const sy=pmSymptoms(k);
+  const sympPart=sy?Math.min(3,(sy.blaeh+sy.schmerz+sy.drang)/9*3):0;
+  const score=Math.round((stoolPart+sympPart)*10)/10;
+  return {score,stoolPart,sympPart,n,watery:st.filter(x=>x.b>=6).length,status,symSrc:sy?sy.src:null,blood:st.some(x=>x.blut)};
+}
+function pmZone(s){ return s==null?'none':s>=PM_BAD?'bad':s>=PM_GOOD?'mid':'good'; }
+const PM_ZONE_LABEL={good:'ruhig',mid:'leicht belastet',bad:'belastet',none:'keine Angaben'};
+
+// ── Expositionen eines Tages (1 = vorhanden, 0 = sicher nicht vorhanden, null = unbekannt) ──
+function pmMealsOf(k){ return (db.entries||[]).filter(e=>e.date===k&&e.type!=='Getränk'); }
+function pmFoodKnown(k){ const d=pmDD(k); return !!d.complete||pmMealsOf(k).length>=2; }
+function pmItemsOf(e){
+  if(e.manualItems&&e.manualItems.length) return e.manualItems.map(it=>({name:it.name,g:ghItemGrams(it)}));
+  return ghMealItems(e).map(it=>({name:it.name,g:it.g}));
+}
+function pmExposures(k){
+  const d=pmDD(k), out={}, meals=pmMealsOf(k), foodKnown=pmFoodKnown(k);
+  const set=(key,v,label,kind,extra)=>{ out[key]=Object.assign({v,label,kind},extra||{}); };
+  // Lebensmittel (vereinheitlichte Namen, damit „Poulet“ und „Hähnchen“ zusammen zählen)
+  if(foodKnown){
+    meals.forEach(e=>pmItemsOf(e).forEach(it=>{
+      const key=ghCanonKey(it.name); if(!key||key.length<3) return;
+      const k2='f:'+key; const cur=out[k2]||{v:1,label:ghCanonName(it.name),kind:'food',g:0};
+      if(it.g>0) cur.g=(cur.g||0)+it.g; out[k2]=cur;
+    }));
+  }
+  out._foodKnown=foodKnown;
+  // Glutenrisiko: bekannt, wenn alle Mahlzeiten eingestuft sind – oder eine unsichere dabei ist
+  if(meals.length){
+    const risky=meals.some(e=>e.gluten==='unsicher'||e.gluten==='kontaminiert');
+    const contam=meals.some(e=>e.gluten==='kontaminiert');
+    const all=meals.every(e=>e.gluten);
+    set('g:risk',risky?1:(all?0:null),'Mahlzeit mit Glutenrisiko','gluten');
+    set('g:contam',contam?1:(all?0:null),'Wahrscheinlich kontaminierte Mahlzeit','gluten');
+    const allO=meals.every(e=>e.herkunft);
+    PM_ORIGINS.filter(o=>o.k!=='zuhause').forEach(o=>{ const has=meals.some(e=>e.herkunft===o.k); set('o:'+o.k,has?1:(allO?0:null),'Essen: '+o.label,'origin'); });
+    if(foodKnown){ const last=Math.max(...meals.map(e=>tmMin(e.time)).filter(x=>x!=null)); if(isFinite(last)) set('t:late',last>=21*60?1:0,'Späte letzte Mahlzeit (ab 21 Uhr)','timing'); }
+  }
+  // Kaffee
+  const c=(db.caffeine||{})[k];
+  const cups=c?(+c.kaffee||0)+(+c.espresso||0):null;
+  if(cups!=null||d.complete){ set('c:any',(cups||0)>=1?1:0,'Kaffee','drink'); set('c:3',(cups||0)>=3?1:0,'3 oder mehr Kaffee','drink'); }
+  // Arbeit, Flug, Zeitzone
+  const ctx=ghDayContext(k), ctxKnown=!!(d.arbeit||(d.kontext&&d.kontext.length)||d.complete);
+  if(ctxKnown||ctx.size){
+    set('x:flug',ctx.has('flug')?1:0,'Flugtag','context');
+    set('x:nacht',ctx.has('nachtflug')?1:0,'Nachtflug','context');
+    set('x:zeit',ctx.has('zeitzone')?1:0,'Zeitzonenwechsel','context');
+  }
+  // Schlaf, Stress, Trinken
+  const sh=parseFloat(d.schlafStunden); if(sh>0) set('s:kurz',sh<6?1:0,'Weniger als 6 h Schlaf','sleep');
+  const sq=parseFloat(d.schlafQualitaet); if(sq>0) set('s:schlecht',sq<=2?1:0,'Schlecht geschlafen','sleep');
+  const stv=parseFloat(d.stressLevel); if(stv>0) set('st:hoch',stv>=4?1:0,'Hoher Stress','stress');
+  const w=(db.water||{})[k]; if(w>0) set('w:wenig',w*0.25<1.5?1:0,'Weniger als 1,5 l getrunken','drink');
+  // Supplements (bekannt, wenn an dem Tag welche erfasst wurden oder der Tag abgeschlossen ist)
+  const sup=(d.supplements&&d.supplements.items)||[];
+  if(sup.length||d.complete){ const names=new Set(sup.map(s=>capSuppLabel(s.name))); out._supps=names; }
+  // Kortison
+  if(d.budenofalk!=null&&d.budenofalk!=='') set('m:kortison',parseFloat(d.budenofalk)>0?1:0,'Kortison eingenommen','med');
+  return out;
+}
+
+// ── Statistik ──
+function pmStrat(rows){
+  // rows: [{x:0|1,y,s}] → geschichteter Unterschied (Flug / kein Flug), gewichtet wie Mantel-Haenszel
+  const by={}; rows.forEach(r=>{ (by[r.s]=by[r.s]||{e:[],u:[]})[r.x?'e':'u'].push(r.y); });
+  let num=0,den=0,varSum=0,ue=0,uu=0;
+  Object.values(by).forEach(g=>{
+    const ne=g.e.length, nu=g.u.length; if(ne<2||nu<2) return;   // Schichten mit nur einem Tag auf einer Seite tragen nichts Verlässliches bei
+    const me=g.e.reduce((a,b)=>a+b,0)/ne, mu=g.u.reduce((a,b)=>a+b,0)/nu;
+    const w=ne*nu/(ne+nu);
+    const ve=ne>1?g.e.reduce((a,b)=>a+(b-me)**2,0)/(ne-1):0, vu=nu>1?g.u.reduce((a,b)=>a+(b-mu)**2,0)/(nu-1):0;
+    num+=w*(me-mu); den+=w; varSum+=w*w*(Math.max(ve,0.5)/ne+Math.max(vu,0.5)/nu);   // Mindestvarianz gegen Scheinpräzision
+    ue+=ne; uu+=nu;
+  });
+  if(!den) return null;
+  return {d:num/den,se:Math.sqrt(varSum)/den,ne:ue,nu:uu};
+}
+function pmTest(xs,ys,ss){
+  // xs, ys, ss: Arrays über dieselbe Tagesachse; null = unbekannt
+  const n=xs.length;
+  const pairs=r=>{ const out=[]; for(let i=0;i<n;i++){ const j=(i-r+n)%n; const x=xs[j], y=ys[i]; if(x==null||y==null) continue; out.push({x,y,s:ss[i]}); } return out; };
+  const obsRows=pairs(0);
+  const ne=obsRows.filter(r=>r.x).length, nu=obsRows.length-ne;
+  if(ne<3||nu<3) return {ne,nu,insufficient:true};
+  const obs=pmStrat(obsRows); if(!obs) return {ne,nu,insufficient:true};
+  // Zirkular-Verschiebung: Expositionsreihe gegen Ergebnisreihe verschieben (mind. 7 Tage), erhält die Abhängigkeit aufeinanderfolgender Tage
+  let ge=0; const nullD=[];
+  for(let r=7;r<=n-7;r++){ const st=pmStrat(pairs(r)); if(!st) continue; nullD.push(st.d); if(Math.abs(st.d)>=Math.abs(obs.d)-1e-9) ge++; }
+  const R=nullD.length;
+  let p=null;
+  if(R>=19){
+    p=(ge+1)/(R+1);
+    // Randbereich: die Zahl der Verschiebungen begrenzt die Auflösung → Normal-Näherung der verschobenen Verteilung (behält die Tagesabhängigkeit)
+    if(ge<5&&R>=30){ const m=nullD.reduce((a,b)=>a+b,0)/R, sd=Math.sqrt(nullD.reduce((a,b)=>a+(b-m)**2,0)/(R-1)); if(sd>0) p=Math.min(p,Math.max(1e-6,2*(1-pmPhi(Math.abs(obs.d-m)/sd)))); }
+  }
+  const eY=obsRows.filter(r=>r.x).map(r=>r.y), uY=obsRows.filter(r=>!r.x).map(r=>r.y);
+  return {ne:obs.ne,nu:obs.nu,neAll:ne,nuAll:nu,d:obs.d,lo:obs.d-1.645*obs.se,hi:obs.d+1.645*obs.se,p,R,
+    badE:eY.filter(y=>y>=PM_BAD).length,badU:uY.filter(y=>y>=PM_BAD).length,goodE:eY.filter(y=>y<PM_GOOD).length,goodU:uY.filter(y=>y<PM_GOOD).length,
+    meanE:eY.reduce((a,b)=>a+b,0)/ne,meanU:uY.reduce((a,b)=>a+b,0)/nu,rateNe:ne,rateNu:nu};
+}
+function pmPhi(z){ // Standardnormal-Verteilungsfunktion (Abramowitz-Stegun 26.2.17)
+  const t=1/(1+0.2316419*z), d=0.3989423*Math.exp(-z*z/2);
+  const q=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));
+  return z>=0?1-q:q;
+}
+function pmBH(tests){
+  const v=tests.filter(t=>t.p!=null).sort((a,b)=>a.p-b.p), m=v.length;
+  let prev=1; for(let i=m-1;i>=0;i--){ prev=Math.min(prev,v[i].p*m/(i+1)); v[i].q=prev; }
+  tests.forEach(t=>{ if(t.q==null) t.q=1; });
+}
+function pmSpearman(a,b){
+  const rank=v=>{ const s=v.map((x,i)=>[x,i]).sort((p,q)=>p[0]-q[0]); const r=new Array(v.length); let i=0; while(i<s.length){ let j=i; while(j+1<s.length&&s[j+1][0]===s[i][0]) j++; for(let t=i;t<=j;t++) r[s[t][1]]=(i+j)/2; i=j+1; } return r; };
+  const ra=rank(a), rb=rank(b), n=a.length, ma=ra.reduce((x,y)=>x+y,0)/n, mb=rb.reduce((x,y)=>x+y,0)/n;
+  let num=0,da=0,dbb=0; for(let i=0;i<n;i++){ num+=(ra[i]-ma)*(rb[i]-mb); da+=(ra[i]-ma)**2; dbb+=(rb[i]-mb)**2; }
+  return da&&dbb?num/Math.sqrt(da*dbb):0;
+}
+
+// ── Hauptanalyse ──
+let _pmCache=null;
+function pmAnalyse(range){
+  const sig=(db._savedAt||0)+'|'+range+'|'+todayKey();
+  if(_pmCache&&_pmCache.sig===sig) return _pmCache.res;
+  const end=addDaysToDateKey(todayKey(),-1);
+  const allKeys=[...Object.keys(db.dayData||{}),...(db.entries||[]).map(e=>e.date)].filter(Boolean).sort();
+  let start=allKeys[0]||end; if(range!=='all'){ const s=addDaysToDateKey(end,-(range-1)); if(s>start) start=s; }
+  const days=[]; for(let k=start;k<=end;k=addDaysToDateKey(k,1)) days.push(k);
+  const extra=[]; for(let i=1;i<=3;i++) extra.push(addDaysToDateKey(end,i));   // für Zeitversatz am Ende (heute zählt nur, wenn abgeschlossen)
+  const scoreOf={}; [...days,...extra].forEach(k=>{ const s=pmDayScore(k,false); scoreOf[k]=s?s.score:null; });
+  const expo={}; days.forEach(k=>expo[k]=pmExposures(k));
+  const flight=k=>{ const e=expo[k]||pmExposures(k); return e['x:flug']&&e['x:flug'].v===1; };
+  // Kandidaten
+  const keys={};
+  days.forEach(k=>Object.entries(expo[k]).forEach(([key,v])=>{ if(key[0]==='_'||!v) return; const c=keys[key]=keys[key]||{label:v.label,kind:v.kind,n1:0}; if(v.v===1) c.n1++; }));
+  const suppNames={}; days.forEach(k=>{ const s=expo[k]._supps; if(s) s.forEach(nm=>{ suppNames[nm]=(suppNames[nm]||0)+1; }); });
+  Object.entries(suppNames).forEach(([nm,c])=>{ keys['p:'+nm]={label:nm,kind:'supp',n1:c}; });
+  const valueOf=(k,key)=>{
+    const e=expo[k];
+    if(key.startsWith('f:')){ if(!e._foodKnown) return null; return e[key]?1:0; }
+    if(key.startsWith('p:')){ if(!e._supps) return null; return e._supps.has(key.slice(2))?1:0; }
+    const v=e[key]; return v?v.v:null;
+  };
+  const tests=[], insufficient=[];
+  const completeDays=days.filter(k=>scoreOf[k]!=null);
+  Object.entries(keys).forEach(([key,info])=>{
+    if(info.n1<3){ if(info.n1>0) insufficient.push({key,label:info.label,kind:info.kind,ne:info.n1}); return; }
+    const xs=days.map(k=>valueOf(k,key));
+    let any=false;
+    PM_LAGS.forEach(lag=>{
+      const ys=days.map(k=>{ const v=lag.off.map(o=>scoreOf[addDaysToDateKey(k,o)]).filter(x=>x!=null); return v.length?v.reduce((a,b)=>a+b,0)/v.length:null; });
+      // Schichten: Flug am Tag der Exposition × Flug an den Ergebnistagen – so wird ein Faktor, der fast nur an Flugtagen vorkommt, nicht dem Flug angelastet
+      const fl=kk=>expo[kk]?flight(kk):ghDayContext(kk).has('flug');
+      const ss=days.map(k=>info.kind==='context'?'all':(lag.off.some(o=>fl(addDaysToDateKey(k,o)))?'F':'N')+(fl(k)?'f':'n'));
+      const t=pmTest(xs,ys,ss);
+      if(t.insufficient) return;
+      any=true; tests.push(Object.assign({key,label:info.label,kind:info.kind,lag},t));
+    });
+    if(!any) insufficient.push({key,label:info.label,kind:info.kind,ne:info.n1});
+  });
+  pmBH(tests);
+  // pro Faktor der aussagekräftigste Zeitversatz
+  const best={}; tests.forEach(t=>{ const b=best[t.key]; if(!b||(t.p??1)<(b.p??1)||((t.p??1)===(b.p??1)&&Math.abs(t.d)>Math.abs(b.d))) best[t.key]=t; });
+  const results=Object.values(best).map(t=>{
+    let tier='keins';
+    if(t.q<=0.10&&Math.abs(t.d)>=1&&t.ne>=5&&t.nu>=5&&t.p!=null) tier='deutlich';
+    else if(t.p!=null&&t.p<=0.10&&Math.abs(t.d)>=0.6&&t.ne>=3) tier='moeglich';
+    // Mengenabhängigkeit bei Lebensmitteln
+    if(t.kind==='food'&&tier!=='keins'){
+      const pts=days.map(k=>{ const e=expo[k][t.key]; if(!e||!(e.g>0)) return null; const v=t.lag.off.map(o=>scoreOf[addDaysToDateKey(k,o)]).filter(x=>x!=null); return v.length?[e.g,v.reduce((a,b)=>a+b,0)/v.length]:null; }).filter(Boolean);
+      if(pts.length>=6){ const r=pmSpearman(pts.map(p=>p[0]),pts.map(p=>p[1])); if(Math.sign(r)===Math.sign(t.d)&&Math.abs(r)>=0.4) t.dose={r,n:pts.length,med:pts.map(p=>p[0]).sort((a,b)=>a-b)[Math.floor(pts.length/2)]}; }
+    }
+    return Object.assign(t,{tier});
+  });
+  const nFlightAdj=results.filter(r=>r.kind!=='context').length;
+  // Datenqualität
+  const last14=[]; for(let i=1;i<=14;i++) last14.push(addDaysToDateKey(todayKey(),-i));
+  const st14=last14.map(pmDayStatus);
+  const meals=(db.entries||[]).filter(e=>e.type!=='Getränk'&&days.includes(e.date));
+  const res={days,start,end,completeDays:completeDays.length,confirmed:days.filter(k=>pmDayStatus(k)==='bestaetigt').length,
+    scoreOf,results,insufficient,testsCount:tests.length,nFlightAdj,
+    quality:{open14:st14.filter(s=>s==='fehlt'||s==='auto').length,confirmed14:st14.filter(s=>s==='bestaetigt').length,
+      glutenPct:meals.length?Math.round(meals.filter(e=>e.gluten).length/meals.length*100):0,originPct:meals.length?Math.round(meals.filter(e=>e.herkunft).length/meals.length*100):0,meals:meals.length,
+      symptomCheck:days.filter(k=>pmDD(k).symptome).length}};
+  _pmCache={sig,res};
+  return res;
+}
+
+// ═════════════ ERFASSUNG ═════════════
+// ── Karte „Tagesabschluss“ auf Heute ──
+function pmBuildDayCard(){
+  const screen=document.getElementById('screen-heute'); if(!screen||document.getElementById('dayCloseCard')) return;
+  const c=document.createElement('div'); c.className='card pm-day'; c.id='dayCloseCard';
+  const anchor=document.getElementById('coreFreeCard'); anchor?anchor.before(c):screen.appendChild(c);
+  pmRenderDayCard();
+}
+function pmRenderDayCard(){
+  const c=document.getElementById('dayCloseCard'); if(!c) return;
+  const k=viewKey(), d=pmDD(k), st=pmStools(k), sym=d.symptome||{}, derived=!d.symptome?pmSymptoms(k):null;
+  const sc=pmDayScore(k,true), status=pmDayStatus(k), done=status==='bestaetigt'&&d.complete;
+  const isToday=k===todayKey();
+  const zone=pmZone(sc?sc.score:null);
+  let h=`<div class="card-title-row"><div class="card-title">${oiIcon('check')} Tagesabschluss</div>${sc?`<span class="pm-score ${zone}" title="Beschwerde-Score 0–10, 0 = beschwerdefrei">${pmFmt(sc.score)}<small>/10</small></span>`:''}</div>`;
+  // Gestern noch offen?
+  if(isToday){ const y=addDaysToDateKey(k,-1), ys=pmDayStatus(y), yd=pmDD(y); if(ys!=='bestaetigt'&&((yd.stuhlgang||[]).length||pmMealsOf(y).length)) h+=`<button type="button" class="pm-yesterday" onclick="navigateDay(-1);setTimeout(()=>{const c=document.getElementById('dayCloseCard');c&&c.scrollIntoView({behavior:'smooth',block:'center'})},250)">${oiIcon('alert')} Gestern ist noch nicht abgeschlossen – jetzt nachholen</button>`; }
+  if(done){
+    h+=`<div class="pm-done"><div><b>Abgeschlossen</b>${d.completeAt?` um ${escHtml(d.completeAt)}`:''} · ${st.length} ${st.length===1?'Stuhlgang':'Stuhlgänge'} · ${PM_SYM.map(x=>`${x.label} ${PM_LVL[sym[x.k]||0].toLowerCase()}`).join(' · ')}</div><button type="button" class="pm-link" onclick="pmReopen()">Ändern</button></div>`;
+  } else {
+    h+=`<p class="pm-lead">Wie war ${isToday?'dein Bauch heute':'der Tag'}? Drei Antworten, dann zählt der Tag in der Muster-Auswertung.</p>`;
+    PM_SYM.forEach(x=>{
+      const cur=sym[x.k]; const hint=derived&&cur==null?Math.round(derived[x.k]):null;
+      h+=`<div class="pm-row"><span class="pm-row-l">${oiIcon(x.ic)} ${x.label}</span><div class="pm-seg" role="radiogroup" aria-label="${x.label}">${PM_LVL.map((l,i)=>`<button type="button" role="radio" aria-checked="${cur===i}" class="${cur===i?'on':''}${hint===i&&cur==null?' hint':''}" onclick="pmSetSym('${x.k}',${i})">${l}</button>`).join('')}</div></div>`;
+    });
+    const nst=st.length;
+    h+=`<div class="pm-stool">${nst?`${oiIcon('gut')} ${nst} ${nst===1?'Stuhlgang':'Stuhlgänge'} erfasst${st.some(s=>s.b>=6)?` · ${st.filter(s=>s.b>=6).length}× breiig/wässrig`:''}`:`<button type="button" class="pm-chip${d.noStool?' on':''}" onclick="pmToggleNoStool()" aria-pressed="${!!d.noStool}">${oiIcon('check')} Kein Stuhlgang ${isToday?'heute':'an diesem Tag'}</button>`}</div>`;
+    const missing=PM_SYM.filter(x=>sym[x.k]==null).length;
+    h+=`<button type="button" class="btn-primary pm-close" onclick="pmCloseDay()">${oiIcon('check')} Tag abschließen${missing?` <small>(${missing} offen = „Keine“)</small>`:''}</button>`;
+    if(!nst&&!d.noStool) h+=`<p class="pm-note">Noch kein Stuhlgang eingetragen. Wenn wirklich keiner war, tippe „Kein Stuhlgang“, sonst zählt der Tag als Lücke.</p>`;
+  }
+  h+=pmMiniStrip(k);
+  c.innerHTML=h;
+}
+function pmMiniStrip(k){
+  const cells=[]; for(let i=13;i>=0;i--){ const kk=addDaysToDateKey(k,-i); const s=pmDayScore(kk,kk===k); cells.push({kk,s}); }
+  return `<div class="pm-strip" aria-label="Beschwerde-Score der letzten 14 Tage">${cells.map(({kk,s})=>{ const z=pmZone(s?s.score:null); const hgt=s?Math.max(10,Math.min(100,s.score*10)):100; return `<span class="pm-cell ${z}${kk===k?' cur':''}" title="${pmDateLabel(kk)}: ${s?pmFmt(s.score)+' · '+PM_ZONE_LABEL[z]:'keine vollständigen Angaben'}"><i style="height:${hgt}%"></i></span>`; }).join('')}</div><div class="pm-strip-l"><span>vor 14 Tagen</span><span>${k===todayKey()?'heute':pmDateLabel(k)}</span></div>`;
+}
+// Freitext/Sprache → Tagesabschluss („leichte Blähungen“, „starke Krämpfe“, „dringend“)
+function pmNoteToSymptoms(d,text,done){
+  const t=String(text||'').toLowerCase(); if(!t) return;
+  const lvl=/sehr stark|extrem|heftig|massiv|stark/.test(t)?3:/mittel|deutlich|ziemlich|spürbar/.test(t)?2:1;
+  if(/kein(e|en)? (bläh|schmerz|krampf|drang)|ohne (bläh|schmerz|krampf)/.test(t)) return;
+  const hits=[]; const set=(k,label)=>{ d.symptome=d.symptome||{}; d.symptome[k]=Math.max(d.symptome[k]||0,lvl); hits.push(label); };
+  if(/bläh|gebläht|aufgebläht|blähbauch|bloat|völlegefühl/.test(t)) set('blaeh','Blähbauch');
+  if(/schmerz|krampf|krämpfe|bauchweh|ziehen im bauch|stechen/.test(t)) set('schmerz','Bauchschmerz');
+  if(/dringend|drang|eilig|kaum (zu )?halten/.test(t)) set('drang','Dringlichkeit');
+  if(hits.length&&done) done.push(hits.join(', ')+' → Tagesabschluss');
+}
+function pmSetSym(key,v){ const d=pmDD(viewKey(),true); d.symptome=Object.assign({},d.symptome||{},{[key]:v}); save(); pmRenderDayCard(); }
+function pmToggleNoStool(){ const d=pmDD(viewKey(),true); if(d.noStool) delete d.noStool; else d.noStool=true; save(); pmRenderDayCard(); }
+function pmCloseDay(){
+  const k=viewKey(), d=pmDD(k,true);
+  d.symptome=Object.assign({blaeh:0,schmerz:0,drang:0},d.symptome||{});
+  if(!(d.stuhlgang||[]).length&&!d.noStool){ if(!confirm('Für diesen Tag ist kein Stuhlgang eingetragen. Als „kein Stuhlgang“ abschließen?')) return; d.noStool=true; }
+  d.complete=true; d.completeAt=k===todayKey()?nowTime():null;
+  save(); pmRenderDayCard(); try{ oiCheckDoneChange(); }catch(e){}
+  const sc=pmDayScore(k,true); toast(`Tag abgeschlossen · Score ${sc?pmFmt(sc.score):'–'}`);
+}
+function pmReopen(){ const d=pmDD(viewKey(),true); delete d.complete; delete d.completeAt; save(); pmRenderDayCard(); try{ oiCheckDoneChange(); }catch(e){} }
+
+// ── Herkunft & Glutenrisiko pro Mahlzeit ──
+function pmMealTagHTML(e){
+  const o=PM_ORIGINS.find(x=>x.k===e.herkunft), g=PM_GLUTEN.find(x=>x.k===e.gluten);
+  if(!o&&!g) return '';
+  return `<span class="pm-mtag ${e.gluten||''}">${o?escHtml(o.label):''}${o&&g?' · ':''}${g?escHtml(g.short):''}</span>`;
+}
+function pmMealEditHTML(e){
+  return `<div class="pm-medit"><div class="pm-mrow"><span>Wo</span><div class="pm-chips">${PM_ORIGINS.map(o=>`<button type="button" class="pm-chip${e.herkunft===o.k?' on':''}" onclick="event.stopPropagation();pmSetMeal(${e.id},'herkunft','${o.k}')">${oiIcon(o.ic)} ${o.label}</button>`).join('')}</div></div>
+    <div class="pm-mrow"><span>Gluten</span><div class="pm-chips">${PM_GLUTEN.map(g=>`<button type="button" class="pm-chip g-${g.k}${e.gluten===g.k?' on':''}" onclick="event.stopPropagation();pmSetMeal(${e.id},'gluten','${g.k}')">${g.label}</button>`).join('')}</div></div></div>`;
+}
+function pmSetMeal(id,field,v){
+  const e=(db.entries||[]).find(x=>x.id===id); if(!e) return;
+  e[field]=e[field]===v?undefined:v;
+  if(field==='herkunft'&&v==='zuhause'&&!e.gluten&&e[field]) e.gluten='sicher';
+  save(); try{ ghRenderMeals(); }catch(_){ }
+}
+// Nachfrage direkt nach dem Speichern einer neuen Mahlzeit
+let _pmKnownIds=null,_pmAskTimer=0;
+function pmWatchNewMeals(){
+  const ids=new Set((db.entries||[]).map(e=>e.id));
+  if(!_pmKnownIds){ _pmKnownIds=ids; return; }
+  const fresh=(db.entries||[]).filter(e=>!_pmKnownIds.has(e.id)&&e.type!=='Getränk'&&!e.herkunft&&e.date>=addDaysToDateKey(todayKey(),-1));
+  _pmKnownIds=ids;
+  if(fresh.length){ const e=fresh[fresh.length-1]; clearTimeout(_pmAskTimer); _pmAskTimer=setTimeout(()=>pmAskOrigin(e.id),450); }
+}
+function pmAskOrigin(id){
+  const e=(db.entries||[]).find(x=>x.id===id); if(!e||e.herkunft) return;
+  let bar=document.getElementById('pmAsk'); if(!bar){ bar=document.createElement('div'); bar.id='pmAsk'; bar.className='pm-ask'; bar.setAttribute('role','dialog'); document.body.appendChild(bar); }
+  const flightDay=ghDayContext(e.date).has('flug');
+  const name=(pmItemsOf(e)[0]||{}).name||e.type;
+  bar.innerHTML=`<div class="pm-ask-h"><b>Wo hast du gegessen?</b><span>${escHtml(e.type)} · ${escHtml(name)}</span><button type="button" class="pm-x" aria-label="Schließen" onclick="pmHideAsk()">${oiIcon('cross')}</button></div>
+    <div class="pm-chips">${PM_ORIGINS.map(o=>`<button type="button" class="pm-chip${flightDay&&(o.k==='crew'||o.k==='hotel')?' sug':''}" onclick="pmAskPick(${id},'${o.k}')">${oiIcon(o.ic)} ${o.label}</button>`).join('')}</div>`;
+  bar.classList.add('open'); clearTimeout(bar._t); bar._t=setTimeout(pmHideAsk,20000);
+}
+function pmAskPick(id,o){
+  const e=(db.entries||[]).find(x=>x.id===id); if(!e) return pmHideAsk();
+  e.herkunft=o;
+  if(o==='zuhause'){ if(!e.gluten) e.gluten='sicher'; save(); try{ ghRenderMeals(); }catch(_){ } pmHideAsk(); toast('Zuhause · sicher glutenfrei'); return; }
+  save(); try{ ghRenderMeals(); }catch(_){ }
+  const bar=document.getElementById('pmAsk'); if(!bar) return;
+  bar.innerHTML=`<div class="pm-ask-h"><b>Wie sicher glutenfrei?</b><span>${escHtml(PM_ORIGINS.find(x=>x.k===o).label)}</span><button type="button" class="pm-x" aria-label="Schließen" onclick="pmHideAsk()">${oiIcon('cross')}</button></div>
+    <div class="pm-chips">${PM_GLUTEN.map(g=>`<button type="button" class="pm-chip g-${g.k}" onclick="pmAskGluten(${id},'${g.k}')">${g.label}</button>`).join('')}</div>`;
+  clearTimeout(bar._t); bar._t=setTimeout(pmHideAsk,20000);
+}
+function pmAskGluten(id,g){ const e=(db.entries||[]).find(x=>x.id===id); if(e){ e.gluten=g; save(); try{ ghRenderMeals(); }catch(_){ } } pmHideAsk(); }
+function pmHideAsk(){ const b=document.getElementById('pmAsk'); if(b){ b.classList.remove('open'); clearTimeout(b._t); } }
+
+// ═════════════ ANZEIGE: Insights-Karte „Muster“ ═════════════
+let pmRange=90;
+function pmBuildInsights(){
+  const ins=document.getElementById('screen-insights'); if(!ins||document.getElementById('pmCard')) return;
+  const c=document.createElement('div'); c.className='card pm-card'; c.id='pmCard';
+  const head=ins.querySelector('.oi-page-head'); head?head.after(c):ins.prepend(c);
+}
+function pmSetRange(r){ pmRange=r; pmRenderInsights(); }
+function pmChartSVG(res){
+  const ks=res.days.slice(-Math.min(res.days.length,pmRange==='all'?res.days.length:pmRange));
+  const n=ks.length; if(!n) return '';
+  const W=640,H=150,pad=22,bw=(W-pad)/n;
+  const y=v=>H-18-(v/10)*(H-30);
+  let bars='',flights='',line='';
+  const vals=ks.map(k=>res.scoreOf[k]);
+  ks.forEach((k,i)=>{
+    const v=vals[i], x=pad+i*bw;
+    if(v==null) bars+=`<rect x="${(x+bw*0.15).toFixed(1)}" y="${y(10)}" width="${Math.max(1,bw*0.7).toFixed(1)}" height="${(y(0)-y(10)).toFixed(1)}" class="pm-c-miss"><title>${pmDateLabel(k)}: keine vollständigen Angaben</title></rect>`;
+    else bars+=`<rect x="${(x+bw*0.15).toFixed(1)}" y="${y(Math.max(v,0.15)).toFixed(1)}" width="${Math.max(1,bw*0.7).toFixed(1)}" height="${(y(0)-y(Math.max(v,0.15))).toFixed(1)}" class="pm-c-${pmZone(v)}" rx="1.5"><title>${pmDateLabel(k)}: ${pmFmt(v)} · ${PM_ZONE_LABEL[pmZone(v)]}</title></rect>`;
+    if(ghDayContext(k).has('flug')) flights+=`<circle cx="${(x+bw/2).toFixed(1)}" cy="${H-6}" r="${Math.min(2.6,bw/3).toFixed(1)}" class="pm-c-fl"><title>${pmDateLabel(k)}: Flugtag</title></circle>`;
+  });
+  // gleitender 7-Tage-Schnitt (nur über vorhandene Werte)
+  const pts=[]; ks.forEach((k,i)=>{ const win=vals.slice(Math.max(0,i-6),i+1).filter(v=>v!=null); if(win.length>=3) pts.push(`${(pad+i*bw+bw/2).toFixed(1)},${y(win.reduce((a,b)=>a+b,0)/win.length).toFixed(1)}`); else if(pts.length) pts.push('|'); });
+  line=pts.join(' ').split('|').map(s=>s.trim()).filter(s=>s.split(' ').length>1).map(s=>`<polyline points="${s}" class="pm-c-avg"/>`).join('');
+  const grid=[0,PM_GOOD,PM_BAD,10].map(v=>`<line x1="${pad}" x2="${W}" y1="${y(v)}" y2="${y(v)}" class="pm-c-grid"/><text x="0" y="${y(v)+3}" class="pm-c-ax">${String(v).replace('.',',')}</text>`).join('');
+  const lab=[0,Math.floor(n/2),n-1].map(i=>`<text x="${(pad+i*bw+bw/2).toFixed(1)}" y="${H+10}" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" class="pm-c-ax">${pmDateLabel(ks[i])}</text>`).join('');
+  return `<svg class="pm-chart" viewBox="0 -4 ${W} ${H+18}" role="img" aria-label="Beschwerde-Score pro Tag">${grid}${bars}${line}${flights}${lab}</svg>
+    <div class="pm-legend"><span><i class="pm-c-good"></i>ruhig (&lt; ${String(PM_GOOD).replace('.',',')})</span><span><i class="pm-c-mid"></i>leicht belastet</span><span><i class="pm-c-bad"></i>belastet (≥ ${PM_BAD})</span><span><i class="pm-c-miss"></i>Lücke</span><span><b class="pm-dot"></b>Flugtag</span><span><b class="pm-ln"></b>7-Tage-Schnitt</span></div>`;
+}
+function pmRateHTML(r){
+  // belastende Faktoren: Anteil belasteter Tage; hilfreiche: Anteil ruhiger Tage – nur zeigen, wenn aussagekräftig
+  const up=r.d>0, cnt=up?[r.badE,r.badU]:[r.goodE,r.goodU];
+  if(!cnt[0]&&!cnt[1]) return '';
+  return `<span>${up?'belastete':'ruhige'} Tage: ${Math.round(cnt[0]/r.rateNe*100)} % mit vs. ${Math.round(cnt[1]/r.rateNu*100)} % ohne</span>`;
+}
+function pmResultHTML(r){
+  const up=r.d>0, lag=r.lag.label;
+  const what=r.kind==='food'?`nach <b>${escHtml(r.label)}</b>`:r.kind==='supp'?`mit <b>${escHtml(r.label)}</b>`:`an Tagen mit <b>${escHtml(r.label)}</b>`;
+  const badge=r.tier==='deutlich'?'<span class="pm-tier strong">deutlicher Zusammenhang</span>':'<span class="pm-tier weak">möglicher Zusammenhang · testen</span>';
+  const test=r.kind==='food'&&r.tier!=='keins'&&up?`<button type="button" class="pm-act" onclick="ghStartTest(decodeURIComponent('${ghK(r.key.slice(2))}'),decodeURIComponent('${ghK(r.label)}'))">${oiIcon('flask')} Weglass-Test starten</button>`:'';
+  return `<div class="pm-res ${up?'neg':'pos'}">
+    <div class="pm-res-h"><span class="pm-res-ic">${oiIcon(up?'trend':'leaf')}</span><div><div class="pm-res-t">${what}</div><div class="pm-res-s">${lag}: Score im Schnitt <b>${pmSign(r.d)}</b> Punkte <span class="pm-ci">(grob ${pmSign(r.lo)} bis ${pmSign(r.hi)})</span></div></div></div>
+    <div class="pm-res-m">${badge}<span>${r.ne} Tage mit, ${r.nu} ohne${r.neAll!==r.ne||r.nuAll!==r.nu?' im Vergleich':''}</span>${pmRateHTML(r)}${r.kind!=='context'?'<span>Flugtage herausgerechnet</span>':''}${r.dose?`<span>mengenabhängig${r.dose.med?` (typisch ${Math.round(r.dose.med)} g)`:''}</span>`:''}</div>
+    ${test}</div>`;
+}
+function pmRenderInsights(){
+  const c=document.getElementById('pmCard'); if(!c) return;
+  const res=pmAnalyse(pmRange);
+  const neg=res.results.filter(r=>r.tier!=='keins'&&r.d>0).sort((a,b)=>(a.tier===b.tier?0:a.tier==='deutlich'?-1:1)||((a.p??1)-(b.p??1))||b.d-a.d);
+  const pos=res.results.filter(r=>r.tier!=='keins'&&r.d<0).sort((a,b)=>(a.tier===b.tier?0:a.tier==='deutlich'?-1:1)||((a.p??1)-(b.p??1))||a.d-b.d);
+  const none=res.results.filter(r=>r.tier==='keins').sort((a,b)=>b.ne-a.ne);
+  const enough=res.completeDays>=21;
+  const q=res.quality;
+  let h=`<div class="card-title-row"><div class="card-title">${oiIcon('insights')} Muster · was deine Beschwerden beeinflusst</div></div>
+    <div class="pm-seg pm-range">${[[30,'30 Tage'],[90,'90 Tage'],['all','Alles']].map(([v,l])=>`<button type="button" class="${pmRange===v?'on':''}" onclick="pmSetRange(${typeof v==='number'?v:"'all'"})">${l}</button>`).join('')}</div>
+    <p class="pm-sum">${res.completeDays} von ${res.days.length} Tagen auswertbar${res.confirmed?` · ${res.confirmed} davon abgeschlossen`:''} · ${pmDateLabel(res.start)}–${pmDateLabel(res.end)}</p>
+    ${pmChartSVG(res)}`;
+  // Datenqualität
+  const tips=[];
+  if(q.open14>0) tips.push(`${q.open14} der letzten 14 Tage nicht abgeschlossen`);
+  if(q.meals&&q.originPct<70) tips.push(`Herkunft bei ${q.originPct} % der Mahlzeiten angegeben`);
+  if(q.meals&&q.glutenPct<70) tips.push(`Glutenrisiko bei ${q.glutenPct} % angegeben`);
+  if(tips.length) h+=`<div class="pm-quality">${oiIcon('target')}<div><b>So werden die Muster genauer</b><span>${tips.join(' · ')}</span></div></div>`;
+  if(!enough){
+    h+=`<div class="pm-empty"><b>Noch zu wenig vollständige Tage</b><span>Für erste Muster braucht es etwa 21 auswertbare Tage, aktuell ${res.completeDays}. Schließe jeden Abend den Tag ab: drei Antworten, unter 30 Sekunden.</span><div class="pm-prog"><i style="width:${Math.min(100,res.completeDays/21*100)}%"></i></div></div>`;
+  }
+  if(enough){
+    h+=`<div class="pm-sec"><h4>${oiIcon('alert')} Belastet deinen Bauch</h4>${neg.length?neg.map(pmResultHTML).join(''):'<p class="pm-none">Kein Faktor zeigt bisher einen klaren Zusammenhang mit mehr Beschwerden.</p>'}</div>`;
+    h+=`<div class="pm-sec"><h4>${oiIcon('leaf')} Tut dir gut</h4>${pos.length?pos.map(pmResultHTML).join(''):'<p class="pm-none">Noch kein Faktor mit klar weniger Beschwerden.</p>'}</div>`;
+  }
+  h+=`<details class="pm-more"><summary>Geprüft, ohne klares Muster (${none.length}) · zu wenig Daten (${res.insufficient.length})</summary>
+    ${none.length?`<div class="pm-list">${none.slice(0,40).map(r=>`<span>${escHtml(r.label)} <small>${r.ne} Tage · ${pmSign(r.d)}</small></span>`).join('')}</div>`:''}
+    ${res.insufficient.length?`<p class="pm-small">Erst an weniger als 3 auswertbaren Tagen: ${res.insufficient.slice(0,30).map(x=>escHtml(x.label)).join(', ')}${res.insufficient.length>30?' …':''}</p>`:''}</details>
+    <details class="pm-more"><summary>So rechnet die App</summary><div class="pm-how">
+      <p><b>Beschwerde-Score (0–10, 0 = beschwerdefrei):</b> Pro Stuhlgang zählen wässrig (Bristol 7) 2,5 Punkte, breiig (6) 1,5, weich (5) oder hart (1–2) je 0,5; ab dem dritten Stuhlgang am Tag je 1 Punkt mehr – zusammen bis 7 Punkte. Dazu Blähbauch, Schmerz und Dringlichkeit aus dem Tagesabschluss mit bis zu 3 Punkten (ohne Abschluss aus den Stuhl-Einträgen geschätzt). Unter 1,5 = ruhig, ab 4 = belastet: Schon ein breiiger Stuhl zählt als leicht belastet, weil wässrige oder breiige Stühle das Kriterium für klinische Remission sind.</p>
+      <p><b>Nur vollständige Tage:</b> Abgeschlossene Tage und Tage mit erfasstem Stuhlgang zählen. Tage ohne Angaben sind Lücken, nicht „beschwerdefrei“.</p>
+      <p><b>Zeitversatz:</b> Jeder Faktor wird am selben Tag, am Folgetag und 2–3 Tage später geprüft; gezeigt wird der deutlichste.</p>
+      <p><b>Flugtage herausgerechnet:</b> Flug- und Nicht-Flugtage werden getrennt verglichen und dann gewichtet zusammengefasst, damit z. B. Crew-Essen nicht dem Lachs angelastet wird.</p>
+      <p><b>Schutz vor Zufallstreffern:</b> Der Vergleich wird gegen alle zeitlich verschobenen Varianten deiner eigenen Daten getestet. Bei ${res.testsCount} gleichzeitig geprüften Kombinationen gilt eine strengere Schwelle (Benjamini-Hochberg). „Deutlich“ heißt: hält dieser Schwelle stand, mindestens 5 Tage mit und ohne, mindestens 1 Punkt Unterschied. „Möglich“ heißt: auffällig, aber noch nicht gesichert – ein Fall für einen Weglass-Test.</p>
+      <p>Alle Ergebnisse sind mögliche Zusammenhänge, keine bewiesenen Ursachen, und ersetzen keine ärztliche Abklärung.</p></div></details>`;
+  c.innerHTML=h;
+}
+
+// ═════════════ EINBINDUNG ═════════════
+(function pmInit(){
+  // Modul auf „Heute“ registrieren (Kernmodus, Reihenfolge, „erledigt“ rutscht nach unten)
+  if(!OI_MODULES.some(m=>m.id==='abschluss')) OI_MODULES.splice(OI_MODULES.findIndex(m=>m.id==='notiz'),0,{id:'abschluss',label:'Tagesabschluss',ic:'check',el:()=>document.getElementById('dayCloseCard')});
+  if(!CORE_MODULES.includes('abschluss')) CORE_MODULES.push('abschluss');
+  OI_DAILY_DONE.abschluss=d=>!!d.complete;
+  const _mu=oiModuleUsage; oiModuleUsage=function(){ const u=_mu.apply(this,arguments); let n=0; for(let i=0;i<30;i++){ if(pmDD(addDaysToDateKey(todayKey(),-i)).complete) n+=3; } u.abschluss=n; return u; };
+  pmBuildDayCard();
+  // Neu zeichnen, wenn sich der Tag oder Einträge ändern
+  const _rd=renderDay; renderDay=function(){ const r=_rd.apply(this,arguments); try{ pmRenderDayCard(); }catch(e){ console.warn(e); } return r; };
+  const _rt=renderToday; renderToday=function(){ const r=_rt.apply(this,arguments); try{ pmRenderDayCard(); }catch(e){ console.warn(e); } return r; };
+  if(typeof renderStuhlgang==='function'){ const _rs=renderStuhlgang; renderStuhlgang=function(){ const r=_rs.apply(this,arguments); try{ pmRenderDayCard(); }catch(e){} return r; }; }
+  // Mahlzeiten-Karte: Herkunft/Gluten anzeigen und bearbeiten
+  const _row=ghMealRowHTML; ghMealRowHTML=function(e){
+    let h=_row.apply(this,arguments);
+    const tag=pmMealTagHTML(e);
+    if(tag) h=h.replace(/(<span class="mm-title">[\s\S]*?<\/span>)/,`$1<span class="pm-mtagline">${tag}</span>`);
+    if(_ghOpenMeal===e.id) h=h.replace('<div class="mm-actions">',pmMealEditHTML(e)+'<div class="mm-actions">');
+    return h;
+  };
+  // Nachfrage nach neuen Mahlzeiten
+  const _sv=save; save=function(){ const r=_sv.apply(this,arguments); try{ pmWatchNewMeals(); }catch(e){} return r; };
+  pmWatchNewMeals();
+  // Insights
+  pmBuildInsights();
+  const _ux=uxInsights; uxInsights=function(){ pmBuildInsights(); const r=_ux.apply(this,arguments); const pc=document.getElementById('pmCard'), tc=document.getElementById('tmCard'); if(pc&&tc) tc.before(pc); return r; };
+  const _ss=showScreen; showScreen=function(n){ const r=_ss.apply(this,arguments); if(n==='insights') try{ pmRenderInsights(); }catch(e){ console.warn(e); } return r; };
 })();
 
 // ── EXPORT ────────────────────────────────────────────────────────────
