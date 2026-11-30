@@ -1711,7 +1711,83 @@ body.dark .fs-ai-row{border-color:rgba(255,255,255,.18)}
   .pm-tier.strong{background:var(--oi-lime);color:#132017}.pm-chip.sug{border-color:var(--oi-lime)}
   .pm-cell.cur{box-shadow:0 0 0 1.5px var(--oi-lime)}.pm-c-avg{stroke:#E6EEE8}
 }
+.bc-err{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.45;color:var(--oi-ink);overflow-wrap:anywhere}.bc-err .ico{width:18px;height:18px;flex:0 0 auto;color:#C2674F;margin-top:2px}
+.bc-manual{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:12px}.bc-manual .btn-secondary{width:auto;margin:0;padding:0 16px}
+#barcodeResult{overflow-wrap:anywhere}
+body.gh-no-water [data-oi-module="wasser"],body.gh-no-water .card:has(#waterRow),body.gh-no-water .card:has(#oiWater){display:none!important}
+/* ── Testbetrieb: Einstieg, Profil, Sicherungen, Hinweise ── */
+.gh-onb{position:fixed;inset:0;z-index:2000;background:rgba(10,20,16,.45);display:none;align-items:flex-end;justify-content:center;padding:0}
+.gh-onb.open{display:flex}
+.gh-onb-panel{background:var(--oi-bg);width:100%;max-width:560px;max-height:100dvh;height:100dvh;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 20px calc(16px + env(safe-area-inset-bottom));box-sizing:border-box}
+@media (min-width:640px){.gh-onb{align-items:center}.gh-onb-panel{height:auto;max-height:90vh;border-radius:24px}}
+.gh-onb-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 2px 12px}
+.gh-onb-body h2{font-size:24px;line-height:1.2;letter-spacing:-.02em;margin:6px 0 8px;color:var(--oi-ink)}
+.gh-onb-body h3{font-size:15px;margin:16px 0 6px}
+.gh-onb-body ul:not(.gh-onb-list){padding-left:20px;margin:0}.gh-onb-body li{font-size:14px;line-height:1.5}
+.gh-onb-lead{font-size:15px;line-height:1.5;color:var(--oi-muted);margin:0 0 16px}
+.gh-onb-logo{display:flex;justify-content:center;margin:18px 0 10px}
+.gh-onb-list{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-direction:column;gap:12px}
+.gh-onb-list li{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.5;background:var(--oi-surface);border:1px solid var(--oi-line);border-radius:16px;padding:12px 14px}
+.gh-onb-list .ico{width:20px;height:20px;flex:0 0 auto;color:var(--oi-forest);margin-top:1px}
+.gh-onb-ok{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;padding:12px 2px;cursor:pointer}
+.gh-onb-ok input{width:22px;height:22px;flex:0 0 auto;accent-color:var(--oi-forest);margin:0}
+.gh-onb-foot{display:flex;gap:10px;padding-top:10px;border-top:1px solid var(--oi-line)}
+.gh-onb-foot .btn-primary,.gh-onb-foot .btn-secondary{flex:1;min-height:50px;margin:0}
+.gh-onb-foot .btn-primary:disabled{opacity:.45}
+.gh-onb-dots{display:flex;justify-content:center;gap:6px;margin-bottom:6px}.gh-onb-dots i{width:7px;height:7px;border-radius:50%;background:var(--oi-line-2)}.gh-onb-dots i.on{background:var(--oi-forest);width:20px;border-radius:4px}
+.gh-onb-steps{padding-left:0;list-style:none;counter-reset:s;margin:0 0 16px;display:flex;flex-direction:column;gap:10px}
+.gh-onb-steps li{counter-increment:s;position:relative;padding:12px 14px 12px 52px;background:var(--oi-surface);border:1px solid var(--oi-line);border-radius:16px}
+.gh-onb-steps li::before{content:counter(s);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--oi-forest);color:#F7F7F2;display:grid;place-items:center;font-weight:700;font-size:13px}
+.gh-onb-steps b{display:block;font-size:14.5px}.gh-onb-steps span{font-size:13.5px;color:var(--oi-muted);line-height:1.45}
+.gh-onb-note{display:flex;gap:10px;background:var(--oi-lime-tint);border-radius:14px;padding:12px 14px;font-size:13.5px;line-height:1.45}.gh-onb-note .ico{width:18px;height:18px;flex:0 0 auto;color:var(--oi-forest);margin-top:1px}
+.gh-f{display:flex;flex-direction:column;gap:8px;margin:0 0 16px}
+.gh-f>span{font-size:14px;font-weight:600;color:var(--oi-ink)}.gh-f>span small{font-weight:500;color:var(--oi-muted)}
+.gh-hint{font-size:12px;color:var(--oi-muted);line-height:1.4}
+.gh-new h3{color:var(--oi-forest)}
+.gh-btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:10px 0 4px}
+.gh-btns .btn-secondary{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;margin:0}
+.gh-btns .ico{width:16px;height:16px}
+.gh-priv p{font-size:13px;line-height:1.55;margin:0 0 10px;color:var(--oi-ink)}
+.gh-snaps{margin-top:16px;padding-top:14px;border-top:1px solid var(--oi-line)}
+.gh-snaps-h b{display:block;font-size:13.5px}.gh-snaps-h span{font-size:12px;color:var(--oi-muted)}
+.gh-snap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--oi-line)}
+.gh-snap b{display:block;font-size:13.5px}.gh-snap small{font-size:12px;color:var(--oi-muted)}
+.gh-snap .btn-secondary{width:auto;min-height:40px;padding:0 14px;margin:0;font-size:13px}
+.gh-backup-due{display:flex;gap:10px;margin-top:12px;background:rgba(201,162,39,.14);border:1px solid rgba(201,162,39,.35);border-radius:14px;padding:11px 13px;font-size:13px;line-height:1.45}
+.gh-backup-due .ico{width:18px;height:18px;flex:0 0 auto}
+body.gh-no-gluten .pm-medit .pm-mrow:nth-child(2){display:none}
+@media (prefers-color-scheme:dark){.gh-onb-list .ico,.gh-onb-note .ico{color:var(--oi-lime)}.gh-onb-steps li::before,.gh-onb-dots i.on{background:var(--oi-lime);color:#132017}.gh-onb-ok input{accent-color:var(--oi-lime)}.gh-new h3{color:var(--oi-lime)}}
+/* Tagesziele: Kalorien-Ring + Makros mit Zielbereich */
+.gs-hero{display:grid;grid-template-columns:112px minmax(0,1fr);gap:16px;align-items:center;margin:14px 0 10px}
+.gs-kring{position:relative;width:112px;height:112px}
+.gs-kring svg{width:100%;height:100%;display:block}
+.gs-kbg{fill:none;stroke:var(--oi-surface-2);stroke-width:8}
+.gs-kfg{fill:none;stroke:var(--oi-forest);stroke-width:8;stroke-linecap:round;transition:stroke-dasharray .7s var(--ease,ease)}
+.gs-kring.done .gs-kfg{stroke:#4E8A62}.gs-kring.over .gs-kfg{stroke:#C9A227}
+.gs-kc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.gs-kc b{font-size:22px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--oi-ink)}
+.gs-kc small{font-size:11px;color:var(--oi-muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.gs-macros{display:flex;flex-direction:column;gap:10px;min-width:0}
+.gs-mtop{display:flex;align-items:baseline;gap:5px;font-size:13px;min-width:0}
+.gs-ml{font-weight:600;color:var(--oi-ink);min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+.gs-mtop b{margin-left:auto;font-variant-numeric:tabular-nums;font-size:15px;white-space:nowrap}.gs-mtop b small{font-size:11.5px;font-weight:500;color:var(--oi-muted)}
+.gs-msub{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--oi-muted);margin-top:4px;font-variant-numeric:tabular-nums}.gs-mst{white-space:nowrap}.gs-mrow.ok .gs-mst{color:#3E7A5E;font-weight:600}.gs-mrow.high .gs-mst{color:#A8841A;font-weight:600}
+.gs-mtop small{color:var(--oi-muted);font-size:11.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.gs-mtop em{display:none}
+.gs-dot{width:8px;height:8px;border-radius:3px;flex:0 0 auto;align-self:center}
+.gs-dot.p,.gs-mbar i.p{background:#C97D16}.gs-dot.kh,.gs-mbar i.kh{background:#2BB3A3}.gs-dot.f,.gs-mbar i.f{background:#7B3FA0}
+.gs-mbar{position:relative;height:8px;border-radius:99px;background:var(--oi-surface-2);margin-top:6px;overflow:hidden}
+.gs-mbar i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;transition:width .6s var(--ease,ease)}
+.gs-band{position:absolute;top:0;bottom:0;background:var(--oi-line-2);border-radius:2px}
+.gs-mrow.high .gs-mtop b{color:#A8841A}.gs-mrow.low .gs-mbar i{opacity:.75}
+.gs-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:2px 0 8px}
+.gs-rest{font-size:13px;font-weight:600;color:var(--oi-ink)}
+.gs-chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--oi-sage-tint);color:var(--oi-ink);border:none;font-family:inherit}
+.gs-chip .ico{width:14px;height:14px}.gs-cta{cursor:pointer;min-height:32px}
+@media (max-width:359px){.gs-hero{grid-template-columns:1fr;gap:14px}.gs-kring{margin:0 auto;width:120px;height:120px}}
+@media (prefers-color-scheme:dark){.gs-kfg{stroke:var(--oi-lime)}.gs-kring.done .gs-kfg{stroke:var(--oi-lime)}.gs-mrow.high .gs-mtop b,.gs-mrow.high .gs-mst{color:#E3C45A}.gs-mrow.ok .gs-mst{color:var(--oi-lime)}}
 </style>
+<script>(function(){function log(m,s,l){try{var a=JSON.parse(localStorage.getItem('gh_errlog')||'[]');a.push({t:new Date().toISOString().slice(0,16).replace('T',' '),v:(window.APP_VERSION_EARLY||''),m:String(m||'').slice(0,240),s:String(s||'').split('/').pop().split('?')[0],l:l||0});localStorage.setItem('gh_errlog',JSON.stringify(a.slice(-30)))}catch(e){}}window.addEventListener('error',function(e){if(e&&e.message)log(e.message,e.filename,e.lineno)});window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;log('Promise: '+(r&&(r.message||r))||'unbekannt','',0)})})();</script>
 </head>
 <body>
 <script>document.addEventListener("DOMContentLoaded",function(){try{ghSplash()}catch(e){}});</script>
@@ -4539,7 +4615,7 @@ async function compressImageToDataUrl(file,maxW=900,quality=0.72){
 async function callFoodVisionAPI(base64){
   const key=getAiKey();
   if(!key) throw new Error('NO_KEY');
-  const systemPrompt=`Du bist ein sporternährungswissenschaftlich versierter Ernährungsassistent in der Tracking-App eines Langstrecken-Piloten, der mit Krafttraining Muskeln aufbauen will und zusätzlich Krafttraining macht. Er hat Zöliakie (strikt glutenfrei nötig, bereits Spurenkontamination relevant) und funktionelle Darmbeschwerden mit Low-FODMAP-Ernährung.
+  const systemPrompt=`Du bist ein sporternährungswissenschaftlich versierter Ernährungsassistent in der Tracking-App einer Person. Profil: ${ghPersona()}.
 ${getZieleContextText()}Analysiere das Foto der Mahlzeit. Zerlege die Mahlzeit in ihre einzelnen Lebensmittel/Komponenten und schätze für JEDES einzeln die Menge sowie Makronährstoffe (kcal, Protein, Kohlenhydrate, Fett, Ballaststoffe); ergänze wo sinnvoll erkennbar 1-2 relevante Mikronährstoffe (z.B. Eisen, Calcium, Vitamin C, Natrium) als grobe Schätzung. Nutze die Websuche, um deine Einschätzung an aktueller sporternährungswissenschaftlicher und gastroenterologischer Evidenz zu verankern (z.B. Protein-/Kohlenhydratbedarf rund ums Training, Gluten-Kreuzkontamination, FODMAP-Gehalt typischer Zutaten).
 WICHTIG — Kürze hat oberste Priorität: Jedes Textfeld MAXIMAL 1 kurzer Satz, teils nur ein paar Worte. Keine Einleitungsfloskeln, keine Wiederholungen, keine Allgemeinplätze. Nutzer will in 2 Sekunden erfassen können, was zählt — nicht lesen, sondern überfliegen.
 Antworte AUSSCHLIESSLICH mit einem JSON-Objekt, kein Markdown, kein Text davor/danach, exakt in diesem Format:
@@ -5157,7 +5233,7 @@ async function generateRecipeSuggestions(){
   const mealType=hour<10?'Frühstück':hour<14?'Mittagessen':hour<18?'Snack':'Abendessen';
   try{
     const parsed=await callTextAnalysisAPI(
-`Erstelle 2 kurze, alltagstaugliche Rezeptvorschläge für ein ${mealType} für einen Langstrecken-Piloten mit Zöliakie (strikt glutenfrei) und Low-FODMAP-Ernährung, der mit Krafttraining Muskeln aufbauen will. Bisher heute konsumiert: ca. ${Math.round(consumed.kcal)} kcal, ${Math.round(consumed.p)}g Protein, ${Math.round(consumed.kh)}g KH, ${Math.round(consumed.f)}g Fett — berücksichtige das (z.B. mehr Protein, falls bisher wenig). Nutze die Websuche für aktuelle sporternährungswissenschaftliche Fundierung. Maximale Kürze: keine Floskeln, direkt auf den Punkt.
+`Erstelle 2 kurze, alltagstaugliche Rezeptvorschläge für ein ${mealType} für eine Person (Profil: ${ghPersona()}). Bisher heute konsumiert: ca. ${Math.round(consumed.kcal)} kcal, ${Math.round(consumed.p)}g Protein, ${Math.round(consumed.kh)}g KH, ${Math.round(consumed.f)}g Fett — berücksichtige das (z.B. mehr Protein, falls bisher wenig). Nutze die Websuche für aktuelle sporternährungswissenschaftliche Fundierung. Maximale Kürze: keine Floskeln, direkt auf den Punkt.
 ${getZieleContextText()}Antworte AUSSCHLIESSLICH mit JSON: {"vorschlaege":[{"titel":"max. 4-5 Worte","beschreibung":"max. 1 kurzer Satz","zutaten":["...","..."],"zubereitung":"max. 2 kurze Schritte in einem String, telegrammartig","kalorien":Zahl,"protein_g":Zahl,"kh_g":Zahl,"fett_g":Zahl}]}`,1500
     );
     renderRecipeSuggestions(parsed.vorschlaege||[]);
@@ -5252,7 +5328,7 @@ async function analyzeNutrientTargets(){
     const carbInfo=calculateCarbTarget();
     const carbLine=carbInfo?`- Carbs (Kohlenhydrate): ≈ ${carbInfo.grams} g, täglich (individuell berechnet: ${carbInfo.perKg} g/kg, Modus "${carbInfo.phase}")`:null;
     const parsed=await callTextAnalysisAPI(
-`Du bist Ernährungsberater für einen Langstrecken-Piloten mit Zöliakie (glutenfrei) und Low-FODMAP-Diät, der mit Krafttraining Muskeln aufbauen will. Schätze anhand der folgenden Angaben realistisch, wie gut er heute (${dateKey}) seine Ernährungsziele erreicht. Gib IMMER eine plausible Schätzung ab, auch ohne exakte Grammangaben — schätze anhand der beschriebenen Lebensmittel und üblichen Portionsgrößen. Maximale Kürze in allen Textfeldern — keine Floskeln, direkt auf den Punkt, in Sekunden überfliegbar.
+`Du bist Ernährungsberater für eine Person (Profil: ${ghPersona()}). Schätze anhand der folgenden Angaben realistisch, wie gut er heute (${dateKey}) seine Ernährungsziele erreicht. Gib IMMER eine plausible Schätzung ab, auch ohne exakte Grammangaben — schätze anhand der beschriebenen Lebensmittel und üblichen Portionsgrößen. Maximale Kürze in allen Textfeldern — keine Floskeln, direkt auf den Punkt, in Sekunden überfliegbar.
 ${getZieleContextText()}
 Körpergewicht: ${weight?weight+' kg':'unbekannt, nimm 80 kg an'}
 Trainingsdauer heute: ${trainingMin} Min.
@@ -5664,7 +5740,7 @@ async function generateShoppingList(){
   }
   try{
     const parsed=await callTextAnalysisAPI(
-`Erstelle eine übersichtliche Einkaufsliste für einen Langstrecken-Piloten mit Zöliakie (strikt glutenfrei) und Low-FODMAP-Ernährung, der mit Krafttraining Muskeln aufbauen will. Grundlage sind diese Lebensmittel, die er nachweislich gut verträgt (aus bisherigen Mahlzeiten-Analysen mit niedrigem Gluten- und FODMAP-Risiko): ${foodList.join(', ')}. Ergänze sinnvoll passende glutenfreie/Low-FODMAP-Grundnahrungsmittel und Sportnahrung dazu, aber der Fokus soll klar auf den bewährten, bereits vertragenen Lebensmitteln liegen — keine riskanten Neuvorschläge. Kategorisiere sinnvoll (z.B. Obst & Gemüse, Getreide & Backwaren, Protein, Milchalternativen, Sportnahrung/Sonstiges). Artikelnamen kurz halten (max. 2-3 Worte je Artikel), keine Erklärungen.
+`Erstelle eine übersichtliche Einkaufsliste für eine Person (Profil: ${ghPersona()}). Grundlage sind diese Lebensmittel, die er nachweislich gut verträgt (aus bisherigen Mahlzeiten-Analysen mit niedrigem Gluten- und FODMAP-Risiko): ${foodList.join(', ')}. Ergänze sinnvoll passende glutenfreie/Low-FODMAP-Grundnahrungsmittel und Sportnahrung dazu, aber der Fokus soll klar auf den bewährten, bereits vertragenen Lebensmitteln liegen — keine riskanten Neuvorschläge. Kategorisiere sinnvoll (z.B. Obst & Gemüse, Getreide & Backwaren, Protein, Milchalternativen, Sportnahrung/Sonstiges). Artikelnamen kurz halten (max. 2-3 Worte je Artikel), keine Erklärungen.
 ${getZieleContextText()}Antworte AUSSCHLIESSLICH mit JSON: {"kategorien":[{"name":"...","artikel":["...","..."]}]}`,1500
     );
     renderShoppingList(parsed.kategorien||[]);
@@ -5724,7 +5800,6 @@ function checkReminders(){
     localStorage.setItem(lastKey,JSON.stringify(fired));
   };
   if(hour>=10&&entries.length===0) fire('breakfast','🥗 Frühstück eingetragen?','Vergiss nicht, deine erste Mahlzeit heute festzuhalten.');
-  if(hour>=15&&water<6) fire('water','💧 Trinken nicht vergessen','Du hast heute noch nicht viel Wasser getrackt.');
   if(hour>=20&&entries.length<2) fire('evening','🍽 Tag fast rum','Schon alle Mahlzeiten von heute eingetragen?');
 }
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') checkReminders(); });
@@ -5743,37 +5818,48 @@ function loadZXing(){
     document.head.appendChild(s);
   });
 }
+// Barcode-Scan: native Erkennung (BarcodeDetector, z. B. Chrome/Android) oder ZXing (iPhone/Safari)
+let _bcStream=null,_bcRaf=0,_bcBusy=false;
 async function startBarcodeScan(){
   const resBox=document.getElementById('barcodeResult');
   resBox.innerHTML='';
-  try{
-    await loadZXing();
-  }catch(e){
-    resBox.innerHTML='❌ '+e.message;
-    return;
-  }
+  if(_bcBusy) return; _bcBusy=true;
+  const video=document.getElementById('barcodeVideo');
   document.getElementById('barcodeScanArea').style.display='block';
   document.getElementById('barcodeBtn').style.display='none';
-  zxingReader=new ZXing.BrowserMultiFormatReader();
+  const found=code=>{ stopBarcodeScan(); if(navigator.vibrate) try{ navigator.vibrate(60); }catch(e){} lookupBarcode(code); };
   try{
-    const devices=await ZXing.BrowserMultiFormatReader.listVideoInputDevices();
-    const deviceId=devices.length?devices[devices.length-1].deviceId:undefined;
-    zxingReader.decodeFromVideoDevice(deviceId,'barcodeVideo',(result,err)=>{
-      if(result){
-        const code=result.getText();
-        stopBarcodeScan();
-        lookupBarcode(code);
-      }
-    });
+    if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia) throw new Error('Dieser Browser erlaubt keinen Kamerazugriff. Öffne die App in Safari bzw. Chrome.');
+    const formats=['ean_13','ean_8','upc_a','upc_e','code_128'];
+    let native=null;
+    if('BarcodeDetector' in window){ try{ const sup=await BarcodeDetector.getSupportedFormats(); const f=formats.filter(x=>sup.includes(x)); if(f.length) native=new BarcodeDetector({formats:f}); }catch(e){ native=null; } }
+    if(native){
+      _bcStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false});
+      video.srcObject=_bcStream; video.setAttribute('playsinline',''); video.muted=true; await video.play();
+      const tick=async()=>{ if(!_bcStream) return; try{ const r=await native.detect(video); if(r&&r.length&&r[0].rawValue){ found(r[0].rawValue); return; } }catch(e){} _bcRaf=requestAnimationFrame(tick); };
+      _bcRaf=requestAnimationFrame(tick);
+    } else {
+      await loadZXing();
+      const hints=new Map(); try{ hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[ZXing.BarcodeFormat.EAN_13,ZXing.BarcodeFormat.EAN_8,ZXing.BarcodeFormat.UPC_A,ZXing.BarcodeFormat.UPC_E,ZXing.BarcodeFormat.CODE_128]); }catch(e){}
+      zxingReader=new ZXing.BrowserMultiFormatReader(hints,300);
+      // Rückkamera direkt per Vorgabe anfordern – ohne Geräteliste (die gibt es je nach Bibliotheksversion nicht statisch)
+      const cb=(result)=>{ if(result) found(result.getText()); };
+      if(typeof zxingReader.decodeFromConstraints==='function') await zxingReader.decodeFromConstraints({video:{facingMode:{ideal:'environment'}},audio:false},video,cb);
+      else await zxingReader.decodeFromVideoDevice(undefined,video,cb);
+    }
   }catch(e){
-    resBox.innerHTML='❌ Kamera-Zugriff fehlgeschlagen: '+(e.message||e);
+    const msg=e&&e.name==='NotAllowedError'?'Kamera-Zugriff wurde nicht erlaubt. Erlaube die Kamera in den Einstellungen (iPhone: Einstellungen → Safari → Kamera) und versuche es erneut.':e&&e.name==='NotFoundError'?'Keine Kamera gefunden.':(e&&e.message)||String(e);
     stopBarcodeScan();
-  }
+    resBox.innerHTML=`<div class="bc-err">${oiIcon('alert')} ${escHtml(msg)}</div><div class="bc-manual"><input type="text" inputmode="numeric" class="form-input" id="bcManual" placeholder="Barcode-Nummer eintippen" maxlength="14"><button type="button" class="btn-secondary" onclick="const v=document.getElementById('bcManual').value.replace(/\\D/g,'');if(v.length>=8)lookupBarcode(v);else toast('Bitte die Nummer unter dem Barcode eingeben')">Suchen</button></div>`;
+  } finally { _bcBusy=false; }
 }
 function stopBarcodeScan(){
+  if(_bcRaf){ cancelAnimationFrame(_bcRaf); _bcRaf=0; }
+  if(_bcStream){ try{ _bcStream.getTracks().forEach(t=>t.stop()); }catch(e){} _bcStream=null; }
   if(zxingReader){ try{ zxingReader.reset(); }catch(e){} zxingReader=null; }
-  document.getElementById('barcodeScanArea').style.display='none';
-  document.getElementById('barcodeBtn').style.display='';
+  const v=document.getElementById('barcodeVideo'); if(v){ try{ v.pause(); }catch(e){} v.srcObject=null; }
+  const a=document.getElementById('barcodeScanArea'); if(a) a.style.display='none';
+  const b=document.getElementById('barcodeBtn'); if(b) b.style.display='';
 }
 async function lookupBarcode(code){
   const resBox=document.getElementById('barcodeResult');
@@ -5846,6 +5932,7 @@ function openBarcodeModal(){
   document.getElementById('barcodeResult').innerHTML='';
   document.getElementById('barcodeModalOverlay').classList.add('open');
   document.body.style.overflow='hidden';
+  startBarcodeScan();   // Kamera direkt öffnen
 }
 function closeBarcodeModal(){
   stopBarcodeScan();
@@ -6159,7 +6246,7 @@ async function runDailyAnalysis(){
 
   try{
     const parsed=await callTextAnalysisAPI(
-`Analysiere ${periodLabel} eines Langstrecken-Piloten, der mit Krafttraining Muskeln aufbauen will, mit Zöliakie (strikt glutenfrei) und funktionellen Darmbeschwerden (Low-FODMAP-Ernährung). Bewerte anhand der folgenden strukturierten Tracking-Daten (JSON) die Gesamtqualität, erkennbare Muster, Zusammenhang mit gemeldeten Symptomen und den Fit zum Trainingsziel. Gib 1-3 konkrete, umsetzbare Empfehlungen. Nutze wenn hilfreich die Websuche für aktuelle Evidenz. Für jedes Hauptfeld gibst du ZWEI Versionen: eine extrem knappe (max. 1 Satz, stichpunktartig, für Überfliegen) und eine "_detail"-Version (2-3 Sätze mit Begründung/Kontext, nur falls es wirklich mehr zu sagen gibt, sonst leerer String).
+`Analysiere ${periodLabel} einer Person (Profil: ${ghPersona()}). Bewerte anhand der folgenden strukturierten Tracking-Daten (JSON) die Gesamtqualität, erkennbare Muster, Zusammenhang mit gemeldeten Symptomen und den Fit zum Trainingsziel. Gib 1-3 konkrete, umsetzbare Empfehlungen. Nutze wenn hilfreich die Websuche für aktuelle Evidenz. Für jedes Hauptfeld gibst du ZWEI Versionen: eine extrem knappe (max. 1 Satz, stichpunktartig, für Überfliegen) und eine "_detail"-Version (2-3 Sätze mit Begründung/Kontext, nur falls es wirklich mehr zu sagen gibt, sonst leerer String).
 ${getZieleContextText()}Antworte AUSSCHLIESSLICH mit JSON: {"gesamtbewertung":"max. 1 kurzer Satz","gesamtbewertung_detail":"2-3 Sätze Begründung, oder leerer String","muster":"max. 1 kurzer Satz oder leerer String","muster_detail":"2-3 Sätze, oder leerer String","sportziel_tagesfazit":"max. 1 kurzer Satz","sportziel_tagesfazit_detail":"2-3 Sätze, oder leerer String","empfehlungen":["max. 5-6 Worte","max. 5-6 Worte"],"empfehlungen_detail":"2-3 Sätze Begründung zu den Empfehlungen, oder leerer String"}
 
 Trackingdaten: ${JSON.stringify(summary)}`
@@ -6273,7 +6360,7 @@ async function analyzeTextEntry(id){
   if(btn){ btn.disabled=true; btn.textContent='🤖 Schätze Nährwerte…'; }
   try{
     const parsed=await callTextAnalysisAPI(
-`Du bist ein sporternährungswissenschaftlich versierter Ernährungsassistent in der Tracking-App eines Langstrecken-Piloten, der mit Krafttraining Muskeln aufbauen will und zusätzlich Krafttraining macht. Er hat Zöliakie (strikt glutenfrei nötig, bereits Spurenkontamination relevant) und funktionelle Darmbeschwerden mit Low-FODMAP-Ernährung.
+`Du bist ein sporternährungswissenschaftlich versierter Ernährungsassistent in der Tracking-App einer Person. Profil: ${ghPersona()}.
 ${getZieleContextText()}Analysiere folgende, als Text beschriebene Mahlzeit (kein Foto vorhanden — schätze Mengen realistisch anhand der Beschreibung und üblicher Portionsgrößen): "${entry.food}"${entry.drink?` · Getränk: "${entry.drink}"`:''}
 Zerlege die Mahlzeit in ihre einzelnen Lebensmittel/Komponenten und schätze für JEDES einzeln die Menge sowie Makronährstoffe (kcal, Protein, Kohlenhydrate, Fett, Ballaststoffe); ergänze wo sinnvoll erkennbar 1-2 relevante Mikronährstoffe als grobe Schätzung. Nutze die Websuche für aktuelle sporternährungswissenschaftliche/gastroenterologische Evidenz. Maximale Kürze in allen Textfeldern — keine Floskeln, direkt auf den Punkt.
 Antworte AUSSCHLIESSLICH mit einem JSON-Objekt, kein Markdown, kein Text davor/danach, exakt in diesem Format:
@@ -6388,7 +6475,6 @@ function renderWeek(){
   if(dd.supplements&&(dd.supplements.items||[]).length) chips.push(`💊 ${dd.supplements.items.map(it=>it.name.split(' ').slice(1).join(' ')).join(', ')}`);
     if(dd.arbeit) chips.push(`💼 ${dd.arbeit}`);
     (dd.stuhlgang||[]).slice().sort((x,z)=>String(x.time).localeCompare(String(z.time))).forEach(st=>chips.push(`🚽 ${st.time||''} ${stoolLabelFor(key,st.skala).replace(/^\S+\s/,'')}`));
-    if(db.water?.[key]) chips.push(`💧 ${Math.round(db.water[key]*10)/10}×`);
     const caff=db.caffeine?.[key];
     if(caff&&(caff.kaffee||caff.espresso)) chips.push(`☕ ${caff.kaffee||0}${caff.milch?' 🥛':''} · 🍵 ${caff.espresso||0}`);
     const metaHTML=chips.length?`<div class="day-meta-row">${chips.map(c=>`<span class="day-meta-chip">${c}</span>`).join('')}</div>`:'';
@@ -6653,7 +6739,7 @@ async function sendGuttyChat(){
   };
   try{
     const raw=await callGuttyChatAPI(
-`Du bist Gutty, ein knuffiges, warmherziges, motivierendes Maskottchen in einer Ernährungs-App für einen Langstrecken-Piloten mit Zöliakie (strikt glutenfrei) und Low-FODMAP-Ernährung, der mit Krafttraining Muskeln aufbauen will. Antworte MAXIMAL 1-2 kurze Sätze, herzlich und in Du-Form — wie ein liebevoller Begleiter, nicht wie ein klinischer Assistent. Keine Floskeln, direkt auf den Punkt. Nutze die Websuche, wenn es um Ernährungs- oder Sportfragen geht, für fundierte Antworten. Antworte als reiner Text, kein JSON, kein Markdown.
+`Du bist Gutty, ein knuffiges, warmherziges, motivierendes Maskottchen in einer Ernährungs-App für eine Person (Profil: ${ghPersona()}). Antworte MAXIMAL 1-2 kurze Sätze, herzlich und in Du-Form — wie ein liebevoller Begleiter, nicht wie ein klinischer Assistent. Keine Floskeln, direkt auf den Punkt. Nutze die Websuche, wenn es um Ernährungs- oder Sportfragen geht, für fundierte Antworten. Antworte als reiner Text, kein JSON, kein Markdown.
 ${getZieleContextText()}Kontext zum heutigen Tag: ${JSON.stringify(context)}
 Frage: "${q}"`
     );
@@ -6691,7 +6777,7 @@ async function sendReportChatMessage(){
   const history=(db.reportChat||[]).slice(0,-2).slice(-6).map(m=>`${m.role==='user'?'Nutzer':'Du'}: ${m.text}`).join('\n');
   try{
     const raw=await callGuttyChatAPI(
-`Du bist ein sporternährungswissenschaftlich versierter, direkter Ernährungsberater für einen Langstrecken-Piloten mit Zöliakie (strikt glutenfrei) und Low-FODMAP-Ernährung, der mit Krafttraining Muskeln aufbauen will. Der Nutzer stellt Rückfragen zu seinem bereits erstellten Bericht über den Zeitraum ${from} bis ${to}. Dein Ziel: gemeinsam mit ihm herausfinden, wie er seine Ernährung optimieren kann, damit sein Stuhlgang gut ist und seine Energie hoch ist. Antworte MAXIMAL 2-3 kurze Sätze, konkret und direkt auf die Daten bezogen, keine Floskeln. Nutze die Websuche bei Bedarf für fundierte Antworten.
+`Du bist ein sporternährungswissenschaftlich versierter, direkter Ernährungsberater für eine Person (Profil: ${ghPersona()}). Der Nutzer stellt Rückfragen zu seinem bereits erstellten Bericht über den Zeitraum ${from} bis ${to}. Dein Ziel: gemeinsam mit ihm herausfinden, wie er seine Ernährung optimieren kann, damit sein Stuhlgang gut ist und seine Energie hoch ist. Antworte MAXIMAL 2-3 kurze Sätze, konkret und direkt auf die Daten bezogen, keine Floskeln. Nutze die Websuche bei Bedarf für fundierte Antworten.
 ${getZieleContextText()}Trackingdaten des Zeitraums (JSON): ${JSON.stringify(payload)}
 ${history?'Bisheriger Chatverlauf:\n'+history+'\n':''}Frage: "${q}"`
     );
@@ -6760,7 +6846,7 @@ async function generateReport(){
 
   try{
     const parsed=await callTextAnalysisAPI(
-`Erstelle einen strukturierten Ernährungs- und Gesundheitsbericht für einen Langstrecken-Piloten, der mit Krafttraining Muskeln aufbauen will, mit Zöliakie (strikt glutenfrei) und funktionellen Darmbeschwerden (Low-FODMAP-Ernährung). Grundlage sind die folgenden Tracking-Daten (JSON) für den Zeitraum ${from} bis ${to}. Nutze die Websuche, um Einschätzungen an aktueller sporternährungswissenschaftlicher und gastroenterologischer Evidenz zu verankern. Für jedes Hauptfeld gibst du ZWEI Versionen: eine extrem knappe Hauptversion (max. 1 Satz, stichpunktartig) und eine "_detail"-Version (2-4 Sätze mit mehr Kontext/Begründung/konkreten Beispielen aus den Daten, nur wenn es wirklich mehr zu sagen gibt, sonst leerer String).
+`Erstelle einen strukturierten Ernährungs- und Gesundheitsbericht für eine Person (Profil: ${ghPersona()}). Grundlage sind die folgenden Tracking-Daten (JSON) für den Zeitraum ${from} bis ${to}. Nutze die Websuche, um Einschätzungen an aktueller sporternährungswissenschaftlicher und gastroenterologischer Evidenz zu verankern. Für jedes Hauptfeld gibst du ZWEI Versionen: eine extrem knappe Hauptversion (max. 1 Satz, stichpunktartig) und eine "_detail"-Version (2-4 Sätze mit mehr Kontext/Begründung/konkreten Beispielen aus den Daten, nur wenn es wirklich mehr zu sagen gibt, sonst leerer String).
 ${getZieleContextText()}Antworte AUSSCHLIESSLICH mit JSON: {"uebersicht":"max. 1 Satz Gesamteinordnung","uebersicht_detail":"2-4 Sätze, oder leerer String","ernaehrungsmuster":"max. 1 Satz zu Mustern","ernaehrungsmuster_detail":"2-4 Sätze, oder leerer String","gluten_fodmap_vorkommnisse":"max. 1 Satz","gluten_fodmap_vorkommnisse_detail":"2-4 Sätze, oder leerer String","symptom_korrelation":"max. 1 Satz, falls erkennbar, sonst 'Keine klaren Zusammenhänge erkennbar'","symptom_korrelation_detail":"2-4 Sätze, oder leerer String","schlaf_stress_trend":"max. 1 Satz","schlaf_stress_trend_detail":"2-4 Sätze, oder leerer String","sportziel_fazit":"max. 1 Satz","sportziel_fazit_detail":"2-4 Sätze, oder leerer String","ziele_fortschritt":"max. 1 Satz, oder leerer String falls keine Ziele hinterlegt sind","ziele_fortschritt_detail":"2-4 Sätze, oder leerer String","empfehlungen":["max. 5-6 Worte","max. 5-6 Worte","max. 5-6 Worte"],"empfehlungen_detail":"2-4 Sätze Begründung zu den Empfehlungen, oder leerer String"}
 
 Trackingdaten: ${JSON.stringify(payload)}`, 2200
@@ -7663,7 +7749,7 @@ const OI_QUOTES=[
   'Geduld ist auch eine Form von Stärke.','Ein ruhiger Bauch beginnt mit einem ruhigen Kopf.','Jede Mahlzeit ist eine neue Chance.',
   'Was du heute misst, kannst du morgen verbessern.','Gut geschlafen ist halb geheilt.','Du musst nicht alles schaffen – nur das Nächste.',
   'Stärke wächst in den Pausen.','Dein Körper arbeitet für dich. Arbeite mit ihm.','Rückschläge sind Daten, keine Niederlagen.',
-  'Ein Glas Wasser ist ein kleiner Sieg.','Heute ist ein guter Tag, um gut zu dir zu sein.','Beständigkeit schlägt Intensität.',
+  'Kleine Schritte zählen auch.','Heute ist ein guter Tag, um gut zu dir zu sein.','Beständigkeit schlägt Intensität.',
   'Auch kleine Schritte bringen dich ans Ziel.','Du bist weiter, als du denkst.','Achtsam essen, kraftvoll leben.',
   'Jeder Eintrag bringt dich deinem Bauchgefühl näher.','Ruhe ist Training für den Darm.','Neuer Tag, neue Energie.',
   'Wer seinen Körper versteht, kann ihm vertrauen.','Mut heißt, dranzubleiben, wenn es zäh wird.','Gesundheit ist kein Ziel, sondern ein Weg – du bist unterwegs.',
@@ -8892,7 +8978,6 @@ function ghRenderToday(){
   if(!t.weight){
     html+=`<div class="gh-weight">Für deine Makroziele fehlt dein Gewicht. <label><input type="number" inputmode="decimal" placeholder="kg" id="ghWeightInput"> <button type="button" class="btn-secondary" onclick="ghSaveWeight()">Speichern</button></label></div>`;
   } else {
-    html+=ghRangeRow('Eiweiß',day.p,t.p,'g')+ghRangeRow('Kohlenhydrate',day.kh,t.kh,'g')+ghRangeRow('Fett',day.f,t.f,'g');
     html+=`<div class="gh-sub">Etwa ${t.kcal.toLocaleString('de-CH')} kcal bei ${String(t.weight).replace('.',',')} kg · ${t.bulk?`Aufbau: +${String(Math.round(t.bulk.rateKg*100)/100).replace('.',',')} kg/Woche Richtung ${String(t.bulk.target).replace('.',',')} kg`:'Ziel ist Leistung, nicht Abnehmen'}</div>`;
   }
   const tips=[];
@@ -9150,19 +9235,38 @@ function oiQueueReorder(newly,delay){
 // Kompakte Tagesziel-Übersicht ganz oben
 function ghSummaryHTML(){
   const date=viewKey(), t=ghMacroTargets(date), day=ghDayNutrients(date), targets=ghTargets();
-  const waterL=((db.water||{})[date]||0)*0.25, waterGoal=getDrinkGoals().wasser||2.5;
-  const ring=(v,goal,label,unit)=>{ const p=goal?Math.max(0,Math.min(1,v/goal)):0; const R=15, C=2*Math.PI*R; return `<div class="gs-m"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="${R}" class="gs-bg"/><circle cx="18" cy="18" r="${R}" class="gs-fg${p>=1?' done':''}" stroke-dasharray="${(p*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 18 18)"/></svg><b>${unit==='L'?String(Math.round(v*10)/10).replace('.',','):Math.round(v)}</b><span>${label}</span><small>${goal?'/ '+(unit==='L'?String(goal).replace('.',','):Math.round(goal))+' '+unit:'–'}</small></div>`; };
   const tags=[t.training?`Trainingstag · ${t.min} min`:'Ruhetag']; if(t.flight) tags.push(t.night?'Nachtflug':'Flugtag');
   const withT=GH_NUTRIENTS.filter(n=>targets[n.k]&&n.k!=='d'); const reached=withT.filter(n=>day[n.k]>=targets[n.k]).length;
   const gap=withT.map(n=>({n,r:day[n.k]/targets[n.k]})).sort((a,b)=>a.r-b.r)[0];
   const hour=swissNowParts().hour; let tip='';
   if(day.items&&(date!==todayKey()||hour>=16)){ const sg=ghGapSuggestions(day,targets).out[0]; if(sg) tip=`Tipp: ${sg.amount} g ${sg.food.n} für ${sg.gap.n.label.replace(' (EPA+DHA)','')}`; }
   const microOk=day.items&&day.itemsMicro/day.items>=0.5; if(!microOk) tip='';
-  let line=!day.items?'Noch nichts gegessen erfasst':!microOk?'':`Nährstoffe: ${reached} von ${withT.length} Zielen erreicht${gap&&gap.r<1?` · größte Lücke: ${gap.n.label.replace(' (EPA+DHA)','')}`:''}`;
+  const line=!day.items?'':!microOk?'':`Nährstoffe: ${reached} von ${withT.length} Zielen erreicht${gap&&gap.r<1?` · größte Lücke: ${gap.n.label.replace(' (EPA+DHA)','')}`:''}`;
+  const fmt=v=>Math.round(v).toLocaleString('de-CH');
+  // Kalorien-Ring
+  const kcal=day.kcal||0, goal=t.weight&&t.kcal?t.kcal:0, pct=goal?kcal/goal:0;
+  const R=44, C=2*Math.PI*R, arc=Math.min(pct,1)*C, over=goal&&pct>1.08;
+  const restTxt=!goal?'kcal heute':pct<1?`noch ${fmt(goal-kcal)} kcal`:(over?`+${fmt(kcal-goal)} über Ziel`:'Ziel erreicht');
+  const ring=`<div class="gs-kring${over?' over':''}${goal&&pct>=1&&!over?' done':''}" role="img" aria-label="${fmt(kcal)} von ${goal?fmt(goal):'–'} Kilokalorien">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="${R}" class="gs-kbg"/>${goal?`<circle cx="50" cy="50" r="${R}" class="gs-kfg" stroke-dasharray="${arc.toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/>`:''}</svg>
+    <div class="gs-kc"><b>${fmt(kcal)}</b><small>${goal?`von ${fmt(goal)} kcal`:'kcal'}</small></div></div>`;
+  // Makros mit Zielbereich
+  const macro=(key,label,v,range)=>{
+    if(!range) return `<div class="gs-mrow"><div class="gs-mtop"><span class="gs-dot ${key}"></span><span class="gs-ml">${label}</span><b>${fmt(v)}<small> g</small></b></div></div>`;
+    const [lo,hi]=range, max=Math.max(hi*1.25,v*1.02), st=v<lo*0.9?'low':v>hi*1.1?'high':'ok';
+    const rest=st==='low'?`noch ${fmt(lo-v)} g`:st==='high'?`+${fmt(v-hi)} g`:'im Ziel';
+    return `<div class="gs-mrow ${st}"><div class="gs-mtop"><span class="gs-dot ${key}"></span><span class="gs-ml">${label}</span><b>${fmt(v)}<small> g</small></b></div>
+      <div class="gs-mbar"><span class="gs-band" style="left:${(lo/max*100).toFixed(1)}%;width:${((hi-lo)/max*100).toFixed(1)}%"></span><i class="${key}" style="width:${Math.min(100,v/max*100).toFixed(1)}%"></i></div>
+      <div class="gs-msub"><span>Ziel ${lo===hi?lo:lo+'–'+hi} g</span><span class="gs-mst">${rest}</span></div></div>`;
+  };
+  const macros=macro('p','Eiweiß',day.p||0,t.weight?t.p:null)+macro('kh','Kohlenhydrate',day.kh||0,t.weight?t.kh:null)+macro('f','Fett',day.f||0,t.weight?t.f:null);
+  const foot=goal?[`<span class="gs-rest">${restTxt}</span>`]:[];
+  if(t.bulk) foot.push(`<span class="gs-chip">${oiIcon('strength')} Aufbau → ${String(t.bulk.target).replace('.',',')} kg</span>`);
+  if(!t.weight) foot.push(`<button type="button" class="gs-chip gs-cta" onclick="ghToggleTodayDetail()">${oiIcon('scale')} Gewicht eintragen für Ziele</button>`);
   return `<div class="gs-head"><div class="card-title" style="margin-bottom:0">${oiIcon('target')} Tagesziele</div><div class="gh-tags" style="margin:0">${tags.map(x=>`<span>${escHtml(x)}</span>`).join('')}</div></div>
-    <div class="gs-rings">${t.weight?ring(day.p,t.p[0],'Eiweiß','g')+ring(day.kh,t.kh[0],'KH','g')+ring(day.f,t.f[0],'Fett','g'):'<div class="gs-noweight">Gewicht fehlt für Makroziele — unter Details eintragen</div>'}${ring(waterL,waterGoal,'Wasser','L')}</div>
-    ${t.weight&&t.kcal?`<div class="gs-kcal"><div style="display:flex;justify-content:space-between"><span><b>${Math.round(day.kcal).toLocaleString('de-CH')}</b> / ${t.kcal.toLocaleString('de-CH')} kcal</span><span style="opacity:.65">${t.bulk?`Aufbau → ${String(t.bulk.target).replace('.',',')} kg`:''}</span></div><div class="bar"><i style="width:${Math.min(100,Math.round(day.kcal/t.kcal*100))}%"></i></div></div>`:''}
-    <div class="gs-line">${escHtml(line)}${tip?`<br><b>${escHtml(tip)}</b>`:''}</div>${date===todayKey()?ghMilestoneHTML(t,day,waterL,waterGoal):''}`;
+    <div class="gs-hero">${ring}<div class="gs-macros">${macros}</div></div>
+    <div class="gs-foot">${foot.join('')}</div>
+    ${line||tip?`<div class="gs-line">${escHtml(line)}${tip?`${line?'<br>':''}<b>${escHtml(tip)}</b>`:''}</div>`:''}${date===todayKey()?ghMilestoneHTML(t,day,0,0):''}`;
 }
 function ghToggleTodayDetail(){ const el=document.getElementById('ghTodayCard'); el._open=!el._open; ghRenderToday(); }
 
@@ -9901,7 +10005,7 @@ function coreBuild(){
   const screen=document.getElementById('screen-heute'); if(!screen||document.getElementById('coreFreeCard')) return;
   const c=document.createElement('div'); c.className='card core-free'; c.id='coreFreeCard';
   c.innerHTML=`<div class="card-title">${oiIcon('pen')} Sonst noch etwas?</div>
-    <div class="core-in" onclick="capOpen()" role="button" tabindex="0"><span>Wasser, Kaffee, Supplements, Beziehung, Symptome, Notiz …</span><button type="button" class="cap-mic" onclick="event.stopPropagation();capOpen('',{noFocus:true});setTimeout(capToggleDictation,250)" aria-label="Spracheingabe">${oiIcon('mic')}</button></div>
+    <div class="core-in" onclick="capOpen()" role="button" tabindex="0"><span>Kaffee, Supplements, Beziehung, Symptome, Notiz …</span><button type="button" class="cap-mic" onclick="event.stopPropagation();capOpen('',{noFocus:true});setTimeout(capToggleDictation,250)" aria-label="Spracheingabe">${oiIcon('mic')}</button></div>
     <div class="core-extras" id="coreExtras"></div>`;
   screen.appendChild(c);
   // Schalter im Profil
@@ -9919,14 +10023,13 @@ function coreBuild(){
 function coreRenderExtras(){
   const el=document.getElementById('coreExtras'); if(!el) return;
   const k=viewKey(), d=(db.dayData||{})[k]||{}, chips=[];
-  const w=(db.water||{})[k]||0; if(w>0) chips.push(`${oiIcon('drop')} ${String(Math.round(w*0.25*100)/100).replace('.',',')} L`);
   const c=(db.caffeine||{})[k]; if(c){ if(c.kaffee) chips.push(`${oiIcon('cup')} ${c.kaffee}× Kaffee`); if(c.espresso) chips.push(`${oiIcon('cup')} ${c.espresso}× Espresso`); if(c.tee) chips.push(`${oiIcon('cup')} ${c.tee}× Tee`); }
   ((d.supplements&&d.supplements.items)||[]).forEach(s=>chips.push(`${oiIcon('pill')} ${escHtml(capSuppLabel(s.name))}`));
   if(d.beziehungScore!=null) chips.push(`${oiIcon('heart')} Beziehung ${d.beziehungScore}/10`);
   const n=((db.notizen||{})[k]||'').trim();
   el.innerHTML=(chips.length?`<div class="core-chips">${chips.map(x=>`<span>${x}</span>`).join('')}</div>`:'')+
     (n?`<div class="core-note">${escHtml(n).replace(/\n/g,'<br>')}</div>`:'')+
-    (!chips.length&&!n?'<div class="core-empty">Ein Satz reicht, z. B. „2 Kaffee, 1,5 l Wasser, Magnesium, leichte Blähungen nach dem Mittag“.</div>':'');
+    (!chips.length&&!n?'<div class="core-empty">Ein Satz reicht, z. B. „2 Kaffee, Magnesium, leichte Blähungen nach dem Mittag“.</div>':'');
 }
 
 
@@ -10018,7 +10121,7 @@ function bulkKcalTraining(){ const c=bulkCfg(), w=ghWeight(); if(!c.target||!w) 
 
 
 // ═════════════ UPDATE-CHECK: neue Version auf GitHub erkennen und auf Tipp laden ═════════════
-const APP_VERSION='2026-12-01.1';
+const APP_VERSION='2026-12-01.2'; window.APP_VERSION_EARLY=APP_VERSION;;
 let _updShown=false;
 async function appCheckUpdate(){
   if(_updShown||navigator.onLine===false||!/^https?:/.test(location.protocol)) return;
@@ -10042,7 +10145,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 let ph={img:null,items:[],meal:'',time:'',hint:'',desc:'',busy:false,err:''};
 async function phVision(b64){
   const key=getAiKey(); if(!key) throw new Error('NO_KEY');
-  const prompt=`Foto einer Mahlzeit. Erkenne jedes Lebensmittel einzeln und schätze realistisch die Menge in Gramm (bei Getränken ml) und die Nährwerte für genau diese Menge. Nutze Teller-, Besteck- und Verpackungsgrößen als Maßstab. Kontext: glutenfreie Ernährung, empfindlicher Darm.
+  const prompt=`Foto einer Mahlzeit. Erkenne jedes Lebensmittel einzeln und schätze realistisch die Menge in Gramm (bei Getränken ml) und die Nährwerte für genau diese Menge. Nutze Teller-, Besteck- und Verpackungsgrößen als Maßstab. Kontext: ${ghPersona()}.
 Antworte NUR mit JSON: {"beschreibung":"max. 6 Wörter","lebensmittel":[{"name":"kurz, deutsch","gramm":Zahl,"kcal":Zahl,"protein_g":Zahl,"kh_g":Zahl,"fett_g":Zahl,"ballaststoffe_g":Zahl}],"hinweis":"max. 1 kurzer Satz zu Verträglichkeit/FODMAP, nur wenn relevant, sonst leer","sicherheit":"hoch|mittel|niedrig"}`;
   const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),45000);
   try{
@@ -10285,10 +10388,11 @@ function ghProfileBrand(){
 // ── Fortschritt: Meilenstein-Karte, wenn Tagesziele erreicht sind ──
 function ghMilestoneHTML(t,day,waterL,waterGoal){
   if(!t.weight||!t.p) return '';
-  const hits=[day.p>=t.p[0], day.kh>=t.kh[0], waterL>=waterGoal, t.kcal?day.kcal>=t.kcal*0.95:false];
-  const n=hits.filter(Boolean).length;
-  if(n<3) return '';
-  return `<div class="gh-mile${n===4?' all':''}">${ghLogo(28,n===4?'tile':'line')}<div><b>${n===4?'Alle Tagesziele erreicht':'Fast geschafft'}</b><span>${n===4?'Du hast heute richtig in dich investiert.':`${n} von 4 Zielen erreicht – ein Schritt fehlt noch.`}</span></div></div>`;
+  const kcalOk=t.kcal?(day.kcal>=t.kcal*0.95&&day.kcal<=t.kcal*1.1):false;
+  const hits=[day.p>=t.p[0], day.kh>=t.kh[0], day.f<=t.f[1]*1.1, kcalOk];
+  const n=hits.filter(Boolean).length, tot=hits.length;
+  if(n<tot-1) return '';
+  return `<div class="gh-mile${n===tot?' all':''}">${ghLogo(28,n===tot?'tile':'line')}<div><b>${n===tot?'Alle Tagesziele erreicht':'Fast geschafft'}</b><span>${n===tot?'Du hast heute richtig in dich investiert.':`${n} von ${tot} Zielen erreicht – ein Schritt fehlt noch.`}</span></div></div>`;
 }
 // Aufbau-Ziel: Fortschrittsweg von Start bis Ziel
 function ghJourneyHTML(){
@@ -10602,7 +10706,6 @@ function pmExposures(k){
   const sh=parseFloat(d.schlafStunden); if(sh>0) set('s:kurz',sh<6?1:0,'Weniger als 6 h Schlaf','sleep');
   const sq=parseFloat(d.schlafQualitaet); if(sq>0) set('s:schlecht',sq<=2?1:0,'Schlecht geschlafen','sleep');
   const stv=parseFloat(d.stressLevel); if(stv>0) set('st:hoch',stv>=4?1:0,'Hoher Stress','stress');
-  const w=(db.water||{})[k]; if(w>0) set('w:wenig',w*0.25<1.5?1:0,'Weniger als 1,5 l getrunken','drink');
   // Supplements (bekannt, wenn an dem Tag welche erfasst wurden oder der Tag abgeschlossen ist)
   const sup=(d.supplements&&d.supplements.items)||[];
   if(sup.length||d.complete){ const names=new Set(sup.map(s=>capSuppLabel(s.name))); out._supps=names; }
@@ -10637,7 +10740,8 @@ function pmTest(xs,ys,ss){
   const obs=pmStrat(obsRows); if(!obs) return {ne,nu,insufficient:true};
   // Zirkular-Verschiebung: Expositionsreihe gegen Ergebnisreihe verschieben (mind. 7 Tage), erhält die Abhängigkeit aufeinanderfolgender Tage
   let ge=0; const nullD=[];
-  for(let r=7;r<=n-7;r++){ const st=pmStrat(pairs(r)); if(!st) continue; nullD.push(st.d); if(Math.abs(st.d)>=Math.abs(obs.d)-1e-9) ge++; }
+  const step=Math.max(1,Math.floor((n-14)/200));   // bei langen Zeiträumen höchstens ~200 gleichmäßig verteilte Verschiebungen
+  for(let r=7;r<=n-7;r+=step){ const st=pmStrat(pairs(r)); if(!st) continue; nullD.push(st.d); if(Math.abs(st.d)>=Math.abs(obs.d)-1e-9) ge++; }
   const R=nullD.length;
   let p=null;
   if(R>=19){
@@ -10956,6 +11060,308 @@ function pmRenderInsights(){
   const _ss=showScreen; showScreen=function(n){ const r=_ss.apply(this,arguments); if(n==='insights') try{ pmRenderInsights(); }catch(e){ console.warn(e); } return r; };
 })();
 
+// ── Wasser ist entfernt: keine Karte, kein Ring, kein Menüpunkt, keine Erfassung, keine Auswertung ──
+function ghWaterOn(){ return false; }
+(function(){
+  document.body.classList.add('gh-no-water');
+  const hideCard=()=>['waterRow','oiWater'].forEach(id=>{ const x=document.getElementById(id); const c=x&&x.closest('.card'); if(c){ c.style.display='none'; c.setAttribute('aria-hidden','true'); } });
+  hideCard(); window.addEventListener('load',()=>setTimeout(hideCard,0));
+  const gw=document.getElementById('goalWasser'); const gf=gw&&gw.closest('.profile-field'); if(gf) gf.style.display='none';
+  const rm=(arr,fn)=>{ for(let i=arr.length-1;i>=0;i--) if(fn(arr[i])) arr.splice(i,1); };
+  rm(OI_MODULES,m=>m.id==='wasser'); rm(OI_RADIAL,x=>x.label==='Wasser'); rm(FP_AXES,x=>x.k==='wasser');
+  if(typeof OI_QA!=='undefined') rm(OI_QA,x=>x.k==='water');
+  // Freitext/Sprache: Wasser-Angaben nicht mehr übernehmen
+  const _pl=capParseLocal; capParseLocal=function(){ return (_pl.apply(this,arguments)||[]).filter(it=>it.kind!=='water'); };
+  if(typeof capParseAI==='function'){ const _pa=capParseAI; capParseAI=async function(){ return ((await _pa.apply(this,arguments))||[]).filter(it=>it.kind!=='water'); }; }
+})();
+
+// ═════════════ TESTBETRIEB: Stabilität · Einstieg · Profil · Feedback · Datenschutz ═════════════
+const GH_SCHEMA=2;
+const GH_FEEDBACK_EMAIL='';   // ← hier die E-Mail-Adresse für Feedback eintragen
+const GH_RELEASES=[
+  {v:'2026-12-01.2',title:'Bereit für Testnutzer',items:['Einstieg für neue Nutzer mit eigenem Profil (Beschwerden, Gluten, Medikament, Flug-/Schichtarbeit)','App startet auch ohne Internet','Automatische Sicherung der letzten 7 Tage auf dem Gerät','„Problem melden“ und „Feedback senden“ im Profil','Datenschutz & Hinweise im Profil']},
+  {v:'2026-12-01.1',title:'Muster-Erkennung',items:['Tagesabschluss mit Blähbauch, Schmerz und Dringlichkeit','Herkunft und Glutenrisiko pro Mahlzeit','Muster-Auswertung mit Zeitversatz in Insights']},
+];
+const GH_COMPLAINTS=[{k:'blaehungen',l:'Blähungen'},{k:'durchfall',l:'Durchfall'},{k:'verstopfung',l:'Verstopfung'},{k:'schmerz',l:'Bauchschmerzen'},{k:'reflux',l:'Sodbrennen'},{k:'unklar',l:'Unklar / wechselnd'}];
+const GH_DIAG=[{k:'reizdarm',l:'Reizdarm'},{k:'zoeliakie',l:'Zöliakie'},{k:'ced',l:'Kolitis / CED'},{k:'unvertr',l:'Unverträglichkeit (z. B. Laktose)'},{k:'keine',l:'Keine Diagnose'}];
+
+// ── Profil-Helfer ──
+function ghP(){ db.profile=db.profile||{}; return db.profile; }
+function ghIsPilot(){ return !!ghP().pilot; }
+function ghGlutenCare(){ return ghP().gluten==='zoeliakie'||ghP().gluten==='freiwillig'; }
+function ghMedOn(){ return localStorage.getItem('ernaehrung_budenofalk_enabled')==='true'; }
+function ghMedName(){ return (ghP().medName||'').trim()||'Medikament'; }
+function ghHasData(){ return (db.entries||[]).length>0||Object.values(db.dayData||{}).some(d=>d&&((d.stuhlgang||[]).length||d.schlafStunden||d.stressLevel||d.complete)); }
+// Beschreibung für KI-Prompts – aus dem Profil statt fest eingebaut
+function ghPersona(){
+  const p=ghP(), parts=[];
+  if(p.pilot) parts.push('arbeitet im Flugbetrieb (unregelmäßige Zeiten, Jetlag, Crew- und Hotelessen)');
+  if(p.gluten==='zoeliakie') parts.push('hat Zöliakie (strikt glutenfrei, schon Spuren relevant)');
+  else if(p.gluten==='freiwillig') parts.push('isst glutenfrei');
+  const dg=(p.diagnosen||[]).filter(k=>k!=='keine'&&k!=='zoeliakie').map(k=>(GH_DIAG.find(x=>x.k===k)||{}).l).filter(Boolean);
+  if(dg.length) parts.push('Diagnosen: '+dg.join(', '));
+  const cp=(p.beschwerden||[]).map(k=>(GH_COMPLAINTS.find(x=>x.k===k)||{}).l).filter(Boolean);
+  if(cp.length) parts.push('Beschwerden: '+cp.join(', '));
+  if(p.zielGewicht) parts.push(`möchte Muskeln aufbauen (Zielgewicht ${p.zielGewicht} kg)`);
+  return parts.length?parts.join('; '):'hat Verdauungsbeschwerden und möchte persönliche Auslöser finden';
+}
+
+// ── Datenformat-Version + Umstellung ──
+function ghMigrate(){
+  const p=ghP();
+  const v=db.schemaVersion||1;
+  if(v<2){
+    // v2: Profil für den Testbetrieb. Wer schon Daten hat, behält genau das bisherige Verhalten.
+    if(ghHasData()){
+      p.onboarded=true;
+      if(p.pilot==null) p.pilot=Object.values(db.dayData||{}).some(d=>d&&(d.arbeit==='Fliegen'||(d.kontext||[]).some(x=>/flug|zeitzone/.test(x))))||!!p.calendarIcsUrl;
+      if(p.gluten==null) p.gluten='zoeliakie';
+      if(p.medName==null) p.medName='Budenofalk';
+      if(p.aiHint==null) p.aiHint=true;
+      if(!p.seenVersion) p.seenVersion='2026-12-01.1';
+    }
+    p.kortisonCore=true;   // verhindert das automatische Einschalten der Medikamenten-Karte für neue Nutzer
+    db.schemaVersion=2;
+  }
+}
+
+// ── Einstellungen anwenden ──
+const _ghPilotQuote=/Dienstplan|Wolken|Crew|Flug|Umlauf|Cockpit|Layover|Hotel/i;
+let _ghQuotesAll=null;
+function ghApplyProfile(){
+  const p=ghP();
+  // Zitate ohne Flugbezug für alle anderen
+  if(typeof OI_QUOTES!=='undefined'){ if(!_ghQuotesAll) _ghQuotesAll=OI_QUOTES.slice(); OI_QUOTES.length=0; _ghQuotesAll.filter(q=>p.pilot||!_ghPilotQuote.test(q)).forEach(q=>OI_QUOTES.push(q)); }
+  // Arbeit „Fliegen“ heißt für Nicht-Piloten „Reise“
+  const fb=document.querySelector('.work-btn[data-w="Fliegen"]'); if(fb){ const ic=fb.querySelector('.wicon'); fb.textContent=''; if(ic) fb.appendChild(ic); fb.appendChild(document.createTextNode(p.pilot?'Fliegen':'Reise')); }
+  const ad=document.getElementById('arbeitDetail'); if(ad) ad.placeholder=p.pilot?'z. B. Nachtflug, Simulator, Standby':'z. B. Spätschicht, Homeoffice, Reisetag';
+  const ics=document.getElementById('calendarIcsUrl'); const icsCard=ics&&ics.closest('.card'); if(icsCard) icsCard.classList.toggle('ux-hidden',!p.pilot);
+  if(Array.isArray(db.stressFactorMemory)&&!p.pilot&&db.stressFactorMemory.join()==='Jetlag,Zeitzonenwechsel,Kabinendruck,Schichtdienst,Zeitdruck,Arbeit,Beziehung,Schlafmangel,Finanzen,Reisen,Lärm,Koffein') db.stressFactorMemory=['Zeitdruck','Arbeit','Schlafmangel','Beziehung','Reisen','Schichtdienst','Finanzen','Lärm','Koffein','Krankheit'];
+  // Medikamenten-Karte
+  const mt=document.querySelector('#budenofalkCard .card-title'); if(mt){ const nm=ghMedName(); mt.textContent=(nm==='Budenofalk'?'💊 Kortison · Budenofalk':'💊 Medikament · '+nm); try{ oiIconizeNode(mt); }catch(e){} }
+  const mm=OI_MODULES.find(m=>m.id==='budenofalk'); if(mm) mm.label=ghMedName()==='Budenofalk'?'Kortison (Budenofalk)':'Medikament ('+ghMedName()+')';
+  // Gluten: Brot/Nudeln nur bei glutenfreier Ernährung als „glutenfrei“ zusammenfassen
+  if(typeof GH_CANON!=='undefined'){
+    GH_CANON.forEach(e=>{ if(e[1]==='Glutenfreies Brot'||e[1]==='Brot') e[1]=ghGlutenCare()?'Glutenfreies Brot':'Brot'; if(e[1]==='Nudeln (gf)'||e[1]==='Nudeln') e[1]=ghGlutenCare()?'Nudeln (gf)':'Nudeln'; });
+    try{ Object.keys(_ghCanonCache).forEach(k=>delete _ghCanonCache[k]); }catch(e){}
+  }
+  document.body.classList.toggle('gh-no-gluten',!ghGlutenCare());
+  // Profil aufräumen: Name steht jetzt in „Über mich“; Trink-Ziele enthalten ohne Wasser nur noch Tee
+  const profEl=document.getElementById('screen-profil');
+  if(profEl&&profEl._ux) document.querySelectorAll('#screen-profil .card').forEach(c=>{ const t=c.querySelector(':scope > .card-title, :scope > .ux-col-head'); const tx=t?t.textContent:''; 
+    if(/Mein Profil/.test(tx)) c.classList.add('ux-hidden');
+    if(/Trink-Ziele/.test(tx)&&t){ const chev=t.querySelector('.ux-chev'); t.textContent='🍵 Tee'; if(chev) t.appendChild(chev); try{ oiIconizeNode(t); }catch(e){} } });
+  try{ updateAiStatus(); }catch(e){}
+}
+
+// ── Automatische Sicherungen (letzte 7 Tage, nur auf dem Gerät) ──
+async function ghSnapshot(force){
+  try{
+    if(!ghHasData()||!_idbReady) return;
+    const k=todayKey(); const idx=(await idbGet('snap-index'))||[];
+    if(!force&&idx.includes(k)) return;
+    await idbSet('snap:'+k,{savedAt:Date.now(),v:APP_VERSION,entries:(db.entries||[]).length,days:Object.keys(db.dayData||{}).length,db:JSON.parse(JSON.stringify(db))});
+    const next=[...idx.filter(x=>x!==k),k].sort();
+    while(next.length>7){ const old=next.shift(); await idbDel('snap:'+old).catch(()=>{}); }
+    await idbSet('snap-index',next);
+  }catch(e){ console.warn('Sicherung',e); }
+}
+async function ghRenderSnapshots(){
+  const el=document.getElementById('ghSnapList'); if(!el) return;
+  try{
+    const idx=((await idbGet('snap-index'))||[]).slice().reverse();
+    if(!idx.length){ el.innerHTML='<p class="oi-small">Noch keine automatische Sicherung – die erste entsteht heute.</p>'; return; }
+    const rows=await Promise.all(idx.map(async k=>{ const s=await idbGet('snap:'+k); return s?{k,s}:null; }));
+    el.innerHTML=rows.filter(Boolean).map(({k,s})=>`<div class="gh-snap"><span><b>${pmDateLabel(k)}${k.slice(0,4)}</b><small>${s.entries} Einträge · ${s.days} Tage · ${new Date(s.savedAt).toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'})}</small></span><button type="button" class="btn-secondary" onclick="ghRestoreSnapshot('${k}')">Zurückholen</button></div>`).join('');
+  }catch(e){ el.innerHTML='<p class="oi-small">Automatische Sicherungen sind in diesem Browser nicht verfügbar.</p>'; }
+}
+async function ghRestoreSnapshot(k){
+  const s=await idbGet('snap:'+k).catch(()=>null); if(!s||!s.db) return toast('Sicherung nicht gefunden');
+  if(!confirm(`Stand vom ${pmDateLabel(k)}${k.slice(0,4)} zurückholen? Alles, was du danach eingetragen hast, wird ersetzt. Der aktuelle Stand wird vorher gesichert.`)) return;
+  await idbSet('backup-vor-import',{savedAt:Date.now(),db:JSON.parse(JSON.stringify(db))}).catch(()=>{});
+  const keepIcs=db.profile&&db.profile.calendarIcsUrl;
+  db=s.db; normalizeDb(); if(keepIcs){ db.profile=db.profile||{}; db.profile.calendarIcsUrl=keepIcs; }
+  save(); await persistToIdb(); location.reload();
+}
+
+// ── Fehlerprotokoll (nur technische Angaben, keine Gesundheitsdaten) ──
+function ghErrLog(){ try{ return JSON.parse(localStorage.getItem('gh_errlog')||'[]'); }catch(e){ return []; } }
+function ghDiagnostics(){
+  const ua=navigator.userAgent, ios=/iPhone|iPad/.test(ua), m=ua.match(/OS (\d+[_\d]*)/), andr=ua.match(/Android ([\d.]+)/);
+  const sa=window.matchMedia&&matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+  const errs=ghErrLog().slice(-10).map(e=>`- ${e.t} [${e.v}] ${e.m}${e.s?` (${e.s}:${e.l})`:''}`).join('\n')||'- keine';
+  return [`Version: ${APP_VERSION}`,`Gerät: ${ios?'iOS '+(m?m[1].replace(/_/g,'.'):''):andr?'Android '+andr[1]:navigator.platform}`,`Browser: ${/CriOS|Chrome/.test(ua)?'Chrome':/Safari/.test(ua)?'Safari':/Firefox/.test(ua)?'Firefox':'anderer'}`,
+    `Als App installiert: ${sa?'ja':'nein'}`,`Bildschirm: ${screen.width}×${screen.height}`,`Kernmodus: ${coreOn()?'an':'aus'} · Offline-Start: ${navigator.serviceWorker&&navigator.serviceWorker.controller?'aktiv':'nein'}`,
+    `Speicher: ${localStorage.getItem(DB_IDB_ONLY_FLAG)==='1'?'nur IndexedDB':'lokal + IndexedDB'}`,`Umfang: ${Object.keys(db.dayData||{}).length} Tage, ${(db.entries||[]).length} Einträge`,`Letzte Fehler:\n${errs}`].join('\n');
+}
+function ghMail(subject,intro){
+  const body=`${intro}\n\n\n— Technische Angaben (keine Gesundheitsdaten) —\n${ghDiagnostics()}`;
+  const href=`mailto:${encodeURIComponent(GH_FEEDBACK_EMAIL)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  if(href.length>7500){ navigator.clipboard&&navigator.clipboard.writeText(body).then(()=>toast('Angaben kopiert – bitte in die Mail einfügen')); location.href=`mailto:${encodeURIComponent(GH_FEEDBACK_EMAIL)}?subject=${encodeURIComponent(subject)}`; return; }
+  location.href=href;
+}
+function ghReportProblem(){ ghMail(`GutHealth ${APP_VERSION}: Problem`,'Was ist passiert? (Was hast du gemacht, was hast du erwartet, was kam stattdessen?)\n\n'); }
+function ghSendFeedback(){ ghMail(`GutHealth ${APP_VERSION}: Feedback`,'Was gefällt dir, was fehlt, was nervt?\n\n'); }
+function ghCopyDiagnostics(){ const t=ghDiagnostics(); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Technische Angaben kopiert')).catch(()=>prompt('Technische Angaben',t)); }
+
+// ── Offline-Modus: keine Online-Dienste (Produktsuche, KI, Kalender) ──
+function ghOffline(){ return !!ghP().offlineMode; }
+function ghSetOffline(on){ ghP().offlineMode=!!on; save(); toast(on?'Offline-Modus an: keine Online-Dienste':'Online-Dienste wieder erlaubt'); try{ updateAiStatus(); }catch(e){} }
+
+// ═════════════ EINSTIEG ═════════════
+let _obStep=0, _obDraft=null;
+function ghOnboardingOpen(){
+  _obDraft={name:'',beschwerden:[],diagnosen:[],gluten:'nein',med:false,medName:'',pilot:false,aiHint:false,ok:false};
+  _obStep=0;
+  let ov=document.getElementById('ghOnb'); if(!ov){ ov=document.createElement('div'); ov.id='ghOnb'; ov.className='gh-onb'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); document.body.appendChild(ov); }
+  ov.classList.add('open'); document.body.style.overflow='hidden';
+  ghOnbRender();
+}
+function ghChipToggle(list,k,exclusive){ const a=_obDraft[list]; const i=a.indexOf(k); if(i>=0) a.splice(i,1); else { if(exclusive.includes(k)) a.length=0; else exclusive.forEach(x=>{ const j=a.indexOf(x); if(j>=0) a.splice(j,1); }); a.push(k); } ghOnbRender(); }
+function ghProfileFormHTML(d,prefix){
+  const chips=(list,opts,excl)=>`<div class="pm-chips">${opts.map(o=>`<button type="button" class="pm-chip${d[list].includes(o.k)?' on':''}" aria-pressed="${d[list].includes(o.k)}" onclick="${prefix}ChipToggle('${list}','${o.k}',${JSON.stringify(excl).replace(/"/g,'&quot;')})">${o.l}</button>`).join('')}</div>`;
+  const seg=(field,opts)=>`<div class="pm-chips">${opts.map(([v,l])=>`<button type="button" class="pm-chip${d[field]===v?' on':''}" aria-pressed="${d[field]===v}" onclick="${prefix}Set('${field}',${JSON.stringify(v).replace(/"/g,'&quot;')})">${l}</button>`).join('')}</div>`;
+  return `<label class="gh-f"><span>Wie dürfen wir dich nennen? <small>(optional)</small></span><input type="text" class="form-input" value="${escHtml(d.name||'')}" maxlength="30" oninput="${prefix}Set('name',this.value,true)" placeholder="Vorname"></label>
+    <div class="gh-f"><span>Welche Beschwerden hast du?</span>${chips('beschwerden',GH_COMPLAINTS,['unklar'])}</div>
+    <div class="gh-f"><span>Gibt es eine Diagnose?</span>${chips('diagnosen',GH_DIAG,['keine'])}</div>
+    <div class="gh-f"><span>Isst du glutenfrei?</span>${seg('gluten',[['zoeliakie','Ja, wegen Zöliakie'],['freiwillig','Ja, freiwillig'],['nein','Nein']])}</div>
+    <div class="gh-f"><span>Nimmst du regelmäßig ein Medikament für den Darm?</span>${seg('med',[[true,'Ja'],[false,'Nein']])}${d.med?`<input type="text" class="form-input" style="margin-top:8px" value="${escHtml(d.medName||'')}" maxlength="30" oninput="${prefix}Set('medName',this.value,true)" placeholder="Name, z. B. Budesonid">`:''}</div>
+    <div class="gh-f"><span>Arbeitest du im Flugbetrieb oder mit wechselnden Schichten?</span>${seg('pilot',[[true,'Ja'],[false,'Nein']])}<small class="gh-hint">Dann erscheinen Flugtag, Zeitzonenwechsel und Crew-/Hotelessen als Faktoren.</small></div>`;
+}
+function obChipToggle(list,k,excl){ ghChipToggle(list,k,excl); }
+function obSet(f,v,noRender){ _obDraft[f]=v; if(f==='med'&&v&&!_obDraft.medName) _obDraft.medName=''; if(!noRender) ghOnbRender(); }
+function ghOnbRender(){
+  const ov=document.getElementById('ghOnb'); if(!ov) return;
+  const d=_obDraft, steps=3;
+  const dots=`<div class="gh-onb-dots">${[0,1,2].map(i=>`<i class="${i===_obStep?'on':''}"></i>`).join('')}</div>`;
+  let body='',foot='';
+  if(_obStep===0){
+    body=`<div class="gh-onb-logo">${ghLogo(64,'tile')}</div><h2>Willkommen bei GutHealth</h2>
+      <p class="gh-onb-lead">Ein Tagebuch für deinen Bauch, das Muster erkennt: was dir guttut und was Beschwerden auslöst.</p>
+      <ul class="gh-onb-list"><li>${oiIcon('lock')}<span><b>Deine Daten bleiben auf diesem Gerät.</b> Kein Konto, kein Server.</span></li>
+      <li>${oiIcon('chart')}<span><b>Muster brauchen Zeit:</b> nach 3–4 Wochen regelmäßigem Eintragen werden die Auswertungen aussagekräftig.</span></li>
+      <li>${oiIcon('alert')}<span><b>Keine Diagnose.</b> Die App zeigt mögliche Zusammenhänge und ersetzt keine ärztliche Abklärung. Bei Blut im Stuhl, Fieber, nächtlichem Durchfall oder ungewolltem Gewichtsverlust bitte zeitnah zum Arzt.</span></li></ul>
+      <label class="gh-onb-ok"><input type="checkbox" ${d.ok?'checked':''} onchange="obSet('ok',this.checked)"> Verstanden</label>`;
+    foot=`<button type="button" class="btn-primary" ${d.ok?'':'disabled'} onclick="_obStep=1;ghOnbRender()">Weiter</button>`;
+  } else if(_obStep===1){
+    body=`<h2>Ein paar Fragen zu dir</h2><p class="gh-onb-lead">Damit die App nur zeigt, was für dich wichtig ist. Alles später im Profil änderbar.</p>${ghProfileFormHTML(d,'ob')}`;
+    foot=`<button type="button" class="btn-secondary" onclick="_obStep=0;ghOnbRender()">Zurück</button><button type="button" class="btn-primary" onclick="_obStep=2;ghOnbRender()">Weiter</button>`;
+  } else {
+    body=`<h2>So startest du</h2><ol class="gh-onb-steps">
+      <li><b>Essen eintragen</b><span>Über das ＋ unten: Mahlzeit suchen, Foto oder einfach Freitext.</span></li>
+      <li><b>Stuhlgang festhalten</b><span>Ein Tipp auf der Bristol-Skala, wenn es passiert.</span></li>
+      <li><b>Abends den Tag abschließen</b><span>Drei Antworten zu Blähbauch, Schmerz und Dringlichkeit. Erst abgeschlossene Tage zählen in der Auswertung.</span></li></ol>
+      <div class="gh-onb-note">${oiIcon('save')}<span><b>Tipp:</b> Sichere ab und zu ein Backup (Profil → Daten). Wenn du die App vom Home-Bildschirm löschst, sind die Daten weg.</span></div>
+      <label class="gh-onb-ok"><input type="checkbox" ${d.aiHint?'checked':''} onchange="obSet('aiHint',this.checked)"> KI-Funktionen zeigen (Foto-Analyse u. a.; brauchen einen eigenen Anthropic-Schlüssel)</label>`;
+    foot=`<button type="button" class="btn-secondary" onclick="_obStep=1;ghOnbRender()">Zurück</button><button type="button" class="btn-primary" onclick="ghOnboardingFinish()">Los geht's</button>`;
+  }
+  ov.innerHTML=`<div class="gh-onb-panel">${dots}<div class="gh-onb-body">${body}</div><div class="gh-onb-foot">${foot}</div></div>`;
+  const b=ov.querySelector('.gh-onb-body'); if(b) b.scrollTop=0;
+}
+function ghApplyDraft(d){
+  const p=ghP();
+  p.name=(d.name||'').trim(); p.beschwerden=d.beschwerden.slice(); p.diagnosen=d.diagnosen.slice(); p.gluten=d.gluten; p.pilot=!!d.pilot;
+  p.medName=d.med?((d.medName||'').trim()||'Medikament'):''; p.aiHint=!!d.aiHint;
+  localStorage.setItem('ernaehrung_budenofalk_enabled',d.med?'true':'false');
+  try{ applyBudenofalkVisibility(); }catch(e){}
+}
+function ghOnboardingFinish(){
+  ghApplyDraft(_obDraft); const p=ghP(); p.onboarded=true; p.onboardedAt=todayKey(); p.seenVersion=APP_VERSION;
+  save(); ghApplyProfile();
+  const ov=document.getElementById('ghOnb'); if(ov) ov.classList.remove('open'); document.body.style.overflow='';
+  try{ oiGreeting(); renderDay(); oiApplyModuleOrder(); }catch(e){}
+  ghRenderProfileCard();
+  toast(p.name?`Schön, dass du da bist, ${p.name}!`:'Los geht\'s!');
+}
+
+// ── Profil-Karte „Über mich“ (gleiche Fragen wie im Einstieg) ──
+let _pfDraft=null;
+function ghProfileDraft(){ const p=ghP(); return {name:p.name||'',beschwerden:(p.beschwerden||[]).slice(),diagnosen:(p.diagnosen||[]).slice(),gluten:p.gluten||'nein',med:ghMedOn(),medName:p.medName||'',pilot:!!p.pilot,aiHint:!!p.aiHint}; }
+function pfChipToggle(list,k,excl){ const a=_pfDraft[list]; const i=a.indexOf(k); if(i>=0) a.splice(i,1); else { if(excl.includes(k)) a.length=0; else excl.forEach(x=>{ const j=a.indexOf(x); if(j>=0) a.splice(j,1); }); a.push(k); } pfCommit(); }
+function pfSet(f,v,noRender){ _pfDraft[f]=v; pfCommit(noRender); }
+function pfCommit(noRender){ ghApplyDraft(_pfDraft); save(); ghApplyProfile(); try{ oiGreeting(); }catch(e){} const nm=document.getElementById('profileName'); if(nm&&document.activeElement!==nm) nm.value=ghP().name||''; if(!noRender) ghRenderProfileCard(); }
+function ghBuildProfileCards(){
+  const prof=document.getElementById('screen-profil'); if(!prof||document.getElementById('ghAboutCard')) return;
+  const about=document.createElement('div'); about.className='card'; about.id='ghAboutCard';
+  const head=prof.querySelector(':scope > .oi-page-head'); head?head.after(about):prof.prepend(about);
+  const help=document.createElement('div'); help.className='card'; help.id='ghHelpCard';
+  help.innerHTML=`<div class="card-title">${oiIcon('chat')} Feedback &amp; Hilfe</div>
+    <p class="oi-small" style="margin-top:0">Etwas klemmt oder du hast eine Idee? Die Mail enthält Version und Gerät, aber keine Gesundheitsdaten.</p>
+    <div class="gh-btns"><button type="button" class="btn-secondary" onclick="ghReportProblem()">${oiIcon('alert')} Problem melden</button><button type="button" class="btn-secondary" onclick="ghSendFeedback()">${oiIcon('bulb')} Feedback senden</button></div>
+    <button type="button" class="fs-more" onclick="ghCopyDiagnostics()">Technische Angaben kopieren</button>
+    <button type="button" class="fs-more" onclick="ghShowWhatsNew(true)">Was ist neu?</button>
+    <div class="toggle-card-header" style="margin-top:12px"><span class="oi-small" style="margin:0"><b>Offline-Modus</b><br>Keine Online-Dienste (Produktsuche, KI, Kalender)</span><label class="switch"><input type="checkbox" id="ghOfflineToggle" ${ghOffline()?'checked':''} onchange="ghSetOffline(this.checked)"><span class="switch-slider"></span></label></div>`;
+  const priv=document.createElement('div'); priv.className='card'; priv.id='ghPrivacyCard';
+  priv.innerHTML=`<div class="card-title">${oiIcon('lock')} Datenschutz &amp; Hinweise</div><div class="gh-priv">
+    <p><b>Wo sind meine Daten?</b> Nur auf diesem Gerät, im Speicher des Browsers. Es gibt kein Konto und keinen Server; niemand außer dir sieht deine Einträge.</p>
+    <p><b>Was geht ins Internet?</b> Die Produktsuche schickt deinen Suchbegriff bzw. Barcode an Open Food Facts. KI-Funktionen schicken Foto oder Text an Anthropic – nur, wenn du einen eigenen Schlüssel hinterlegt hast. Ein Kalender-Abo wird nur abgerufen, wenn du eines einträgst. Der Update-Check lädt nur die App selbst. Mit dem Offline-Modus schaltest du alle Online-Dienste ab.</p>
+    <p><b>Backups</b> sind Dateien mit deinen Gesundheitsdaten – bewahre sie sicher auf. Zusätzlich hält die App automatisch die Stände der letzten 7 Tage auf dem Gerät.</p>
+    <p><b>Daten löschen:</b> Profil → Daten → „Alle Daten löschen“. Auf dem iPhone löscht auch das Entfernen der App vom Home-Bildschirm alle Daten.</p>
+    <p><b>Keine Diagnose, kein Medizinprodukt:</b> GutHealth ist ein Tagebuch. Auswertungen zeigen mögliche Zusammenhänge, keine Ursachen, und ersetzen keine ärztliche Beratung. Bitte zeitnah ärztlich abklären bei Blut im Stuhl, Fieber, nächtlichem Durchfall, ungewolltem Gewichtsverlust oder Zeichen von Austrocknung.</p></div>`;
+  const backup=document.getElementById('oiBackupCard');
+  if(backup){ backup.after(help); help.after(priv);
+    const sn=document.createElement('div'); sn.className='gh-snaps'; sn.innerHTML=`<div class="gh-snaps-h"><b>Automatische Sicherungen</b><span>Die letzten 7 Tage, nur auf diesem Gerät</span></div><div id="ghSnapList"></div><div id="ghBackupHint"></div>`;
+    backup.appendChild(sn);
+  } else { prof.appendChild(help); prof.appendChild(priv); }
+  ghRenderProfileCard();
+}
+function ghRenderProfileCard(){
+  const c=document.getElementById('ghAboutCard'); if(!c) return;
+  _pfDraft=ghProfileDraft();
+  c.innerHTML=`<div class="card-title">${oiIcon('person')} Über mich</div><p class="oi-small" style="margin-top:0">Bestimmt, welche Faktoren die App abfragt und auswertet.</p>${ghProfileFormHTML(_pfDraft,'pf')}
+    <label class="gh-onb-ok" style="margin-top:6px"><input type="checkbox" ${_pfDraft.aiHint?'checked':''} onchange="pfSet('aiHint',this.checked)"> KI-Funktionen anzeigen (eigener Anthropic-Schlüssel nötig)</label>`;
+}
+function ghBackupHint(){
+  const el=document.getElementById('ghBackupHint'); if(!el) return;
+  const p=ghP(), days=Object.keys(db.dayData||{}).length, last=p.lastBackupAt?new Date(p.lastBackupAt):null;
+  const due=days>=14&&(!last||(Date.now()-last)>30*864e5);
+  el.innerHTML=due?`<div class="gh-backup-due">${oiIcon('save')}<span>${last?`Letztes Backup vor ${Math.round((Date.now()-last)/864e5)} Tagen.`:'Noch kein Backup gespeichert.'} Sichere jetzt eine Datei, z. B. in iCloud oder per Mail an dich.</span></div>`:(last?`<p class="oi-small">Letztes Backup: ${last.toLocaleDateString('de-CH')}</p>`:'');
+}
+
+// ── Was ist neu ──
+function ghShowWhatsNew(force){
+  const p=ghP(); const rel=GH_RELEASES[0];
+  if(!force&&(!p.onboarded||p.seenVersion===APP_VERSION)) return;
+  if(!force&&!p.seenVersion){ p.seenVersion=APP_VERSION; save(); return; }
+  const unseen=force?GH_RELEASES.slice(0,2):GH_RELEASES.filter(r=>!p.seenVersion||r.v>p.seenVersion);
+  p.seenVersion=APP_VERSION; save();
+  if(!unseen.length) return;
+  let ov=document.getElementById('ghNew'); if(!ov){ ov=document.createElement('div'); ov.id='ghNew'; ov.className='gh-onb'; document.body.appendChild(ov); }
+  ov.innerHTML=`<div class="gh-onb-panel gh-new"><div class="gh-onb-body"><h2>Was ist neu</h2>${unseen.map(r=>`<h3>${escHtml(r.title)}</h3><ul>${r.items.map(i=>`<li>${escHtml(i)}</li>`).join('')}</ul>`).join('')}</div><div class="gh-onb-foot"><button type="button" class="btn-primary" onclick="document.getElementById('ghNew').classList.remove('open')">Alles klar</button></div></div>`;
+  ov.classList.add('open'); ov.onclick=e=>{ if(e.target===ov) ov.classList.remove('open'); };
+}
+
+// ═════════════ EINBINDUNG ═════════════
+function ghPostInit(){
+  // läuft direkt nach dem App-Start (alle Karten sind gebaut)
+  try{ ghMigrate(); ghApplyProfile(); }catch(e){ console.warn(e); }
+  if(window.__GH_E2E){ const p=ghP(); if(!p.onboarded){ p.onboarded=true; } p.seenVersion=APP_VERSION; }   // nur automatisierte Tests: Overlays überspringen
+  else if(!ghP().onboarded&&!ghHasData()) setTimeout(ghOnboardingOpen,250); else { if(!ghP().onboarded){ ghP().onboarded=true; save(); } setTimeout(()=>ghShowWhatsNew(false),1200); }
+  setTimeout(()=>ghSnapshot(false),4000);
+  if('serviceWorker' in navigator&&(location.protocol==='https:'||/^(localhost|127\.0\.0\.1)$/.test(location.hostname))) navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(e=>console.warn('SW',e));
+}
+(function ghRelInit(){
+  // Persona in allen KI-Prompts: dynamisch statt fest eingebaut (Prompts lesen ghPersona() beim Aufruf)
+  // Offline-Modus: Online-Dienste sperren
+  const _key=getAiKey; getAiKey=function(){ return ghOffline()?'':_key.apply(this,arguments); };
+  const _off=offSearch; offSearch=function(){ if(ghOffline()) return Promise.reject(new Error('offline-mode')); return _off.apply(this,arguments); };
+  const _ics=fetchWorkCalendar; fetchWorkCalendar=function(silent){ if(ghOffline()||!ghIsPilot()&&silent) return; return _ics.apply(this,arguments); };
+  const _oet=offErrorText; offErrorText=function(){ return ghOffline()?'Offline-Modus ist an – die Produktsuche ist ausgeschaltet. Grundnahrungsmittel und eigene Einträge funktionieren weiter.':_oet.apply(this,arguments); };
+  // KI-Hinweis auf „Heute“ nur, wer KI nutzen möchte
+  const _ai=updateAiStatus; updateAiStatus=function(){ const r=_ai.apply(this,arguments); const h=document.getElementById('apiKeyHint'); if(h&&!(db.profile&&db.profile.aiHint)) h.style.display='none'; document.body.classList.toggle('gh-no-ai',!(db.profile&&db.profile.aiHint)&&!getAiKey()); return r; };
+  // Gluten-Nachfrage nur, wenn glutenfrei relevant
+  const _pick=pmAskPick; pmAskPick=function(id,o){ if(ghGlutenCare()) return _pick.apply(this,arguments); const e=(db.entries||[]).find(x=>x.id===id); if(e){ e.herkunft=o; save(); try{ ghRenderMeals(); }catch(_){ } } pmHideAsk(); };
+  // Backup-Zeitpunkt merken
+  const _exp=oiExportBackup; oiExportBackup=function(){ const r=_exp.apply(this,arguments); ghP().lastBackupAt=Date.now(); save(); ghBackupHint(); return r; };
+  // Daten laden → Umstellung → Einstellungen → ggf. Einstieg
+  const _load=loadDbFromIdb; loadDbFromIdb=async function(){ const r=await _load.apply(this,arguments); try{ const v0=db.schemaVersion; ghMigrate(); if(db.schemaVersion!==v0) save(); }catch(e){ console.warn('Migration',e); } setTimeout(ghPostInit,0); return r; };
+  const _norm=normalizeDb; normalizeDb=function(){ const r=_norm.apply(this,arguments); try{ ghMigrate(); }catch(e){} return r; };
+  const _ux=uxProfile; uxProfile=function(){ const r=_ux.apply(this,arguments); ghBuildProfileCards(); ghApplyProfile(); return r; };
+  const _ss=showScreen; showScreen=function(n){ const r=_ss.apply(this,arguments); if(n==='profil'){ ghRenderSnapshots(); ghBackupHint(); const t=document.getElementById('ghOfflineToggle'); if(t) t.checked=ghOffline(); } return r; };
+
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') ghSnapshot(false); });
+})();
+
 // ── EXPORT ────────────────────────────────────────────────────────────
 function exportData(){
   const entries=db.entries||[];
@@ -10990,7 +11396,6 @@ function exportData(){
       const ex=stoolExtrasText(s); if(ex) line+=' · '+ex;
       text+=line+'\n';
     });
-    if(db.water?.[date]) text+=`💧 Wasser: ${Math.round(db.water[date]*10)/10} Gläser (${(db.water[date]*0.25).toFixed(1)} L)\n`;
     const caff=(db.caffeine||{})[date];
     if(caff&&(caff.kaffee||caff.espresso)) text+=`☕ Kaffee: ${caff.kaffee||0}${caff.milch?' (mit Milch)':''} · Espresso: ${caff.espresso||0}\n`;
     entries.filter(e=>e.date===date).sort((a,b)=>a.time.localeCompare(b.time)).forEach(e=>{
