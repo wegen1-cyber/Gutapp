@@ -1786,6 +1786,27 @@ body.gh-no-gluten .pm-medit .pm-mrow:nth-child(2){display:none}
 .gs-chip .ico{width:14px;height:14px}.gs-cta{cursor:pointer;min-height:32px}
 @media (max-width:359px){.gs-hero{grid-template-columns:1fr;gap:14px}.gs-kring{margin:0 auto;width:120px;height:120px}}
 @media (prefers-color-scheme:dark){.gs-kfg{stroke:var(--oi-lime)}.gs-kring.done .gs-kfg{stroke:var(--oi-lime)}.gs-mrow.high .gs-mtop b,.gs-mrow.high .gs-mst{color:#E3C45A}.gs-mrow.ok .gs-mst{color:var(--oi-lime)}}
+/* Tagesverlauf ohne Legende – die Symbole in der Leiste sprechen für sich */
+#timelineLegend{display:none!important}
+.timeline-card{padding-bottom:12px}
+/* Schlaf: Datum passt sich an, Morgen-Vorschlag */
+@keyframes ghFlash{0%{background:var(--oi-lime);box-shadow:0 0 0 3px var(--oi-lime)}100%{background:transparent;box-shadow:0 0 0 0 transparent}}
+.sleep-date-input.gh-flash{animation:ghFlash 1.2s ease-out;border-radius:8px}
+.gh-sleep-hint{margin-top:10px;font-size:12.5px;line-height:1.4;color:var(--oi-ink);background:var(--oi-lime-tint);border-radius:10px;padding:8px 10px;text-align:center}
+.gh-sleep-suggest{background:var(--oi-lime-tint);border-radius:16px;padding:14px;margin:2px 0 12px}
+.gh-ss-t{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.4;color:var(--oi-ink)}.gh-ss-t .ico{flex:0 0 auto;margin-top:1px}.gh-ss-t .ico{width:18px;height:18px;color:var(--oi-forest)}
+.gh-ss-v{display:flex;align-items:baseline;gap:10px;margin:10px 0 12px;font-variant-numeric:tabular-nums}
+.gh-ss-v span{font-size:26px;font-weight:700;letter-spacing:-.02em;color:var(--oi-ink)}.gh-ss-v i{font-style:normal;color:var(--oi-muted);font-size:18px}
+.gh-ss-v em{margin-left:auto;font-style:normal;font-weight:700;font-size:14px;background:var(--oi-surface);border-radius:999px;padding:4px 11px}
+.gh-ss-b{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px}.gh-ss-b .btn-primary,.gh-ss-b .btn-secondary{margin:0;min-height:46px;display:flex;align-items:center;justify-content:center;gap:6px}
+.gh-ss-b .ico{width:16px;height:16px}
+@media (prefers-color-scheme:dark){.gh-ss-t .ico{color:var(--oi-lime)}.gh-sleep-suggest,.gh-sleep-hint{background:rgba(213,239,139,.12)}}
+
+.rd-item.rd-main{width:96px;margin-left:-48px;margin-top:-40px;font-size:13.5px;font-weight:650}
+.rd-item.rd-main .rd-bubble{width:72px;height:72px;background:var(--oi-lime);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.rd-item.rd-main .rd-bubble .ico{width:32px;height:32px}
+.rd-item:not(.rd-main) .rd-bubble{width:46px;height:46px}
+.rd-item:not(.rd-main) .rd-bubble .ico{width:21px;height:21px}
 </style>
 <script>(function(){function log(m,s,l){try{var a=JSON.parse(localStorage.getItem('gh_errlog')||'[]');a.push({t:new Date().toISOString().slice(0,16).replace('T',' '),v:(window.APP_VERSION_EARLY||''),m:String(m||'').slice(0,240),s:String(s||'').split('/').pop().split('?')[0],l:l||0});localStorage.setItem('gh_errlog',JSON.stringify(a.slice(-30)))}catch(e){}}window.addEventListener('error',function(e){if(e&&e.message)log(e.message,e.filename,e.lineno)});window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;log('Promise: '+(r&&(r.message||r))||'unbekannt','',0)})})();</script>
 </head>
@@ -3425,7 +3446,7 @@ function updateSleepDurationPreview(){
   const el=document.getElementById('sleepDurationPreview');
   if(!el||!sleepEditorState) return;
   const dur=sessionDurationHoursV2(sleepEditorState);
-  el.innerHTML=`${dur.toFixed(1)} Std.<small>Schlafdauer</small>`;
+  el.innerHTML=`${dur.toFixed(1).replace('.',',')} Std.<small>Schlafdauer</small>`;
 }
 function renderSleepSessionsList(){
   const d=getTodayData();
@@ -7772,7 +7793,7 @@ function oiBuildNav(){
   nav.innerHTML=`
     <button class="nav-btn active" id="nav-heute" onclick="showScreen('heute')"><span class="icon">${oiIcon('sun')}</span>Heute</button>
     <button class="nav-btn" id="nav-woche" onclick="showScreen('woche')"><span class="icon">${oiIcon('journal')}</span>Journal</button>
-    <button class="nav-add" id="navAdd" onclick="oiToggleQuickAdd()" aria-label="Schnell erfassen">${oiIcon('plus')}</button>
+    <button class="nav-add" id="navAdd" onclick="oiToggleQuickAdd()" aria-label="Essen eintragen">${oiIcon('plus')}</button>
     <button class="nav-btn" id="nav-insights" onclick="showScreen('insights')"><span class="icon">${oiIcon('insights')}</span>Insights</button>
     <button class="nav-btn" id="nav-profil" onclick="showScreen('profil')"><span class="icon">${oiIcon('person')}</span>Profil</button>`;
 }
@@ -7993,16 +8014,12 @@ function oiInit(){
 
 // ── 1) Long-Press auf ＋ → radiales Kategorie-Menü ─────────────────────
 const OI_RADIAL=[
-  {ic:'meal',label:'Ernährung',run:()=>openFoodSheet()},
-  {ic:'gut',label:'Stuhlgang',run:()=>openStoolModal()},
-  {ic:'drop',label:'Wasser',run:()=>oiFocusCard(document.getElementById('oiWater')||document.getElementById('waterRow'))},
-  {ic:'pill',label:'Supplements',run:()=>oiOpenToggleCard('supplementsCard')},
-  {ic:'heart',label:'Beziehung',run:()=>oiOpenToggleCard('beziehungCard')},
-  {ic:'moon',label:'Schlaf',run:()=>oiFocusCard('sleepCard')},
-  {ic:'waves',label:'Check-in',run:()=>oiFocusCard(oiCardByTitle('Tages-Check'))},
+  {ic:'meal',label:'Essen',main:true,run:()=>openFoodSheet()},
+  {ic:'gut',label:'Stuhlgang',main:true,run:()=>openStoolModal()},
   {ic:'pen',label:'Freitext',run:()=>capOpen()},
-  {ic:'pulse',label:'Aktivität',run:()=>oiFocusCard(document.getElementById('oiGarminStatus'))},
-  {ic:'cup',label:'Kaffee',run:()=>oiOpenToggleCard('kaffeeCard')},
+  {ic:'camera',label:'Foto',run:()=>document.getElementById('quickPhotoFile').click()},
+  {ic:'box',label:'Barcode',run:()=>openBarcodeModal()},
+  {ic:'moon',label:'Schlaf',run:()=>oiFocusCard('sleepCard')},
 ];
 function oiOpenToggleCard(id){
   const card=document.getElementById(id); if(!card) return;
@@ -8015,14 +8032,14 @@ function oiOpenToggleCard(id){
 let _rd={timer:0,long:false,open:false,hover:-1,sticky:false};
 function oiBuildRadial(){
   const ov=document.createElement('div'); ov.id='oiRadial'; ov.className='rd-overlay';
-  ov.innerHTML=`<div class="rd-hint">＋ gedrückt halten für Spracheingabe</div><div class="rd-center" id="rdCenter">${OI_RADIAL.map((it,i)=>`<button type="button" class="rd-item" data-i="${i}" onclick="oiRadialPick(${i})"><span class="rd-bubble">${oiIcon(it.ic)}</span><span class="rd-label">${it.label}</span></button>`).join('')}</div>`;
+  ov.innerHTML=`<div class="rd-hint">＋ gedrückt halten für Spracheingabe</div><div class="rd-center" id="rdCenter">${OI_RADIAL.map((it,i)=>`<button type="button" class="rd-item${it.main?' rd-main':''}" data-i="${i}" onclick="oiRadialPick(${i})"><span class="rd-bubble">${oiIcon(it.ic)}</span><span class="rd-label">${it.label}</span></button>`).join('')}</div>`;
   ov.addEventListener('click',e=>{ if(e.target===ov) oiCloseRadial(); });
   document.body.appendChild(ov);
   const btn=document.getElementById('navAdd');
   btn.removeAttribute('onclick');
   oiBindPlus(btn);
 }
-const CORE_RADIAL=['Ernährung','Stuhlgang','Freitext','Schlaf','Check-in'];
+const CORE_RADIAL=['Essen','Stuhlgang','Freitext','Foto','Barcode','Schlaf'];
 function oiRadialVisible(){ const all=OI_RADIAL.map((it,i)=>({it,i})); return coreOn()?CORE_RADIAL.map(l=>all.find(x=>x.it.label===l)).filter(Boolean):all; }
 function oiOpenRadial(){
   oiToggleQuickAdd(false);
@@ -8031,14 +8048,16 @@ function oiOpenRadial(){
   c.style.left=cx+'px'; c.style.top=cy+'px';
   // Fächer in Richtung Bildschirmmitte, zwei Bögen
   const dir=Math.atan2(innerHeight/2-cy,innerWidth/2-cx);
-  const inner=4, D=Math.PI/180;
-  const vis=oiRadialVisible().map(x=>x.i), core=coreOn();
-  const offs=core?[-64,-32,0,32,64]:[-48,-16,16,48,-70,-42,-14,14,42,70];
-  const R1=core?Math.min(132,innerHeight*.22):96, R2=Math.min(208,innerHeight*.32);
+  const D=Math.PI/180;
+  const vis=oiRadialVisible().map(x=>x.i);
+  const mainIdx=vis.filter(i=>OI_RADIAL[i].main), small=vis.filter(i=>!OI_RADIAL[i].main);
+  const Rm=Math.min(128,innerHeight*.2), Rs=Math.min(196,innerHeight*.3);
+  const sOffs=small.length<=1?[0]:small.map((_,k)=>-36+72*k/(small.length-1));
   c.querySelectorAll('.rd-item').forEach(el=>{
-    const i=vis.indexOf(Number(el.dataset.i));
-    el.style.display=i<0?'none':''; if(i<0) return;
-    const R=core||i<inner?R1:R2, a=dir+offs[i]*D;
+    const id=Number(el.dataset.i), mi=mainIdx.indexOf(id), si=small.indexOf(id);
+    el.style.display=(mi<0&&si<0)?'none':''; if(mi<0&&si<0) return;
+    const i=mi>=0?mi:2+si;
+    const R=mi>=0?Rm:Rs, a=dir+(mi>=0?(mi===0?-66:66):sOffs[si])*D;
     let x=Math.cos(a)*R, y=Math.sin(a)*R;
     // im sichtbaren Bereich halten
     x=Math.max(-(cx-42),Math.min(innerWidth-cx-42,x));
@@ -10121,7 +10140,7 @@ function bulkKcalTraining(){ const c=bulkCfg(), w=ghWeight(); if(!c.target||!w) 
 
 
 // ═════════════ UPDATE-CHECK: neue Version auf GitHub erkennen und auf Tipp laden ═════════════
-const APP_VERSION='2026-12-01.2'; window.APP_VERSION_EARLY=APP_VERSION;;
+const APP_VERSION='2026-12-03.2'; window.APP_VERSION_EARLY=APP_VERSION;;
 let _updShown=false;
 async function appCheckUpdate(){
   if(_updShown||navigator.onLine===false||!/^https?:/.test(location.protocol)) return;
@@ -11079,6 +11098,8 @@ function ghWaterOn(){ return false; }
 const GH_SCHEMA=2;
 const GH_FEEDBACK_EMAIL='';   // ← hier die E-Mail-Adresse für Feedback eintragen
 const GH_RELEASES=[
+  {v:'2026-12-03.2',title:'Schneller eintragen',items:['＋ öffnet direkt die Essens-Eingabe, lang drücken für Spracheingabe','Morgens zuerst Schlaf, dann Arbeit heute und Besonderheiten heute, dann Kortison','Alles, was heute noch offen ist, rutscht nach oben']},
+  {v:'2026-12-03.1',title:'Ruhiger und schneller',items:['Morgens steht der Schlaf direkt unter dem Tagesverlauf – mit Vorschlag zum Übernehmen','Erledigte Felder gleiten erst nach unten, wenn du fertig bist – nichts springt mehr','Einschlafen nach Mitternacht setzt das Datum automatisch auf den nächsten Tag','Tagesverlauf ohne Legende','Wasser-Tracker entfernt, Tagesziele neu gestaltet']},
   {v:'2026-12-01.2',title:'Bereit für Testnutzer',items:['Einstieg für neue Nutzer mit eigenem Profil (Beschwerden, Gluten, Medikament, Flug-/Schichtarbeit)','App startet auch ohne Internet','Automatische Sicherung der letzten 7 Tage auf dem Gerät','„Problem melden“ und „Feedback senden“ im Profil','Datenschutz & Hinweise im Profil']},
   {v:'2026-12-01.1',title:'Muster-Erkennung',items:['Tagesabschluss mit Blähbauch, Schmerz und Dringlichkeit','Herkunft und Glutenrisiko pro Mahlzeit','Muster-Auswertung mit Zeitversatz in Insights']},
 ];
@@ -11361,6 +11382,195 @@ function ghPostInit(){
 
   document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') ghSnapshot(false); });
 })();
+
+// ═════════════ SCHLAF & SORTIERUNG: ruhig statt springend ═════════════
+// 1) Datum folgt der Uhrzeit: Einschlafen nach Mitternacht gehört zum Aufwachtag
+function ghSleepAutoDates(s,changed){
+  // s: {date,start,endDate,end} · changed: 'start' | 'end' · gibt eine Beschreibung der Anpassung zurück (oder '')
+  if(!s||!s.date) return '';
+  const wake=s.endDate||s.date, sh=timeToHour(s.start), eh=timeToHour(s.end);
+  let msg='';
+  if(changed==='start'&&sh!=null){
+    if(sh<6&&s.date<wake){ s.date=addDaysToDateKey(s.date,1); msg=`Einschlafen nach Mitternacht – Datum auf ${formatShortDate(s.date)} gesetzt`; }
+    else if(sh>=18&&s.date===wake&&eh!=null&&eh<=sh){ s.date=addDaysToDateKey(s.date,-1); msg=`Einschlafen am Vorabend – Datum auf ${formatShortDate(s.date)} gesetzt`; }
+  }
+  if(s.end&&eh!=null&&sh!=null){
+    const e=s.endDate||s.date;
+    if(e===s.date&&eh<=sh){ s.endDate=addDaysToDateKey(s.date,1); if(changed==='end') msg=`Aufwachen am Folgetag – Datum auf ${formatShortDate(s.endDate)} gesetzt`; }
+    else if(e>s.date&&eh>sh&&addDaysToDateKey(s.date,1)===e&&changed==='end'&&sh<6){ /* z. B. 01:00 → 07:00 am selben Tag: Datum bleibt der Aufwachtag */ }
+  }
+  return msg;
+}
+function ghSleepFlashDates(){
+  const box=document.getElementById('sleepEditor'); if(!box||!sleepEditorState) return;
+  const di=box.querySelectorAll('.sleep-date-input');
+  if(di[0]&&di[0].value!==sleepEditorState.date){ di[0].value=sleepEditorState.date; di[0].classList.remove('gh-flash'); void di[0].offsetWidth; di[0].classList.add('gh-flash'); }
+  const ed=sleepEditorState.endDate||sleepEditorState.date;
+  if(di[1]&&di[1].value!==ed){ di[1].value=ed; di[1].classList.remove('gh-flash'); void di[1].offsetWidth; di[1].classList.add('gh-flash'); }
+}
+function ghSleepHint(msg){
+  if(!msg) return; const box=document.getElementById('sleepEditor'); if(!box) return;
+  let h=box.querySelector('.gh-sleep-hint'); if(!h){ h=document.createElement('div'); h.className='gh-sleep-hint'; h.setAttribute('role','status'); const c=box.querySelector('.sleep-editor-card'); (c||box).appendChild(h); }
+  h.textContent=msg;
+}
+setSleepEditorStart=function(val){ if(!sleepEditorState) return; sleepEditorState.start=val; const m=ghSleepAutoDates(sleepEditorState,'start'); if(sleepEditorState.endDate<sleepEditorState.date) sleepEditorState.endDate=sleepEditorState.date; ghSleepFlashDates(); ghSleepHint(m); updateSleepDurationPreview(); };
+setSleepEditorEnd=function(val){ if(!sleepEditorState) return; sleepEditorState.end=val; const m=ghSleepAutoDates(sleepEditorState,'end'); ghSleepFlashDates(); ghSleepHint(m); updateSleepDurationPreview(); };
+quickEditSleepStart=function(idx,val){ const d=getTodayData(); const s=d.sleepSessions&&d.sleepSessions[idx]; if(!s) return; s.start=val; if(!s.endDate) s.endDate=s.date; const m=ghSleepAutoDates(s,'start'); d.schlafStunden=computeTotalSleepHours(d.sleepSessions); save(); updateSleepTotalSummary(); renderTimeline(); if(m) toast(m); };
+quickEditSleepEnd=function(idx,val){ const d=getTodayData(); const s=d.sleepSessions&&d.sleepSessions[idx]; if(!s) return; s.end=val; if(!s.endDate) s.endDate=s.date; const m=ghSleepAutoDates(s,'end'); d.schlafStunden=computeTotalSleepHours(d.sleepSessions); save(); updateSleepTotalSummary(); renderTimeline(); if(m) toast(m); };
+
+// 2) Morgen-Vorschlag: übliche Einschlafzeit → jetzt, mit einem Tipp übernehmen
+function ghTypicalBedtime(){
+  const mins=[];
+  for(let i=1;i<=21;i++){ const k=addDaysToDateKey(todayKey(),-i); ((db.dayData[k]||{}).sleepSessions||[]).forEach(s=>{ const h=timeToHour(s.start); const dur=sessionDurationHoursV2(s); if(h!=null&&dur>=3){ let m=Math.round(h*60); if(m<12*60) m+=24*60; mins.push(m); } }); }
+  if(mins.length<3) return '23:00';
+  mins.sort((a,b)=>a-b); let m=mins[Math.floor(mins.length/2)]; m=Math.round(m/5)*5%(24*60);
+  return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`;
+}
+function ghMorningSleepPending(){
+  if(viewKey()!==todayKey()) return false;
+  const h=swissNowParts().hour; if(h<4||h>=12) return false;
+  const k=todayKey(), y=addDaysToDateKey(k,-1);
+  return ![k,y].some(dk=>((db.dayData[dk]||{}).sleepSessions||[]).some(s=>s.end&&(s.endDate||s.date)===k));
+}
+function ghSleepSuggestion(){
+  const start=ghTypicalBedtime(), p=swissNowParts(); let em=p.hour*60+p.minute; em=Math.floor(em/5)*5;
+  const end=`${String(Math.floor(em/60)).padStart(2,'0')}:${String(em%60).padStart(2,'0')}`;
+  const k=todayKey(); const s={type:'Schlaf',date:timeToHour(start)<6?k:addDaysToDateKey(k,-1),start,endDate:k,end};
+  return s;
+}
+function ghRenderSleepSuggest(){
+  const card=document.getElementById('sleepCard'); if(!card) return;
+  let el=document.getElementById('ghSleepSuggest');
+  const show=ghMorningSleepPending()&&!sleepEditorState;
+  if(!show){ if(el) el.remove(); return; }
+  if(!el){ el=document.createElement('div'); el.id='ghSleepSuggest'; el.className='gh-sleep-suggest'; const list=document.getElementById('sleepSessionsList'); list?list.before(el):card.appendChild(el); }
+  const s=ghSleepSuggestion(), dur=sessionDurationHoursV2(s);
+  el.innerHTML=`<div class="gh-ss-t">${oiIcon('sunrise')}<span><b>Guten Morgen!</b> Wie lange hast du geschlafen?</span></div>
+    <div class="gh-ss-v"><span>${s.start}</span><i>→</i><span>${s.end}</span><em>${String(dur.toFixed(1)).replace('.',',')} h</em></div>
+    <div class="gh-ss-b"><button type="button" class="btn-primary" onclick="ghSleepAccept()">${oiIcon('check')} Übernehmen</button><button type="button" class="btn-secondary" onclick="ghSleepAdjust()">Anpassen</button></div>`;
+}
+function ghSleepAccept(){ const s=ghSleepSuggestion(); sleepEditorState=Object.assign({idx:null},s); saveSleepEditor(); ghRenderSleepSuggest(); }
+function ghSleepAdjust(){ sleepEditorState=Object.assign({idx:null},ghSleepSuggestion()); renderSleepEditor(); ghRenderSleepSuggest(); const e=document.getElementById('sleepEditor'); if(e) e.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+
+// 3) Ruhige Sortierung: erledigte Karten bleiben während der Nutzung stehen
+let _oiKeep=new Set();       // gerade erledigt → bleiben an ihrem Platz, bis du fertig bist
+let _oiHiddenAt=0, _oiLastScreen='heute';
+applySleepCardPosition=function(){
+  // die Schlafkarte wird nie mehr sofort weggeschoben; nur aus der „ausgeblendet“-Zone zurückholen
+  const c=document.getElementById('sleepCard'), z=document.getElementById('hiddenToggleCardsZone');
+  if(c&&z&&c.parentNode===z) relocateToggleCard('sleepCard',false);
+  try{ oiCheckDoneChange(); }catch(e){}
+  try{ ghRenderSleepSuggest(); }catch(e){}
+};
+// Erledigte Karte gleitet erst nach unten, wenn du mit ihr fertig bist (Ruhe statt Springen)
+let _oiLastTouch=0,_oiLastScroll=0,_oiIdleTimer=0,_oiPendingNames=[];
+document.addEventListener('pointerdown',e=>{ if(e.target.closest&&e.target.closest('[data-oi-module]')) _oiLastTouch=Date.now(); },true);
+document.addEventListener('input',e=>{ if(e.target.closest&&e.target.closest('[data-oi-module]')) _oiLastTouch=Date.now(); },true);
+window.addEventListener('scroll',()=>{ _oiLastScroll=Date.now(); },{passive:true});
+function ghCanReorder(){
+  const a=document.activeElement, typing=a&&a.closest&&a.closest('[data-oi-module]')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)&&a.type!=='range';
+  const sheetOpen=['foodSheet','capSheet','barcodeModalOverlay','pmAsk','ghOnb'].some(id=>{ const x=document.getElementById(id); return x&&x.classList.contains('open'); });
+  return !_oiPointerDown&&!typing&&!sleepEditorState&&!sheetOpen&&Date.now()-_oiLastTouch>2800&&Date.now()-_oiLastScroll>500&&document.visibilityState==='visible'&&_oiLastScreen==='heute';
+}
+oiQueueReorder=function(newly){
+  (newly||[]).forEach(id=>{ _oiKeep.add(id); const l=(OI_MODULES.find(m=>m.id===id)||{}).label; if(l&&!_oiPendingNames.includes(l)) _oiPendingNames.push(l); });
+  const done=oiDoneModules();
+  OI_MODULES.forEach(m=>{ const el=m.el(); if(el) el.classList.toggle('oi-done',done.has(m.id)); });
+  clearInterval(_oiIdleTimer);
+  _oiIdleTimer=setInterval(()=>{
+    if(!ghCanReorder()) return;
+    clearInterval(_oiIdleTimer); _oiIdleTimer=0;
+    _oiKeep.clear(); try{ oiApplyModuleOrder(null,true); }catch(e){}
+    if(_oiPendingNames.length) toast(`${_oiPendingNames.join(', ')} erledigt – offene Felder sind nach oben gerückt`);
+    _oiPendingNames=[];
+  },400);
+};
+function ghReorderNow(){ _oiKeep.clear(); clearInterval(_oiIdleTimer); _oiIdleTimer=0; _oiPendingNames=[]; try{ oiApplyModuleOrder(); }catch(e){} try{ ghRenderSleepSuggest(); }catch(e){} }
+const GH_DAILY_SEQ=['schlaf','tagescheck','budenofalk','beziehung','notiz'];
+(function(){
+  // Reihenfolge: morgens Schlaf zuerst; in dieser Sitzung erledigte Karten behalten ihren Platz
+  const _ord=oiModuleOrder; oiModuleOrder=function(){
+    let o=_ord.apply(this,arguments);
+    // alles Tägliche, was heute noch offen ist, rutscht nach oben (feste Tagesreihenfolge)
+    const dn=oiDoneModules(), on=id=>{ const m=OI_MODULES.find(x=>x.id===id), el=m&&m.el(); return !!el&&!el.classList.contains('collapsed')&&!el.classList.contains('core-off'); };
+    const open=GH_DAILY_SEQ.filter(id=>o.includes(id)&&!dn.has(id)&&on(id));
+    o=[...open,...o.filter(x=>!open.includes(x))];
+    // morgens: erst Schlaf, dann Tages-Check (Arbeit heute, Besonderheiten heute)
+    const first=[]; if(ghMorningSleepPending()) first.push('schlaf'); if(ghMorningCheckPending()) first.push('tagescheck'); if(ghMorningCortPending()) first.push('budenofalk');
+    if(first.length) o=[...first,...o.filter(x=>!first.includes(x))];
+    return o;
+  };
+  let _oiApplying=false;
+  const _done=oiDoneModules; oiDoneModules=function(){ const d=_done.apply(this,arguments); if(_oiKeep.size&&_oiApplying) _oiKeep.forEach(id=>d.delete(id)); return d; };
+  const _apply=oiApplyModuleOrder; oiApplyModuleOrder=function(){ _oiApplying=true; try{ return _apply.apply(this,arguments); } finally{ _oiApplying=false; const done=_done(); OI_MODULES.forEach(m=>{ const el=m.el(); if(el) el.classList.toggle('oi-done',done.has(m.id)); }); } };
+  // neu sortieren, wenn du zurückkommst (App wieder geöffnet oder von einem anderen Tab)
+  document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') _oiHiddenAt=Date.now(); else if(_oiHiddenAt&&Date.now()-_oiHiddenAt>60000&&!sleepEditorState) ghReorderNow(); });
+  const _ss=showScreen; showScreen=function(n){ const prev=_oiLastScreen; _oiLastScreen=n; const r=_ss.apply(this,arguments); if(n==='heute'&&prev!=='heute'&&!sleepEditorState) ghReorderNow(); return r; };
+  const _rl=renderSleepSessionsList; renderSleepSessionsList=function(){ const r=_rl.apply(this,arguments); try{ ghRenderSleepSuggest(); }catch(e){} return r; };
+  const _ce=cancelSleepEditor; cancelSleepEditor=function(){ const r=_ce.apply(this,arguments); try{ ghRenderSleepSuggest(); }catch(e){} return r; };
+  // Zeit-Räder: auch beim Bestätigen (change) reagieren
+  const _rse=renderSleepEditor; renderSleepEditor=function(){ const r=_rse.apply(this,arguments); const box=document.getElementById('sleepEditor'); if(box){ const ti=box.querySelectorAll('.sleep-time-input'); if(ti[0]) ti[0].onchange=e=>setSleepEditorStart(e.target.value); if(ti[1]) ti[1].onchange=e=>setSleepEditorEnd(e.target.value); } return r; };
+  setInterval(()=>{ if(document.visibilityState==='visible'){ try{ ghRenderSleepSuggest(); }catch(e){} } },5*60000);
+})();
+
+// ── Tagesverlauf ganz oben; ab dem zweiten Öffnen sanft zu den Tageszielen scrollen ──
+function ghTimelineFirst(){
+  const tl=document.querySelector('#screen-heute .timeline-card'), gt=document.getElementById('ghTodayCard');
+  if(tl&&gt&&gt.parentNode===tl.parentNode&&tl.nextElementSibling!==gt) gt.before(tl);
+  // morgens: Schlaf direkt unter dem Tagesverlauf, noch vor den Tageszielen
+  const sc=document.getElementById('sleepCard');
+  let anchor=tl;
+  if(sc&&tl&&gt&&typeof ghMorningSleepPending==='function'&&ghMorningSleepPending()){ if(tl.nextElementSibling!==sc) tl.after(sc); anchor=sc; }
+  // danach Tages-Check mit „Arbeit heute“ und „Besonderheiten heute“, bis die Arbeit eingetragen ist
+  const tc=oiCardByTitle('Tages-Check');
+  ghCheckBlockOrder(tc);
+  if(tc&&anchor&&gt&&ghMorningCheckPending()){ if(anchor.nextElementSibling!==tc) anchor.after(tc); anchor=tc; }
+  // danach Kortison, solange heute noch nichts eingetragen ist
+  const bc=document.getElementById('budenofalkCard');
+  if(bc&&anchor&&gt&&ghMorningCortPending()&&anchor.nextElementSibling!==bc) anchor.after(bc);
+}
+function ghMorningCortPending(){
+  if(viewKey()!==todayKey()) return false;
+  const h=swissNowParts().hour; if(h<4||h>=12) return false;
+  const bc=document.getElementById('budenofalkCard'); if(!bc||bc.classList.contains('collapsed')||getComputedStyle(bc).display==='none') return false;
+  const v=((db.dayData||{})[todayKey()]||{}).budenofalk; return v==null||v==='';
+}
+// im Tages-Check: „Arbeit heute“ und „Besonderheiten heute“ zuerst (steht morgens schon fest)
+function ghCheckBlockOrder(tc){
+  if(!tc) return; const title=tc.querySelector('.card-title'); if(!title) return;
+  const work=tc.querySelector('.work-row'), ctx=document.getElementById('ghContextRow');
+  const wb=work&&work.closest('.check-block'), cb=ctx&&ctx.closest('.check-block');
+  if(wb&&title.nextElementSibling!==wb) title.after(wb);
+  if(wb&&cb&&wb.nextElementSibling!==cb) wb.after(cb);
+}
+function ghMorningCheckPending(){
+  if(viewKey()!==todayKey()) return false;
+  const h=swissNowParts().hour; if(h<4||h>=12) return false;
+  return !((db.dayData||{})[todayKey()]||{}).arbeit;
+}
+function ghSafeTop(){ const d=document.createElement('div'); d.style.cssText='position:fixed;top:0;padding-top:env(safe-area-inset-top);visibility:hidden'; document.body.appendChild(d); const v=parseFloat(getComputedStyle(d).paddingTop)||0; d.remove(); return v; }
+function ghScrollToGoals(smooth){
+  const tl=document.querySelector('#screen-heute .timeline-card');
+  let gt=tl&&tl.nextElementSibling; while(gt&&!gt.offsetParent) gt=gt.nextElementSibling;   // erstes Feld unter dem Tagesverlauf (morgens Schlaf, sonst Tagesziele)
+  gt=gt||document.getElementById('ghTodayCard'); if(!gt||!gt.offsetParent) return;
+  const y=gt.getBoundingClientRect().top+window.scrollY-ghSafeTop()-10;
+  if(y>20) window.scrollTo({top:y,behavior:smooth?'smooth':'auto'});
+}
+(function(){
+  const _apply=oiApplyModuleOrder; oiApplyModuleOrder=function(){ const r=_apply.apply(this,arguments); try{ ghTimelineFirst(); }catch(e){} return r; };
+  const n=(parseInt(localStorage.getItem('gh_launches')||'0',10)||0)+1; localStorage.setItem('gh_launches',String(n));
+  window.addEventListener('load',()=>setTimeout(()=>{
+    ghTimelineFirst();
+    const onb=document.getElementById('ghOnb');
+    if(n>=2&&window.scrollY<20&&!(onb&&onb.classList.contains('open'))&&document.getElementById('screen-heute').classList.contains('active')) ghScrollToGoals(true);
+  },700));
+  // „Heute“ erneut antippen: Tagesverlauf ↔ Tagesziele
+})();
+
+
+
+// ── ＋ öffnet direkt die Essens-Eingabe (lang drücken: Spracheingabe) ──
+oiOpenRadial=function(){ oiToggleQuickAdd(false); _rd.open=false; openFoodSheet(); oiHaptic(8); };
 
 // ── EXPORT ────────────────────────────────────────────────────────────
 function exportData(){
