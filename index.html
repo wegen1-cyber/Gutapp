@@ -1807,6 +1807,13 @@ body.gh-no-gluten .pm-medit .pm-mrow:nth-child(2){display:none}
 .rd-item.rd-main .rd-bubble .ico{width:32px;height:32px}
 .rd-item:not(.rd-main) .rd-bubble{width:46px;height:46px}
 .rd-item:not(.rd-main) .rd-bubble .ico{width:21px;height:21px}
+
+/* Garmin-Import */
+.gm-btn{display:inline-flex;align-items:center;gap:7px;padding:10px 16px;border-radius:999px;background:var(--oi-forest,#16352c);color:#fff;font-weight:600;font-size:14px;cursor:pointer;margin:4px 0 8px}
+.gm-btn .ico{width:18px;height:18px}
+.gm-status{font-size:12.5px;line-height:1.45;color:var(--oi-muted,#555);margin-bottom:6px}
+.gm-warn{color:#a8461c}
+.gm-how summary{cursor:pointer;font-size:13px;font-weight:600;padding:4px 0}
 </style>
 <script>(function(){function log(m,s,l){try{var a=JSON.parse(localStorage.getItem('gh_errlog')||'[]');a.push({t:new Date().toISOString().slice(0,16).replace('T',' '),v:(window.APP_VERSION_EARLY||''),m:String(m||'').slice(0,240),s:String(s||'').split('/').pop().split('?')[0],l:l||0});localStorage.setItem('gh_errlog',JSON.stringify(a.slice(-30)))}catch(e){}}window.addEventListener('error',function(e){if(e&&e.message)log(e.message,e.filename,e.lineno)});window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;log('Promise: '+(r&&(r.message||r))||'unbekannt','',0)})})();</script>
 </head>
@@ -11098,7 +11105,7 @@ function ghWaterOn(){ return false; }
 const GH_SCHEMA=2;
 const GH_FEEDBACK_EMAIL='';   // ← hier die E-Mail-Adresse für Feedback eintragen
 const GH_RELEASES=[
-  {v:'2026-12-03.2',title:'Schneller eintragen',items:['＋ öffnet direkt die Essens-Eingabe, lang drücken für Spracheingabe','Morgens zuerst Schlaf, dann Arbeit heute und Besonderheiten heute, dann Kortison','Alles, was heute noch offen ist, rutscht nach oben']},
+  {v:'2026-12-03.2',title:'Schneller eintragen',items:['Garmin-Daten importieren (Profil): Stress, Body Battery, Schlafphasen, HRV, Ruhepuls, Schritte und Trainings – fließen in die Muster-Auswertung','＋ öffnet direkt die Essens-Eingabe, lang drücken für Spracheingabe','Morgens zuerst Schlaf, dann Arbeit heute und Besonderheiten heute, dann Kortison','Alles, was heute noch offen ist, rutscht nach oben']},
   {v:'2026-12-03.1',title:'Ruhiger und schneller',items:['Morgens steht der Schlaf direkt unter dem Tagesverlauf – mit Vorschlag zum Übernehmen','Erledigte Felder gleiten erst nach unten, wenn du fertig bist – nichts springt mehr','Einschlafen nach Mitternacht setzt das Datum automatisch auf den nächsten Tag','Tagesverlauf ohne Legende','Wasser-Tracker entfernt, Tagesziele neu gestaltet']},
   {v:'2026-12-01.2',title:'Bereit für Testnutzer',items:['Einstieg für neue Nutzer mit eigenem Profil (Beschwerden, Gluten, Medikament, Flug-/Schichtarbeit)','App startet auch ohne Internet','Automatische Sicherung der letzten 7 Tage auf dem Gerät','„Problem melden“ und „Feedback senden“ im Profil','Datenschutz & Hinweise im Profil']},
   {v:'2026-12-01.1',title:'Muster-Erkennung',items:['Tagesabschluss mit Blähbauch, Schmerz und Dringlichkeit','Herkunft und Glutenrisiko pro Mahlzeit','Muster-Auswertung mit Zeitversatz in Insights']},
@@ -11571,6 +11578,299 @@ function ghScrollToGoals(smooth){
 
 // ── ＋ öffnet direkt die Essens-Eingabe (lang drücken: Spracheingabe) ──
 oiOpenRadial=function(){ oiToggleQuickAdd(false); _rd.open=false; openFoodSheet(); oiHaptic(8); };
+
+
+// ═════════════ GARMIN-SCHNITTSTELLE: Export-Import (ZIP/JSON/CSV) + Auswertung ═════════════
+// Garmin bietet privaten Web-Apps keine Live-API. Daher zwei Wege, beide ohne Server:
+//  1) täglich: Kurzbefehl über Apple Health (siehe #health=)
+//  2) Verlauf: Garmin-Datenexport (ZIP) oder CSV aus Garmin Connect einlesen – inkl. Stress & Body Battery
+const GM_FIELDS=[
+  {k:'stress',label:'Stress Ø',unit:'',ic:'waves'},
+  {k:'bbHi',label:'Body Battery max',unit:'',ic:'bolt'},
+  {k:'steps',label:'Schritte',unit:'',ic:'steps'},
+  {k:'rhr',label:'Ruhepuls',unit:' bpm',ic:'heart'},
+  {k:'hrv',label:'HRV',unit:' ms',ic:'pulse'},
+  {k:'sleepScore',label:'Schlafscore',unit:'',ic:'moon'},
+  {k:'deepMin',label:'Tiefschlaf',unit:' min',ic:'moon'},
+];
+function gmNum(v){ if(v==null||v==='') return null; if(typeof v==='number') return isFinite(v)?v:null; let t=String(v).replace(/[’'\s]/g,''); if(/^\d{1,3}([.,]\d{3})+$/.test(t)) t=t.replace(/[.,]/g,''); t=t.replace(',','.'); const n=parseFloat(t); return isFinite(n)?n:null; }
+function gmDateKey(v){
+  if(v==null) return null;
+  if(typeof v==='number'){ const d=new Date(v); return isNaN(d)?null:d.toISOString().slice(0,10); }
+  const s=String(v).trim();
+  let m=s.match(/^(\d{4})-(\d{2})-(\d{2})/); if(m) return `${m[1]}-${m[2]}-${m[3]}`;
+  m=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{2,4})/); if(m) return `${m[3].length===2?'20'+m[3]:m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;
+  m=s.match(/^(\d{4})\/(\d{1,2})\/(\d{1,2})/); if(m) return `${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;
+  m=s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/); if(m) return `${m[3]}-${m[1].padStart(2,'0')}-${m[2].padStart(2,'0')}`;   // US-Format der englischen Garmin-Seite
+  return null;
+}
+const gmHM=d=>{ const p=swissPartsForInstant(d); return `${String(p.hour).padStart(2,'0')}:${String(p.minute).padStart(2,'0')}`; };
+const gmSwissKey=d=>new Intl.DateTimeFormat('en-CA',{timeZone:APP_TIMEZONE,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+function gmInstant(v){ if(v==null||v==='') return null; if(typeof v==='number') return new Date(v); const s=String(v).trim().replace(' ','T'); const d=new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(s)?s:s+'Z'); return isNaN(d)?null:d; }
+// Schlüssel suchen, egal wie tief/geschrieben (Garmin ändert Feldnamen gelegentlich)
+function gmPick(o,res){ for(const k of Object.keys(o||{})){ if(res.some(r=>r.test(k))){ const v=o[k]; if(v!=null&&typeof v!=='object') return v; } } return null; }
+
+// ── ZIP lesen (nur zentrale Verzeichnisdaten + gewünschte Einträge, ohne Bibliothek) ──
+async function gmZipEntries(file){
+  const tail=new DataView(await file.slice(Math.max(0,file.size-66000)).arrayBuffer());
+  let eocd=-1; for(let i=tail.byteLength-22;i>=0;i--){ if(tail.getUint32(i,true)===0x06054b50){ eocd=i; break; } }
+  if(eocd<0) throw new Error('Keine gültige ZIP-Datei');
+  let cdSize=tail.getUint32(eocd+12,true), cdOff=tail.getUint32(eocd+16,true), count=tail.getUint16(eocd+10,true);
+  if(cdOff===0xffffffff||count===0xffff){   // ZIP64
+    const loc=eocd-20; if(loc>=0&&tail.getUint32(loc,true)===0x07064b50){ const z64=Number(tail.getBigUint64(loc+8,true)); const zv=new DataView(await file.slice(z64,z64+56).arrayBuffer()); count=Number(zv.getBigUint64(32,true)); cdSize=Number(zv.getBigUint64(40,true)); cdOff=Number(zv.getBigUint64(48,true)); }
+  }
+  const cd=new DataView(await file.slice(cdOff,cdOff+cdSize).arrayBuffer()); const dec=new TextDecoder();
+  const out=[]; let p=0;
+  for(let n=0;n<count&&p+46<=cd.byteLength;n++){
+    if(cd.getUint32(p,true)!==0x02014b50) break;
+    const method=cd.getUint16(p+10,true); let csize=cd.getUint32(p+20,true), usize=cd.getUint32(p+24,true);
+    const nl=cd.getUint16(p+28,true), el=cd.getUint16(p+30,true), cl=cd.getUint16(p+32,true); let off=cd.getUint32(p+42,true);
+    const name=dec.decode(new Uint8Array(cd.buffer,p+46,nl));
+    if(csize===0xffffffff||usize===0xffffffff||off===0xffffffff){ let q=p+46+nl; const end=q+el; while(q+4<=end){ const id=cd.getUint16(q,true), sz=cd.getUint16(q+2,true); if(id===1){ let r=q+4; if(usize===0xffffffff){ usize=Number(cd.getBigUint64(r,true)); r+=8; } if(csize===0xffffffff){ csize=Number(cd.getBigUint64(r,true)); r+=8; } if(off===0xffffffff){ off=Number(cd.getBigUint64(r,true)); } } q+=4+sz; } }
+    out.push({name,method,csize,usize,off});
+    p+=46+nl+el+cl;
+  }
+  return out;
+}
+async function gmZipText(file,e){
+  const lh=new DataView(await file.slice(e.off,e.off+30).arrayBuffer());
+  const start=e.off+30+lh.getUint16(26,true)+lh.getUint16(28,true);
+  const blob=file.slice(start,start+e.csize);
+  if(e.method===0) return await blob.text();
+  if(e.method!==8) throw new Error('Komprimierung nicht unterstützt');
+  if(typeof DecompressionStream==='undefined') throw new Error('NO_DECOMP');
+  return await new Response(blob.stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+}
+
+// ── Parser ──
+function gmEmpty(){ return {days:{},acts:[],files:0}; }
+function gmDay(acc,k){ return acc.days[k]=acc.days[k]||{}; }
+function gmSet(acc,k,f,v){ if(k&&v!=null&&isFinite(v)) gmDay(acc,k)[f]=v; }
+function gmWalk(x,fn,depth){ if(depth>8||x==null) return; if(Array.isArray(x)){ x.forEach(y=>gmWalk(y,fn,depth+1)); return; } if(typeof x==='object'){ fn(x); Object.values(x).forEach(v=>{ if(v&&typeof v==='object') gmWalk(v,fn,depth+1); }); } }
+function gmParseJSON(name,text,acc){
+  let data; try{ data=JSON.parse(text); }catch(e){ return; }
+  acc.files++;
+  const lname=name.toLowerCase();
+  gmWalk(data,o=>{
+    // Aktivitäten (summarizedActivities, einzelne Aktivitäten)
+    if(o.activityType!=null&&(o.startTimeLocal!=null||o.startTimeGmt!=null||o.beginTimestamp!=null)&&(o.duration!=null||o.elapsedDuration!=null)){
+      const type=typeof o.activityType==='object'?(o.activityType.typeKey||o.activityType.key||''):o.activityType;
+      let dur=gmNum(o.duration!=null?o.duration:o.elapsedDuration); if(dur>20000) dur=dur/1000;   // Export: ms, API: s
+      let start=null, local=false;
+      if(o.startTimeLocal!=null){ if(typeof o.startTimeLocal==='number'){ start=new Date(o.startTimeLocal); local=true; } else { const d=new Date(String(o.startTimeLocal).replace(' ','T')+'Z'); if(!isNaN(d)){ start=d; local=true; } } }
+      if(!start) start=gmInstant(o.startTimeGmt!=null?o.startTimeGmt:o.beginTimestamp);
+      if(start&&dur>0){
+        const key=local?start.toISOString().slice(0,10):gmSwissKey(start);
+        const time=local?start.toISOString().slice(11,16):gmHM(start);
+        acc.acts.push({date:key,time,type:String(type||o.name||'Training'),name:o.name||'',min:Math.round(dur/60),kcal:gmNum(o.calories)});
+      }
+      return;
+    }
+    // Schlaf
+    if(o.sleepStartTimestampGMT!=null||o.sleepStartTimestampLocal!=null||(o.deepSleepSeconds!=null&&o.calendarDate)){
+      const k=gmDateKey(o.calendarDate)||null;
+      const s=gmInstant(o.sleepStartTimestampGMT), e=gmInstant(o.sleepEndTimestampGMT);
+      const day=gmDateKey(o.calendarDate)||(e?gmSwissKey(e):null); if(!day) return;
+      const g=gmDay(acc,day);
+      const sec=f=>{ const v=gmNum(o[f]); return v!=null?Math.round(v/60):null; };
+      if(s&&e&&e>s){ g.sleepStart=gmHM(s); g.sleepEnd=gmHM(e); g.sleepStartKey=gmSwissKey(s); }
+      ['deep','light','rem','awake'].forEach(t=>{ const v=sec(t+'SleepSeconds'); if(v!=null) g[t+'Min']=v; });
+      const sc=o.sleepScores&&typeof o.sleepScores==='object'?(gmNum(o.sleepScores.overallScore)??gmNum((o.sleepScores.overall||{}).value)):null;
+      const sc2=sc??gmNum(o.overallSleepScore)??gmNum(o.sleepScore);
+      if(sc2!=null) g.sleepScore=sc2;
+      return;
+    }
+    // Tageszusammenfassungen (UDS) und ähnliche Tagesobjekte
+    const dk=gmDateKey(o.calendarDate||o.summaryDate||o.date||o.calendarDateString);
+    if(!dk) return;
+    const g=gmDay(acc,dk);
+    const steps=gmNum(o.totalSteps); if(steps!=null) g.steps=steps;
+    const rhr=gmNum(o.restingHeartRate??o.currentDayRestingHeartRate); if(rhr!=null&&rhr>20) g.rhr=rhr;
+    const ak=gmNum(o.activeKilocalories); if(ak!=null) g.kcalActive=ak;
+    let st=gmNum(o.averageStressLevel), sm=gmNum(o.maxStressLevel);
+    if(o.allDayStress&&Array.isArray(o.allDayStress.aggregatorList)){ const t=o.allDayStress.aggregatorList.find(a=>/total/i.test(a.type||''))||o.allDayStress.aggregatorList[0]; if(t){ st=gmNum(t.averageStressLevel)??st; sm=gmNum(t.maxStressLevel)??sm; } }
+    if(st!=null&&st>=0) g.stress=st; if(sm!=null&&sm>=0) g.stressMax=sm;
+    let hi=gmNum(o.bodyBatteryHighestValue), lo=gmNum(o.bodyBatteryLowestValue);
+    const bbl=(o.bodyBattery&&o.bodyBattery.bodyBatteryStatList)||o.bodyBatteryStatList;
+    if(Array.isArray(bbl)) bbl.forEach(b=>{ const t=String(b.bodyBatteryStatType||b.type||'').toUpperCase(), v=gmNum(b.statsValue??b.value); if(/HIGHEST/.test(t)) hi=v; if(/LOWEST/.test(t)) lo=v; if(/WAKE/.test(t)&&g.bbWake==null) g.bbWake=v; });
+    if(hi!=null) g.bbHi=hi; if(lo!=null) g.bbLo=lo;
+    const ch=gmNum(o.bodyBatteryChargedValue??(o.bodyBattery||{}).chargedValue), dr=gmNum(o.bodyBatteryDrainedValue??(o.bodyBattery||{}).drainedValue);
+    if(ch!=null) g.bbCharged=ch; if(dr!=null) g.bbDrained=dr;
+    const hrv=gmNum(o.lastNightAvg??o.hrvLastNightAvg);
+    if(hrv!=null&&hrv>5) g.hrv=hrv;
+    if(/hrv/.test(lname)&&g.hrv==null){ const h=gmNum(gmPick(o,[/lastnight.*avg/i,/^hrv/i,/weeklyavg/i])); if(h!=null&&h>5) g.hrv=h; }
+    if(Array.isArray(o.metrics)) o.metrics.forEach(m=>{ if(/hrv/i.test(m.type||m.metricType||'')){ const v=gmNum(m.value); if(v>5) g.hrv=v; } });
+    if(!Object.keys(g).length) delete acc.days[dk];
+  },0);
+}
+function gmSplitCSV(text){
+  const first=text.split(/\r?\n/)[0]||''; const sep=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?';':(first.includes('\t')?'\t':',');
+  const rows=[]; let row=[], cur='', q=false;
+  for(let i=0;i<text.length;i++){ const c=text[i];
+    if(q){ if(c==='"'){ if(text[i+1]==='"'){ cur+='"'; i++; } else q=false; } else cur+=c; }
+    else if(c==='"') q=true; else if(c===sep){ row.push(cur); cur=''; } else if(c==='\n'||c==='\r'){ if(c==='\r'&&text[i+1]==='\n') i++; row.push(cur); rows.push(row); row=[]; cur=''; } else cur+=c; }
+  if(cur!==''||row.length){ row.push(cur); rows.push(row); }
+  return rows.filter(r=>r.some(x=>x.trim()!==''));
+}
+function gmDurMin(v){ const s=String(v||'').trim(); let m=s.match(/^(\d+):(\d{2}):(\d{2})/); if(m) return (+m[1])*60+(+m[2])+(+m[3])/60; m=s.match(/^(\d+):(\d{2})$/); if(m) return (+m[1])+(+m[2])/60; m=s.match(/(\d+)\s*h\s*(\d+)?/i); if(m) return (+m[1])*60+(+(m[2]||0)); const n=gmNum(s); return n; }
+function gmParseCSV(name,text,acc){
+  const rows=gmSplitCSV(text.replace(/^﻿/,'')); if(rows.length<2) return;
+  const H=rows[0].map(h=>h.trim().toLowerCase());
+  const col=res=>H.findIndex(h=>res.some(r=>r.test(h)));
+  const cDate=col([/^datum$/,/^date$/,/^tag$/,/^day$/,/datum/,/date/]);
+  if(cDate<0) return;
+  acc.files++;
+  const cType=col([/aktivitätstyp/,/activity type/]);
+  if(cType>=0){   // Aktivitätenliste aus Garmin Connect
+    const cTime=col([/^zeit$/,/^time$/,/dauer/,/duration/]), cK=col([/kalorien/,/calories/]), cT=col([/titel/,/title/]);
+    rows.slice(1).forEach(r=>{
+      const raw=String(r[cDate]||'').trim(), k=gmDateKey(raw); if(!k) return;
+      const tm=raw.match(/(\d{1,2}):(\d{2})/); const min=cTime>=0?gmDurMin(r[cTime]):null; if(!(min>0)) return;
+      acc.acts.push({date:k,time:tm?`${tm[1].padStart(2,'0')}:${tm[2]}`:'12:00',type:r[cType]||'Training',name:cT>=0?r[cT]:'',min:Math.round(min),kcal:cK>=0?gmNum(r[cK]):null});
+    });
+    return;
+  }
+  const map=[
+    ['steps',[/schritte/,/steps/]],['rhr',[/ruhe.*(hf|herz|puls)/,/resting/]],['stress',[/stress/]],
+    ['bbHi',[/body battery.*(höchst|max|high|hoch)/,/^body battery$/]],['bbLo',[/body battery.*(niedrig|min|low|tief)/]],
+    ['sleepScore',[/schlafwert/,/schlafscore/,/sleep score/,/^score$/]],['hrv',[/hrv/]],['kcalActive',[/aktive kalorien/,/active calories/]]];
+  const cols=map.map(([f,res])=>[f,col(res)]).filter(([,i])=>i>=0&&i!==cDate);
+  rows.slice(1).forEach(r=>{ const k=gmDateKey(r[cDate]); if(!k) return; cols.forEach(([f,i])=>{ let v=gmNum(String(r[i]||'').replace(/[^\d.,'’-]/g,'')); if(v!=null) gmSet(acc,k,f,v); }); });
+}
+async function gmReadFiles(files,onProgress){
+  const acc=gmEmpty();
+  for(const f of files){
+    const n=f.name.toLowerCase();
+    if(n.endsWith('.zip')){
+      const entries=(await gmZipEntries(f)).filter(e=>/\.(json|csv)$/i.test(e.name)&&!/__macosx/i.test(e.name)&&/(uds|sleep|summarizedactivit|hrv|healthstatus|wellness|aggregator|stress|bodybattery|fitness)/i.test(e.name));
+      let i=0; for(const e of entries){ i++; onProgress&&onProgress(`Lese ${i}/${entries.length} …`); if(e.usize>80e6) continue; const t=await gmZipText(f,e); if(/\.csv$/i.test(e.name)) gmParseCSV(e.name,t,acc); else gmParseJSON(e.name,t,acc); }
+    } else if(n.endsWith('.json')) gmParseJSON(f.name,await f.text(),acc);
+    else if(n.endsWith('.csv')||n.endsWith('.txt')) gmParseCSV(f.name,await f.text(),acc);
+  }
+  return acc;
+}
+
+// ── Übernehmen: Garmin-Werte separat speichern, Standardfelder nur füllen, wenn leer ──
+function gmApply(acc){
+  const res={days:0,sleep:0,acts:0,from:null,to:null,metrics:new Set()};
+  const keys=Object.keys(acc.days).sort();
+  keys.forEach(k=>{
+    const g=acc.days[k]; if(!g||!Object.keys(g).length) return;
+    const dd=pmDD(k,true);
+    dd.garmin=Object.assign(dd.garmin||{},g,{at:Date.now()});
+    Object.keys(g).forEach(f=>{ if(GM_FIELDS.some(x=>x.k===f)) res.metrics.add(f); });
+    if(g.steps!=null&&(dd.schritte==null||dd.schritte==='')) dd.schritte=Math.round(g.steps);
+    if(g.rhr!=null&&(dd.ruhepuls==null||dd.ruhepuls==='')) dd.ruhepuls=Math.round(g.rhr);
+    if(g.kcalActive!=null&&(dd.kalorienVerbrannt==null||dd.kalorienVerbrannt==='')) dd.kalorienVerbrannt=Math.round(g.kcalActive);
+    if(g.hrv!=null&&(dd.hrv==null||dd.hrv==='')) dd.hrv=Math.round(g.hrv);
+    // Schlaf: nur anlegen, wenn für diese Nacht noch nichts erfasst ist (manuelle Einträge haben Vorrang)
+    if(g.sleepStart&&g.sleepEnd){
+      const prev=addDaysToDateKey(k,-1);
+      const has=[prev,k].some(x=>((db.dayData[x]||{}).sleepSessions||[]).some(s=>{ if(!s||!s.end||s.type==='Nickerchen') return false; const end=s.endDate||(x===prev&&s.start>s.end?k:(s.date||x)); return end===k; }));
+      if(!has){
+        dd.sleepSessions=dd.sleepSessions||[];
+        dd.sleepSessions.push({type:'Schlaf',date:g.sleepStartKey||(g.sleepStart>g.sleepEnd?prev:k),start:g.sleepStart,endDate:k,end:g.sleepEnd,source:'garmin'});
+        try{ dd.schlafStunden=computeTotalSleepHours(dd.sleepSessions); }catch(e){}
+        res.sleep++;
+      }
+    }
+    res.days++; res.from=res.from||k; res.to=k;
+  });
+  acc.acts.forEach(a=>{
+    const dd=pmDD(a.date,true); dd.aktivitaet=dd.aktivitaet||{items:[],text:''}; dd.aktivitaet.items=dd.aktivitaet.items||[];
+    const act=oiMapActivity(String(a.type).replace(/_/g,' ')), perMin=a.kcal>0?a.kcal/a.min:null;
+    const intensity=perMin==null?'mittel':perMin<5?'leicht':perMin<9?'mittel':'intensiv';
+    const dup=dd.aktivitaet.items.find(it=>it.source==='garmin'&&it.time===a.time&&(it.act===act||Math.abs((it.min||0)-a.min)<=2));
+    if(dup){ dup.min=a.min; dup.intensity=intensity; if(a.kcal>0) dup.kcal=Math.round(a.kcal); return; }
+    dd.aktivitaet.items.push({act,min:a.min,intensity,time:a.time,source:'garmin',...(a.kcal>0?{kcal:Math.round(a.kcal)}:{})});
+    dd.aktivitaet.items.sort((x,y)=>(x.time||'').localeCompare(y.time||''));
+    res.acts++; if(!res.from||a.date<res.from) res.from=a.date; if(!res.to||a.date>res.to) res.to=a.date;
+  });
+  db.profile=db.profile||{}; db.profile.garminImport={at:new Date().toISOString(),days:res.days,acts:res.acts,sleep:res.sleep,from:res.from,to:res.to,metrics:[...res.metrics]};
+  return res;
+}
+async function gmImportFiles(input){
+  const files=[...(input.files||[])]; input.value=''; if(!files.length) return;
+  const say=t=>{ const st=document.getElementById('gmStatus'); if(st) st.innerHTML=t; };
+  say('Lese Garmin-Daten …');
+  try{
+    try{ await ghSnapshot(true); }catch(e){}
+    const acc=await gmReadFiles(files,t=>say(escHtml(t)));
+    if(!Object.keys(acc.days).length&&!acc.acts.length){ say('<span class="gm-warn">In dieser Datei habe ich keine Garmin-Tageswerte gefunden. Nimm die ZIP-Datei aus „Daten exportieren“ oder eine CSV aus Garmin Connect.</span>'); return; }
+    const r=gmApply(acc); save(); gmRenderCard();
+    try{ renderHealthStats(); renderSleep(); renderTimeline(); renderAktivitaetList(); }catch(e){}
+    _pmCache=null;
+    const names=[...r.metrics].map(f=>(GM_FIELDS.find(x=>x.k===f)||{}).label).filter(Boolean);
+    say(`✅ ${r.days} Tage${r.from?` (${pmDateLabel(r.from)}${r.from.slice(0,4)} – ${pmDateLabel(r.to)}${r.to.slice(0,4)})`:''} übernommen${names.length?': '+names.join(', '):''}${r.sleep?` · ${r.sleep} Nächte`:''}${r.acts?` · ${r.acts} Trainings`:''}. Vorher wurde automatisch gesichert.`);
+    toast(`✅ Garmin: ${r.days} Tage übernommen`);
+  }catch(e){
+    console.warn(e);
+    say(e.message==='NO_DECOMP'?'<span class="gm-warn">Dieses iOS kann ZIP-Dateien nicht direkt öffnen. Tippe die ZIP in der Dateien-App an, um sie zu entpacken, und wähle dann die Dateien aus dem Ordner DI_CONNECT.</span>':'<span class="gm-warn">Import fehlgeschlagen: '+escHtml(e.message||String(e))+'</span>');
+  }
+}
+
+// ── Persönliche Schwellen (aus deinem eigenen Verlauf) ──
+let _gmStatsSig=null,_gmStats=null;
+function gmStats(){
+  const sig=db._savedAt||0; if(_gmStats&&_gmStatsSig===sig) return _gmStats;
+  const vals={}; Object.values(db.dayData||{}).forEach(d=>{ const g=d&&d.garmin; if(!g) return; ['stress','bbHi','rhr','hrv','deepMin','sleepScore','steps'].forEach(f=>{ if(g[f]!=null) (vals[f]=vals[f]||[]).push(+g[f]); }); });
+  const q=(a,p)=>{ a=a.slice().sort((x,y)=>x-y); const i=(a.length-1)*p, lo=Math.floor(i), hi=Math.ceil(i); return a[lo]+(a[hi]-a[lo])*(i-lo); };
+  const s={}; Object.entries(vals).forEach(([f,a])=>{ if(a.length>=14) s[f]={n:a.length,p25:q(a,.25),p50:q(a,.5),p75:q(a,.75)}; });
+  _gmStatsSig=sig; _gmStats=s; return s;
+}
+(function(){
+  const _px=pmExposures; pmExposures=function(k){
+    const out=_px.apply(this,arguments); const g=(pmDD(k).garmin)||null; if(!g) return out;
+    const s=gmStats(), r=x=>Math.round(x);
+    const add=(key,cond,label)=>{ out[key]={v:cond?1:0,label,kind:'body'}; };
+    if(s.stress&&g.stress!=null) add('h:stress',g.stress>=s.stress.p75,`Hoher Garmin-Stress (Ø ab ${r(s.stress.p75)})`);
+    if(s.bbHi&&g.bbHi!=null) add('h:bb',g.bbHi<=s.bbHi.p25,`Wenig Body Battery (max. bis ${r(s.bbHi.p25)})`);
+    if(s.rhr&&g.rhr!=null) add('h:rhr',g.rhr>=s.rhr.p50+4,`Erhöhter Ruhepuls (ab ${r(s.rhr.p50+4)})`);
+    if(s.hrv&&g.hrv!=null) add('h:hrv',g.hrv<=s.hrv.p25,`Niedrige HRV (bis ${r(s.hrv.p25)} ms)`);
+    if(s.deepMin&&g.deepMin!=null) add('h:deep',g.deepMin<=s.deepMin.p25,`Wenig Tiefschlaf (bis ${r(s.deepMin.p25)} min)`);
+    if(s.sleepScore&&g.sleepScore!=null) add('h:sscore',g.sleepScore<60,'Garmin-Schlafscore unter 60');
+    if(g.steps!=null) add('h:steps',g.steps<5000,"Unter 5'000 Schritte");
+    return out;
+  };
+})();
+
+// ── Anzeige: Garmin-Werte auf „Heute“ und Karte im Profil ──
+function gmTodayHTML(){
+  const g=((db.dayData||{})[viewKey()]||{}).garmin; if(!g) return '';
+  const it=[]; if(g.stress!=null) it.push(['waves',r0(g.stress),'Stress Ø']); if(g.bbHi!=null) it.push(['bolt',`${r0(g.bbLo??'–')}–${r0(g.bbHi)}`,'Body Battery']);
+  if(g.sleepScore!=null) it.push(['moon',r0(g.sleepScore),'Schlafscore']); if(g.deepMin!=null) it.push(['moon',r0(g.deepMin)+' min','Tiefschlaf']);
+  if(!it.length) return '';
+  return it.map(([ic,v,l])=>`<div class="health-stat gm-stat"><div class="hs-icon">${oiIcon(ic)}</div><div class="hs-val">${escHtml(String(v))}</div><div class="hs-label">${l}</div></div>`).join('');
+  function r0(x){ return typeof x==='number'?Math.round(x):x; }
+}
+(function(){
+  const _r=renderHealthStats; renderHealthStats=function(){ const res=_r.apply(this,arguments); try{ const grid=document.getElementById('healthStatsGrid'); if(grid){ grid.querySelectorAll('.gm-stat').forEach(e=>e.remove()); grid.insertAdjacentHTML('beforeend',gmTodayHTML()); } }catch(e){} return res; };
+})();
+function gmRenderCard(){
+  const c=document.getElementById('gmCard'); if(!c) return;
+  const gi=(db.profile||{}).garminImport, nDays=Object.values(db.dayData||{}).filter(d=>d&&d.garmin).length;
+  const last=gi?`Zuletzt importiert am ${new Date(gi.at).toLocaleDateString('de-CH')}: ${gi.days} Tage${gi.from?` (${pmDateLabel(gi.from)}${gi.from.slice(0,4)} – ${pmDateLabel(gi.to)}${gi.to.slice(0,4)})`:''}. Insgesamt ${nDays} Tage mit Garmin-Werten.`:'Noch keine Garmin-Daten importiert.';
+  c.innerHTML=`<div class="card-title">${oiIcon('pulse')} Garmin-Daten</div>
+    <p class="oi-small" style="margin-top:0">Hol deinen Garmin-Verlauf in die App – mit <b>Stress, Body Battery, Schlafphasen, Schlafscore, HRV, Ruhepuls, Schritten und Trainings</b>. Die Muster-Auswertung prüft diese Werte dann gegen deine Beschwerden. Alles bleibt auf diesem Gerät.</p>
+    <label class="gm-btn"><input type="file" accept=".zip,.json,.csv,application/zip,application/json,text/csv" multiple onchange="gmImportFiles(this)" hidden>${oiIcon('share')} Garmin-Datei wählen</label>
+    <div class="gm-status" id="gmStatus">${escHtml(last)}</div>
+    <details class="gm-how"><summary>So bekommst du die Datei</summary>
+      <ol class="oi-steps">
+        <li><b>Ganzer Verlauf (empfohlen):</b> Im Browser bei garmin.com anmelden → Konto → <b>Datenverwaltung → Daten exportieren</b> → „Export anfordern“. Garmin schickt dir per Mail einen Link zur ZIP-Datei (kann einige Stunden bis Tage dauern). Die ZIP-Datei hier auswählen – du musst sie nicht entpacken.</li>
+        <li><b>Schnell für einzelne Werte:</b> connect.garmin.com → Berichte (z. B. Stress, Body Battery, Schlaf, Schritte) oder die Aktivitätenliste → <b>CSV exportieren</b>. Mehrere CSV-Dateien kannst du auf einmal wählen.</li>
+        <li><b>Täglich ohne Tippen:</b> Schritte, Schlaf, Ruhepuls, HRV und Trainings kommen weiter per Kurzbefehl über Apple Health (Anleitung weiter unten). Stress und Body Battery gibt Garmin nicht an Apple Health weiter – die kommen nur über den Export.</li>
+      </ol>
+      <p class="oi-small">Was du selbst eingetragen hast, wird nie überschrieben. Schlaf wird nur ergänzt, wenn für die Nacht noch nichts erfasst ist. Ein erneuter Import derselben Datei legt nichts doppelt an. Vor jedem Import sichert die App den aktuellen Stand.</p>
+    </details>`;
+}
+function gmInitCard(){
+  if(document.getElementById('gmCard')) return gmRenderCard();
+  const anchor=document.getElementById('oiGarminSetup')||[...document.querySelectorAll('#screen-profil .card')].find(c=>/Health-Daten automatisch/.test(c.textContent));
+  const c=document.createElement('div'); c.className='card'; c.id='gmCard';
+  if(anchor) anchor.before(c); else { const p=document.getElementById('screen-profil'); if(!p) return; p.appendChild(c); }
+  gmRenderCard();
+}
+window.addEventListener('load',()=>setTimeout(()=>{ try{ gmInitCard(); renderHealthStats(); }catch(e){ console.warn(e); } },400));
 
 // ── EXPORT ────────────────────────────────────────────────────────────
 function exportData(){
