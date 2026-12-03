@@ -1815,6 +1815,36 @@ body.gh-no-gluten .pm-medit .pm-mrow:nth-child(2){display:none}
 .gs-steps span{flex:1}
 .gs-steps-btn{border:1px solid rgba(0,0,0,.12);background:transparent;border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;cursor:pointer;color:inherit}
 .gh-row-switch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font-size:14px}
+
+/* Inhalts- & Zusatzstoffe */
+.ix-cov{font-size:12.5px;color:var(--oi-muted,#666);margin:4px 0 10px}
+.ix-row{display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;padding:9px 0;border-top:1px solid rgba(0,0,0,.06)}
+.ix-row b{font-size:14px;font-weight:600;display:block}
+.ix-row small{font-size:11.5px;color:var(--oi-muted,#777);display:block;line-height:1.35}
+.ix-row .ix-res{font-size:12.5px;text-align:right;white-space:nowrap}
+.ix-row.bad .ix-res{color:#b4471f;font-weight:600}
+.ix-row.good .ix-res{color:#2f7a4c;font-weight:600}
+.ix-row.muted b{font-weight:500;opacity:.75}
+.ix-row .pm-act,.ix-row .ix-test{grid-column:1/-1;justify-self:start}
+.ix-test{font-size:12px;color:var(--oi-muted,#777)}
+.ix-dose{margin-top:12px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.03)}
+.ix-dose-h{font-size:12.5px;font-weight:600;margin-bottom:6px}
+.ix-dose-r{display:grid;grid-template-columns:118px 1fr 34px 34px;gap:8px;align-items:center;font-size:12.5px;padding:3px 0}
+.ix-dose-r small{color:var(--oi-muted,#777)}
+.ix-bar{height:8px;border-radius:4px;background:rgba(0,0,0,.07);overflow:hidden}
+.ix-bar i{display:block;height:100%;background:var(--oi-forest,#2d5a4a);border-radius:4px}
+.ix-scan{margin-top:10px;padding:10px;border-radius:12px;background:rgba(0,0,0,.035)}
+.ix-scan-h{font-size:12px;font-weight:600;margin-bottom:6px}
+.ix-chip{display:inline-block;font-size:12px;padding:4px 9px;border-radius:999px;background:#fff;border:1px solid rgba(0,0,0,.1);margin:0 5px 5px 0}
+.ix-chip.warn{background:#fdebe3;border-color:#e8a58a;color:#9a3a16;font-weight:600}
+.ix-none{font-size:12px;color:var(--oi-muted,#777)}
+.ix-warn{display:flex;gap:6px;align-items:center;margin-top:6px;font-size:12.5px;font-weight:600;color:#9a3a16}
+.ix-warn .ico{width:16px;height:16px}
+
+.ix-more{font-size:12.5px;line-height:1.5;color:var(--oi-muted,#666);padding:8px 0;border-top:1px solid rgba(0,0,0,.06)}
+.ix-more b{color:inherit;font-weight:600}
+.ix-empty{font-size:13px;padding:8px 0;color:var(--oi-muted,#666)}
+@media (max-width:360px){.ix-dose-r{grid-template-columns:96px 1fr 30px 30px}}
 </style>
 <script>(function(){function log(m,s,l){try{var a=JSON.parse(localStorage.getItem('gh_errlog')||'[]');a.push({t:new Date().toISOString().slice(0,16).replace('T',' '),v:(window.APP_VERSION_EARLY||''),m:String(m||'').slice(0,240),s:String(s||'').split('/').pop().split('?')[0],l:l||0});localStorage.setItem('gh_errlog',JSON.stringify(a.slice(-30)))}catch(e){}}window.addEventListener('error',function(e){if(e&&e.message)log(e.message,e.filename,e.lineno)});window.addEventListener('unhandledrejection',function(e){var r=e&&e.reason;log('Promise: '+(r&&(r.message||r))||'unbekannt','',0)})})();</script>
 </head>
@@ -5929,14 +5959,18 @@ async function lookupBarcode(code){
     }
 
     window._lastBarcodeProduct={name,ingredients,kcal,protein,kh,fett,ballast:nutr['fiber_100g'],code,brand:(p.brands||'').split(',')[0].trim()||null,serving:p.serving_quantity?Number(p.serving_quantity):null};
+    let ixInfo=null; try{ ixInfo=ixFromOff(p); db.ixOff=db.ixOff||{}; db.ixOff[code]=ixInfo; }catch(e){}
     if(!db.stats) db.stats={scans:0};
     db.stats.scans=(db.stats.scans||0)+1;
     save();
 
-    const glevel=glutenFlag?'high':'low';
-    const glabel=glutenFlag?'⚠️ Nicht glutenfrei':'✅ Glutenfrei';
-    const flevel=fodmapHit?'mid':'low';
-    const flabel=fodmapHit?'⚠ Mögliche FODMAP-Trigger':'✅ Low FODMAP';
+    const glTrace=!!(ixInfo&&ixInfo.t.includes('glutenspur'));
+    const glevel=glutenFlag?'high':glTrace?'mid':(ingredients?'low':'mid');
+    const glabel=glutenFlag?'⚠️ Nicht glutenfrei':glTrace?'⚠ Kann Spuren von Gluten enthalten':(ingredients?'✅ Glutenfrei laut Zutaten':'Gluten: keine Zutatenliste');
+    const fodIx=ixInfo?ixInfo.t.filter(t=>['fruktan','gos','laktose','fruktose','polyol'].includes(t)):[];
+    const fodAny=fodmapHit||fodIx.length>0;
+    const flevel=fodAny?'mid':(ingredients?'low':'mid');
+    const flabel=fodAny?'⚠ Mögliche FODMAP-Trigger'+(fodIx.length?' ('+fodIx.map(t=>IX_CLASSES[t].label).join(', ')+')':''):(ingredients?'✅ Low FODMAP':'FODMAP: keine Zutatenliste');
     const zlevel=zucker==null?'mid':(zuckerfrei?'low':'high');
     const zlabel=zucker==null?'Zucker: unbekannt':(zuckerfrei?'✅ Zuckerfrei':`Zucker: ${zucker} g/100g`);
 
@@ -5951,6 +5985,7 @@ async function lookupBarcode(code){
         </div>
         ${ingredients?`<div style="font-size:11.5px;color:var(--gray-dark);margin:10px 0 4px">${ingredients.slice(0,220)}${ingredients.length>220?'…':''}</div>`:'<div style="font-size:11.5px;color:var(--gray-dark);margin:10px 0 4px">Keine Zutatenliste hinterlegt.</div>'}
         ${kcal?`<div style="font-size:12px;color:var(--gray-dark);margin-top:4px">Pro 100 g: ${kcal} kcal · ${protein||0}g P · ${kh||0}g KH · ${fett||0}g F</div>`:''}
+        ${ixScanHTML(ixInfo)}
         <button class="btn-secondary" style="margin-top:10px" onclick="addBarcodeProductToMeal()">➕ Als Mahlzeit hinzufügen</button>
       </div>`;
   }catch(e){
@@ -11099,7 +11134,7 @@ function ghWaterOn(){ return false; }
 const GH_SCHEMA=2;
 const GH_FEEDBACK_EMAIL='';   // ← hier die E-Mail-Adresse für Feedback eintragen
 const GH_RELEASES=[
-  {v:'2026-12-03.2',title:'Schneller eintragen',items:['Schritte aus Apple Health: per Kurzbefehl, sichtbar in den Tageszielen','＋ öffnet direkt die Essens-Eingabe, lang drücken für Spracheingabe','Morgens zuerst Schlaf, dann Arbeit heute und Besonderheiten heute, dann Kortison','Alles, was heute noch offen ist, rutscht nach oben']},
+  {v:'2026-12-03.2',title:'Schneller eintragen',items:['Inhalts- & Zusatzstoffe: Emulgatoren, Süßstoffe, FODMAP-Gruppen, Stärke- und Fettmenge werden ausgewertet – mit Warnung beim Scannen','Schritte aus Apple Health: per Kurzbefehl, sichtbar in den Tageszielen','＋ öffnet direkt die Essens-Eingabe, lang drücken für Spracheingabe','Morgens zuerst Schlaf, dann Arbeit heute und Besonderheiten heute, dann Kortison','Alles, was heute noch offen ist, rutscht nach oben']},
   {v:'2026-12-03.1',title:'Ruhiger und schneller',items:['Morgens steht der Schlaf direkt unter dem Tagesverlauf – mit Vorschlag zum Übernehmen','Erledigte Felder gleiten erst nach unten, wenn du fertig bist – nichts springt mehr','Einschlafen nach Mitternacht setzt das Datum automatisch auf den nächsten Tag','Tagesverlauf ohne Legende','Wasser-Tracker entfernt, Tagesziele neu gestaltet']},
   {v:'2026-12-01.2',title:'Bereit für Testnutzer',items:['Einstieg für neue Nutzer mit eigenem Profil (Beschwerden, Gluten, Medikament, Flug-/Schichtarbeit)','App startet auch ohne Internet','Automatische Sicherung der letzten 7 Tage auf dem Gerät','„Problem melden“ und „Feedback senden“ im Profil','Datenschutz & Hinweise im Profil']},
   {v:'2026-12-01.1',title:'Muster-Erkennung',items:['Tagesabschluss mit Blähbauch, Schmerz und Dringlichkeit','Herkunft und Glutenrisiko pro Mahlzeit','Muster-Auswertung mit Zeitversatz in Insights']},
@@ -11629,6 +11664,267 @@ function ghStepsRowHTML(){
     const old=document.getElementById('oiGarminStatus'); if(old) old.remove();
     const cb=document.getElementById('ghStepsOn'); if(cb) cb.checked=ghStepsOn();
   },300));
+})();
+
+
+// ═════════════ INHALTS- & ZUSATZSTOFFE: erkennen, je Tag berechnen, auswerten ═════════════
+// Quellen: Barcode/Open Food Facts (E-Nummern, Zutaten, Spuren) · Lebensmittel-Bibliothek (Regeln) · KI-Schätzung (eigener Schlüssel)
+const IX_CLASSES={
+  emul:{label:'Emulgatoren',grp:'add',info:'z. B. E471, Lecithin, Polysorbate'},
+  carr:{label:'Carrageen & Cellulose-Verdicker',grp:'add',info:'E407, E466 (CMC), E460–E469'},
+  verd:{label:'Verdickungsmittel',grp:'add',info:'Guarkernmehl, Xanthan, Johannisbrotkernmehl, modifizierte Stärke'},
+  polyol:{label:'Zuckeraustauschstoffe & Polyole',grp:'fod',info:'Sorbit, Mannit, Xylit; natürlich in Pilzen, Steinobst, Blumenkohl, Avocado'},
+  suess:{label:'Süßstoffe',grp:'add',info:'Sucralose, Aspartam, Acesulfam, Stevia'},
+  upf:{label:'Stark verarbeitete Produkte',grp:'add',info:'NOVA-Gruppe 4 laut Open Food Facts'},
+  fruktan:{label:'Fruktane',grp:'fod',info:'Weizen, Roggen, Zwiebel, Knoblauch, Lauch, Inulin'},
+  gos:{label:'GOS (Hülsenfrüchte)',grp:'fod',info:'Linsen, Kichererbsen, Bohnen'},
+  laktose:{label:'Laktose',grp:'fod',info:'Milch, Joghurt, Quark, Sahne, Glace'},
+  fruktose:{label:'Fruktose-Überschuss',grp:'fod',info:'Apfel, Birne, Mango, Honig, Trockenobst, Fruktosesirup'},
+  frittiert:{label:'Frittiert / paniert',grp:'prep',info:'Chips, Pommes, Paniertes'},
+  scharf:{label:'Scharf gewürzt',grp:'prep',info:'Chili, Curry, Harissa'},
+  glutenspur:{label:'Kann Spuren von Gluten enthalten',grp:'gl',info:'laut Etikett oder Herkunft'},
+};
+const IX_E={emul:[322,432,433,434,435,436,442,470,471,472,473,474,475,476,477,479,481,482,483,491,492,493,494,495],carr:[407,460,461,462,463,464,465,466,468,469],verd:[400,401,402,403,404,405,406,410,412,413,414,415,416,417,418,425,1404,1410,1412,1413,1414,1420,1422,1440,1442,1450,1451,1452],polyol:[420,421,953,965,966,967,968],suess:[950,951,952,954,955,957,959,960,961,962,969]};
+const IX_KW=[
+  ['fruktan',/\b(weizen|dinkel|roggen|gerste|kamut|inulin|chicor|zichor|fructo-?oligo|fos\b|zwiebel|knoblauch|lauch|porree|schalotte)/],
+  ['gos',/\b(linsen|kichererbs|bohnen(?!kraut)|hummus|falafel|erbsenprotein|sojabohne)/],
+  ['laktose',/\b(milch(?!saeure|säure)|vollmilch|magermilch|milchpulver|molke|sahne|rahm|lactose|laktose|joghurt|quark|buttermilch)/],
+  ['fruktose',/\b(fruktose|fructose|glukose-fruktose|glucose-fructose|honig|agave|apfelsaft|birnensaft|apfelmark)/],
+  ['polyol',/\b(sorbit|mannit|xylit|maltit|isomalt|erythrit|lactit)/],
+  ['emul',/\b(emulgator|lecithin|mono- und diglyceride|polysorbat)/],
+  ['carr',/\b(carrag|carboxymethyl)/],
+  ['verd',/\b(guarkern|xanthan|johannisbrotkern|modifizierte st[äa]rke)/],
+  ['suess',/\b(sucralose|aspartam|acesulfam|saccharin|cyclamat|steviolglycosid)/],
+];
+// Regeln für Bibliothek & freie Namen
+const IX_NAME=[
+  ['fruktan',/(weizen|dinkel|roggen|gerste|ruchbrot|halbweiss|weissbrot|toast|brötchen|brotchen|semmel|weggli|zopf|gipfeli|croissant|brezel|bretzel|baguette|bagel|naan|pita|fladenbrot|wrap|tortilla-wrap|nudeln|pasta|spaghetti|penne|lasagne|ravioli|tortellini|spätzl|spatzl|gnocchi|couscous|bulgur|pizza|quiche|wähe|kuchen|keks|guetzli|muffin|donut|berliner|waffel|pancake|crêpe|crepe|zwieback|knäcke|knacke|paniert|schnitzel|cordon|zwiebel|knoblauch|lauch|porree|artischocke|chicor|wassermelone|nektarine|pfirsich|granatapfel|cashew|pistazie|hummus|müsli|muesli|granola|cornflakes)/,/(glutenfrei|\bgf\b|reis|mais(?!s)|linsennudel|kichererbsennudel|glasnudel|buchweizen|hirse|quinoa)/],
+  ['gos',/(linsen|kichererbs|kidney|weisse bohnen|weiße bohnen|schwarze bohnen|bohnen \(gekocht|hummus|falafel|erbsen \(gegart|sojamilch|sojadrink|edamame|cashew|pistazie)/],
+  ['laktose',/(milch(?!.*(laktosefrei|lactosefrei|hafer|mandel|soja|reis|kokos))|joghurt(?!.*(laktosefrei|soja|kokos|hafer))|quark|ricotta|frischkäse|frischkase|hüttenkäse|huttenkase|sahne|rahm|pudding|glace|eiscreme|milchreis|kefir(?!.*laktosefrei)|buttermilch|mascarpone|cappuccino|latte|milchschokolade|weisse schokolade|tiramisu|panna cotta|crème brûlée|milchkaffee|käsekuchen|kasekuchen)/],
+  ['fruktose',/(apfel|äpfel|birne|mango|honig|agave|wassermelone|kirsch|trauben|feige|getrocknet|rosinen|sultanin|datteln|dattel|apfelmus|apfelsaft|cranberries|spargel)/],
+  ['polyol',/(pilz|champignon|shiitake|austernpilz|blumenkohl|avocado|pfirsich|nektarine|aprikose|pflaume|zwetschge|kirsch|brombeer|wassermelone|zuckerfrei|kaugummi|guacamole)/],
+  ['frittiert',/(pommes|chips|frittiert|paniert|schnitzel|cordon|nuggets|kroketten|falafel|donut|berliner|tempura|fischstäbchen|fischstabchen|frühlingsrolle|bananenchips|nachos|rösti|rosti|bratkartoffel)/],
+  ['scharf',/(chili|scharf|curry|sriracha|harissa|jalape|tabasco|kimchi|wasabi|peperoncin|arrabbiata)/],
+];
+const IX_STARCH_CAT=/^(Getreide|Brot & Backwaren|Pflanzliche Proteine & Hülsenfrüchte)$/;
+const IX_STARCH_NAME=/(chips|cracker|salzstange|popcorn|reiswaffel|maiswaffel|kartoffel|pommes|rösti|gnocchi|nudel|pasta|reis|brot|brötchen|pizza|wrap|tortilla|haferflocke|porridge|müsli|muesli|polenta|hirse|quinoa|couscous|bulgur|kuchen|keks|zwieback|linsen|kichererbs|bohnen)/;
+const IX_NOSTARCH=/(zucker|honig|sirup|agave|konfit|marmelade|proteinpulver|whey|kollagen|tofu|tempeh|seitan)/;
+// Zusatzstoffe sind bei unverarbeiteten Lebensmitteln bekannt (keine); bei verarbeiteten ohne Etikett unbekannt
+const IX_PROCESSED=/(wurst|salami|schinken|cervelat|wienerli|lyoner|leberkäse|leberkase|nuggets|chorizo|speck|bündner|fischstäbchen|chips|riegel|keks|guetzli|kuchen|glace|\beis\b|pudding|schokolade|fruchtjoghurt|drink|haferdrink|hafermilch|mandelmilch|sojamilch|reismilch|kokosdrink|sauce|sosse|dressing|ketchup|mayo|senf|pesto|brot|brötchen|toast|wrap|tortilla|pizza|lasagne|ravioli|margarine|bouillon|brühe|gummi|bonbon|protein|frischkäse|nutella|konfitüre|marmelade|cracker|salzstange|popcorn|müsliriegel|granola|cornflakes|crêpes|pancake|waffel|muffin|donut|gnocchi|spätzli|kroketten|kebab|döner|hotdog|burger|fertig|instant|light|zero)/;
+const IX_WHOLE_CAT=/^(Gemüse|Obst|Fleisch|Fisch & Meeresfrüchte|Eier & Milchprodukte|Nüsse|Getreide|Pflanzliche Proteine & Hülsenfrüchte|Getränke \(pro 100 ml\))$/;
+
+function ixENum(tag){ const m=String(tag||'').toLowerCase().match(/e(\d{3,4})/); return m?+m[1]:null; }
+function ixFromOff(p){
+  const tags=new Set(), add=[];
+  (p.additives_tags||[]).forEach(t=>{ const n=ixENum(t); if(n==null) return; add.push('E'+String(t).replace(/^.*:e/i,'').toUpperCase()); Object.entries(IX_E).forEach(([c,list])=>{ if(list.includes(n)) tags.add(c); }); });
+  const ing=String(p.ingredients_text_de||p.ingredients_text||'').toLowerCase();
+  if(ing){ IX_KW.forEach(([c,re])=>{ if(re.test(ing)) tags.add(c); }); if(/laktosefrei|lactosefrei/.test(ing+' '+String(p.product_name||'').toLowerCase())) tags.delete('laktose'); if(/glutenfrei/.test(ing)&&tags.has('fruktan')&&!/zwiebel|knoblauch|inulin|lauch|chicor/.test(ing)) tags.delete('fruktan'); }
+  const traces=[...(p.traces_tags||[]),String(p.traces||'')].join(' ').toLowerCase();
+  if(/gluten|weizen|wheat|gerste|barley|roggen|rye|dinkel|spelt|hafer|oats/.test(traces)) tags.add('glutenspur');
+  const allerg=(p.allergens_tags||[]).join(' ').toLowerCase();
+  const nova=+p.nova_group||null; if(nova===4) tags.add('upf');
+  return {t:[...tags],add:[...new Set(add)].slice(0,30),nova,ing:!!ing,addKnown:!!(ing||(p.additives_tags&&p.additives_tags.length)),gluten:/gluten/.test(allerg),at:Date.now()};
+}
+const _ixNameCache=new Map();
+function ixFromName(name){
+  const key=String(name||'').toLowerCase().trim(); if(_ixNameCache.has(key)) return _ixNameCache.get(key);
+  let lib=null; try{ lib=ghLibBest(name,75); }catch(e){}
+  // freie Texte wie „Reis 400g chicken Pfannen Gemüse“: Wort für Wort in der Bibliothek suchen
+  let parts=[];
+  if(!lib){ const words=key.replace(/\([^)]*\)/g,' ').replace(/\d+([.,]\d+)?\s*(g|gr|ml|kg|l|stk|stück)?\b/g,' ').split(/[^a-zäöüß-]+/).filter(w=>w.length>=3&&!/^(mit|und|ohne|von|wie|selbes|selbe|gestern|mittags|abends|etwas|bisschen|viel|wenig|eine?n?|der|die|das|dem|den|frisch|gross|klein|portion|stück|scheibe|scheiben|pfanne|pfannen|bowl|teller|glas|tasse)$/.test(w));
+    try{ words.forEach(w=>{ const f=ghLibBest(w,85); if(f) parts.push(f); }); }catch(e){}
+    if(words.length&&parts.length/words.length<0.5) parts=parts.length?parts:[]; }
+  const txt=(key+' '+(lib?(lib.n+' '+(lib.al||[]).join(' ')):'')+' '+parts.map(f=>f.n+' '+(f.al||[]).join(' ')).join(' ')).toLowerCase();
+  const tags=new Set();
+  IX_NAME.forEach(([c,re,ex])=>{ if(re.test(txt)&&!(ex&&ex.test(txt)&&!/(weizen|dinkel|roggen|gerste|zwiebel|knoblauch)/.test(key))) tags.add(c); });
+  if(/(laktosefrei|lactosefrei|hafer|mandel|soja|reis|kokos)/.test(key)) tags.delete('laktose');
+  const cat=lib&&lib.cat||'';
+  const starchy=!IX_NOSTARCH.test(txt)&&(IX_STARCH_CAT.test(cat)||IX_STARCH_NAME.test(txt));
+  const processed=IX_PROCESSED.test(txt)||/^(Saucen|Süsses & Snacks|Brot & Backwaren)$/.test(cat);
+  const pStarch=parts.find(f=>!IX_NOSTARCH.test(ghNorm(f.n))&&(IX_STARCH_CAT.test(f.cat||'')||IX_STARCH_NAME.test(ghNorm(f.n))));
+  const res={tags,lib,starchy:starchy||!!pStarch,addKnown:(!!lib&&!processed&&(cat?IX_WHOLE_CAT.test(cat):true))||(!lib&&parts.length>0&&!processed&&parts.every(f=>!IX_PROCESSED.test(ghNorm(f.n))&&(f.cat?IX_WHOLE_CAT.test(f.cat):true))),fodKnown:!!lib||parts.length>0||tags.size>0,kh:lib?lib.kh:(pStarch?pStarch.kh:(parts[0]?parts[0].kh:null)),f:lib?lib.f:(parts.length?Math.max(...parts.map(f=>f.f||0)):null),por:lib?lib.por:(parts.length?Math.max(...parts.map(f=>f.por||100)):null)};
+  _ixNameCache.set(key,res); return res;
+}
+function ixRawItems(e){
+  if(e.manualItems&&e.manualItems.length) return e.manualItems.map(it=>({name:it.name,g:ghItemGrams(it),code:it.code||((db.foodLibrary||{})[foodLibKey(it.name)]||{}).code||null,per100:it.per100||null}));
+  return ghMealItems(e).map(it=>({name:it.name,g:it.g,code:((db.foodLibrary||{})[foodLibKey(it.name)]||{}).code||null,per100:null}));
+}
+// Ergebnis pro Mahlzeit: Klassen, Wissen, Stärke- und Fettmenge
+function ixEntry(e){
+  const items=ixRawItems(e); const out={tags:new Set(),add:new Set(),n:items.length,addKnownN:0,fodKnownN:0,starch:0,fat:0,doseKnownN:0,est:false,gluten:false};
+  items.forEach(it=>{
+    const nm=ixFromName(it.name), off=it.code?(db.ixOff||{})[it.code]:null;
+    nm.tags.forEach(t=>out.tags.add(t));
+    let addK=nm.addKnown, fodK=nm.fodKnown;
+    if(off){ off.t.forEach(t=>out.tags.add(t)); (off.add||[]).forEach(a=>out.add.add(a)); if(off.addKnown) addK=true; if(off.ing) fodK=true; if(off.gluten) out.gluten=true; }
+    if(addK) out.addKnownN++; if(fodK) out.fodKnownN++;
+    const g=it.g||nm.por||null, kh=it.per100&&it.per100.kh!=null?+it.per100.kh:nm.kh, f=it.per100&&it.per100.f!=null?+it.per100.f:nm.f;
+    if(g&&kh!=null){ if(nm.starchy) out.starch+=kh*g/100; if(f!=null) out.fat+=f*g/100; out.doseKnownN++; }
+  });
+  const ai=e.ixAi;
+  if(ai&&Array.isArray(ai.t)){ ai.t.forEach(t=>{ if(IX_CLASSES[t]) out.tags.add(t); }); out.addKnownN=out.fodKnownN=out.n||1; out.est=true; if(ai.starch>0&&out.doseKnownN<out.n){ out.starch=Math.max(out.starch,ai.starch); out.doseKnownN=out.n; } }
+  if(['restaurant','hotel','crew','unterwegs'].includes(e.herkunft)&&!e.gluten) out.tags.add('glutenspur');
+  return out;
+}
+function ixDay(k){
+  const meals=pmMealsOf(k); if(!meals.length) return null;
+  const r={tags:new Set(),add:new Set(),n:0,addKnownN:0,fodKnownN:0,starch:0,fat:0,doseKnownN:0,est:false,meals:meals.length};
+  meals.forEach(e=>{ const x=ixEntry(e); x.tags.forEach(t=>r.tags.add(t)); x.add.forEach(a=>r.add.add(a)); ['n','addKnownN','fodKnownN','starch','fat','doseKnownN'].forEach(f=>r[f]+=x[f]); if(x.est) r.est=true; });
+  return r;
+}
+// Personliche Mengen-Schwellen (oberes Viertel deiner Tage)
+let _ixDoseSig=null,_ixDose=null;
+function ixDoseStats(){
+  const sig=(db._savedAt||0)+'|'+todayKey(); if(_ixDose&&_ixDoseSig===sig) return _ixDose;
+  const st=[],ft=[]; Object.keys(db.dayData||{}).concat((db.entries||[]).map(e=>e.date)).filter((v,i,a)=>v&&a.indexOf(v)===i).forEach(k=>{ if(!pmFoodKnown(k)) return; const d=ixDay(k); if(!d||!d.n||d.doseKnownN/d.n<0.75) return; st.push(d.starch); ft.push(d.fat); });
+  const q=(a,p)=>{ a=a.slice().sort((x,y)=>x-y); const i=(a.length-1)*p, lo=Math.floor(i), hi=Math.ceil(i); return a[lo]+(a[hi]-a[lo])*(i-lo); };
+  _ixDose={starch:st.length>=14?Math.round(q(st,.75)/5)*5:null,fat:ft.length>=14?Math.round(q(ft,.75)/5)*5:null,nS:st.length};
+  _ixDoseSig=sig; return _ixDose;
+}
+(function(){
+  const _px=pmExposures; pmExposures=function(k){
+    const out=_px.apply(this,arguments);
+    if(!pmFoodKnown(k)) return out;
+    const d=ixDay(k); if(!d||!d.n) return out;
+    const addShare=d.addKnownN/d.n, fodShare=d.fodKnownN/d.n;
+    Object.entries(IX_CLASSES).forEach(([c,info])=>{
+      const has=d.tags.has(c);
+      const knownNo=info.grp==='add'?addShare>=0.75:info.grp==='fod'?fodShare>=0.75:true;
+      if(c==='upf'&&!has&&addShare<0.75) return;
+      const v=has?1:(knownNo?0:null); if(v==null) return;
+      out['i:'+c]={v,label:info.label,kind:'ingredient'};
+    });
+    const ds=ixDoseStats();
+    if(d.doseKnownN/d.n>=0.75){
+      out._ix={starch:d.starch,fat:d.fat};
+      if(ds.starch) out['i:staerke']={v:d.starch>=ds.starch?1:0,label:`Viel Stärke (ab ${ds.starch} g am Tag)`,kind:'ingredient'};
+      if(ds.fat) out['i:fett']={v:d.fat>=ds.fat?1:0,label:`Viel Fett (ab ${ds.fat} g am Tag)`,kind:'ingredient'};
+    }
+    return out;
+  };
+})();
+
+// ── Open Food Facts: Inhaltsdaten für gespeicherte Produkte nachladen ──
+async function ixFetchOff(code){
+  const r=await fetch(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(code)}.json?fields=product_name,additives_tags,ingredients_text,ingredients_text_de,traces_tags,traces,allergens_tags,nova_group`);
+  const j=await r.json(); if(j.status!==1||!j.product) return {t:[],add:[],nova:null,ing:false,addKnown:false,missing:true,at:Date.now()};
+  return ixFromOff(j.product);
+}
+let _ixFetching=false;
+async function ixBackfill(max){
+  if(_ixFetching||(typeof ghOffline==='function'&&ghOffline())||!navigator.onLine) return;
+  const codes=new Set(); (db.entries||[]).forEach(e=>(e.manualItems||[]).forEach(it=>{ const c=it.code||((db.foodLibrary||{})[foodLibKey(it.name)]||{}).code; if(c&&!(db.ixOff||{})[c]) codes.add(c); }));
+  if(!codes.size) return; _ixFetching=true; let n=0;
+  try{ for(const c of codes){ if(n++>=(max||25)) break; try{ db.ixOff=db.ixOff||{}; db.ixOff[c]=await ixFetchOff(c); }catch(e){ break; } await new Promise(r=>setTimeout(r,350)); } save(); _pmCache=null; }
+  finally{ _ixFetching=false; }
+}
+
+// ── KI-Schätzung für Restaurant-/Freitext-Mahlzeiten (nur mit eigenem Schlüssel) ──
+function ixNeedsAi(e){
+  if(e.ixAi) return false; const x=ixEntry(e); if(!x.n) return false;
+  return ['restaurant','hotel','crew','unterwegs'].includes(e.herkunft)||x.addKnownN/x.n<0.75||x.fodKnownN/x.n<0.75;
+}
+async function ixAiEstimate(e){
+  const key=getAiKey&&getAiKey(); if(!key) return null;
+  const list=Object.entries(IX_CLASSES).filter(([c])=>c!=='glutenspur'&&c!=='upf').map(([c,v])=>`${c}: ${v.label} (${v.info})`).join('\n');
+  const prompt=`Mahlzeit: """${[e.type,e.food,(e.manualItems||[]).map(it=>it.name+(it.menge?' '+it.menge+' g':'')).join(', '),e.herkunft?('Herkunft: '+e.herkunft):''].filter(Boolean).join(' · ')}"""
+Schätze realistisch, welche dieser Bestandteile in typischer Zubereitung enthalten sind (bei Restaurant/Fertigprodukt auch übliche Zusatzstoffe, Bindemittel, Sahne, Zwiebeln, Knoblauch):
+${list}
+Antworte NUR mit JSON: {"t":["klassen-schlüssel",...],"starch":Gramm Stärke gesamt (Zahl),"note":"max 8 Wörter"}`;
+  const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-5-5',max_tokens:300,messages:[{role:'user',content:prompt}]})});
+  if(!r.ok) throw new Error('HTTP '+r.status);
+  const j=await r.json(); const raw=((j.content||[]).filter(c=>c.type==='text').pop()||{}).text||'';
+  const js=JSON.parse(raw.slice(raw.indexOf('{'),raw.lastIndexOf('}')+1));
+  return {t:(js.t||[]).filter(t=>IX_CLASSES[t]),starch:+js.starch||0,note:String(js.note||'').slice(0,80),at:Date.now()};
+}
+let _ixAiBusy=false,_ixAiCount=0;
+async function ixAiQueue(){
+  if(_ixAiBusy||!(getAiKey&&getAiKey())||(typeof ghOffline==='function'&&ghOffline())||!navigator.onLine) return;
+  const from=addDaysToDateKey(todayKey(),-3);
+  const todo=(db.entries||[]).filter(e=>e.date>=from&&e.type!=='Getränk'&&ixNeedsAi(e)).slice(0,4);
+  if(!todo.length) return; _ixAiBusy=true;
+  try{ for(const e of todo){ if(_ixAiCount>=12) break; _ixAiCount++; try{ const r=await ixAiEstimate(e); if(r){ e.ixAi=r; save(); } }catch(err){ console.warn('ixAi',err); break; } } _pmCache=null; }
+  finally{ _ixAiBusy=false; }
+}
+
+// ── Barcode: Inhaltsstoffe anzeigen und vor Auslösern warnen ──
+function ixFlagged(){
+  const res=(typeof _pmCache==='object'&&_pmCache&&_pmCache.res)?_pmCache.res:null;
+  const bad=new Set(); if(res) (res.results||[]).forEach(r=>{ if(String(r.key).startsWith('i:')&&r.d>0&&r.tier!=='keins') bad.add(r.key.slice(2)); });
+  const testing=new Set(ghActiveTests().filter(t=>String(t.key).startsWith('i:')&&t.phase==='weglassen').map(t=>t.key.slice(2)));
+  const avoid=new Set(Object.entries((db.tolerance||{}).overrides||{}).filter(([k,v])=>k.startsWith('i:')&&v.list==='meiden').map(([k])=>k.slice(2)));
+  return {bad,testing,avoid};
+}
+function ixScanHTML(info){
+  if(!info) return '';
+  const fl=ixFlagged();
+  const chips=info.t.filter(t=>IX_CLASSES[t]).map(t=>{ const warn=fl.testing.has(t)||fl.avoid.has(t)||fl.bad.has(t); return `<span class="ix-chip${warn?' warn':''}">${escHtml(IX_CLASSES[t].label)}</span>`; }).join('');
+  const warnT=info.t.filter(t=>fl.testing.has(t)).map(t=>IX_CLASSES[t].label), warnA=info.t.filter(t=>fl.avoid.has(t)||fl.bad.has(t)).map(t=>IX_CLASSES[t].label);
+  const msg=warnT.length?`<div class="ix-warn">${oiIcon('alert')} Du testest gerade ohne: ${escHtml(warnT.join(', '))}</div>`:warnA.length?`<div class="ix-warn">${oiIcon('alert')} Bei dir auffällig: ${escHtml(warnA.join(', '))}</div>`:'';
+  return `<div class="ix-scan"><div class="ix-scan-h">Inhalts- &amp; Zusatzstoffe${info.add&&info.add.length?` · ${escHtml(info.add.slice(0,8).join(', '))}`:''}</div>${chips||'<span class="ix-none">Keine der erfassten Gruppen gefunden'+(info.ing?'':' (keine Zutatenliste hinterlegt)')+'</span>'}${msg}</div>`;
+}
+
+// ── Weglass-Test für ganze Gruppen ──
+(function(){
+  const _ev=ghEvaluateTest; ghEvaluateTest=function(t){
+    const r=_ev.apply(this,arguments);
+    if(String(t.key).startsWith('i:')){ const c=t.key.slice(2); let k=t.start, hit=false; while(k<t.reintro){ const d=ixDay(k); if(d&&d.tags.has(c)) { hit=true; break; } k=addDaysToDateKey(k,1); } r.eatenOff=hit; }
+    return r;
+  };
+})();
+function ixStartTest(c){ ghStartTest('i:'+c,'ohne '+IX_CLASSES[c].label); setTimeout(()=>{ try{ ixRenderCard(); }catch(e){} },50); }
+
+// ── Muster: Karte „Inhalts- & Zusatzstoffe“ ──
+function ixDoseTable(res,which){
+  const rows=[]; res.days.forEach(k=>{ const e=pmExposures(k)._ix; const s=res.scoreOf[addDaysToDateKey(k,1)]; if(e&&s!=null) rows.push({x:e[which],y:s}); });
+  if(rows.length<12) return '';
+  rows.sort((a,b)=>a.x-b.x); const n=rows.length, parts=[rows.slice(0,Math.floor(n/3)),rows.slice(Math.floor(n/3),Math.floor(2*n/3)),rows.slice(Math.floor(2*n/3))];
+  const avg=a=>a.reduce((s,r)=>s+r.y,0)/a.length, rng=a=>`${Math.round(a[0].x)}–${Math.round(a[a.length-1].x)} g`;
+  const mx=Math.max(...parts.map(avg),1);
+  return `<div class="ix-dose"><div class="ix-dose-h">${which==='starch'?'Stärke':'Fett'} am Tag → Beschwerde-Score am Folgetag</div>${parts.map((p,i)=>`<div class="ix-dose-r"><span>${['wenig','mittel','viel'][i]} <small>${rng(p)}</small></span><div class="ix-bar"><i style="width:${Math.round(avg(p)/mx*100)}%"></i></div><b>${pmFmt(avg(p))}</b><small>${p.length} T.</small></div>`).join('')}</div>`;
+}
+function ixRenderCard(){
+  const c=document.getElementById('ixCard'); if(!c) return;
+  let res=null; try{ res=pmAnalyse(typeof pmRange!=='undefined'?pmRange:'all'); }catch(e){}
+  if(!res){ c.innerHTML=''; return; }
+  const byKey={}; (res.results||[]).forEach(r=>{ if(String(r.key).startsWith('i:')) byKey[r.key]=r; });
+  const ins={}; (res.insufficient||[]).forEach(r=>{ if(String(r.key).startsWith('i:')) ins[r.key]=r; });
+  let kAdd=0,kFod=0,kDose=0,tot=0; res.days.forEach(k=>{ if(!pmFoodKnown(k)) return; const d=ixDay(k); if(!d||!d.n) return; tot++; if(d.addKnownN/d.n>=.75) kAdd++; if(d.fodKnownN/d.n>=.75) kFod++; if(d.doseKnownN/d.n>=.75) kDose++; });
+  const keys=[...Object.keys(IX_CLASSES).map(c=>'i:'+c),'i:staerke','i:fett'];
+  const active=new Set(ghActiveTests().map(t=>t.key));
+  const lab=key=>{ const r=byKey[key]; if(r) return r.label; const c0=key.slice(2); return IX_CLASSES[c0]?IX_CLASSES[c0].label:(key==='i:staerke'?'Viel Stärke':'Viel Fett'); };
+  const str=r=>(r.tier==='deutlich'?3:r.tier==='moeglich'?2:1)+Math.abs(r.d)/10;
+  const flagged=keys.filter(k=>byKey[k]&&byKey[k].tier!=='keins').sort((a,b)=>str(byKey[b])-str(byKey[a]));
+  const plain=keys.filter(k=>byKey[k]&&byKey[k].tier==='keins'), none=keys.filter(k=>!byKey[k]);
+  // Gruppen, die fast nur zusammen mit einer stärkeren auftreten (gleiche Produkte)
+  const expoDays=key=>new Set(res.days.filter(k=>{ const e=pmExposures(k)[key]; return e&&e.v===1; }));
+  const daysOf={}; flagged.forEach(k=>daysOf[k]=expoDays(k));
+  const row=(key,i)=>{
+    const r=byKey[key], c0=key.slice(2), worse=r.d>0, tier=r.tier==='deutlich'?'deutlich':'möglich';
+    let with_='';
+    for(let j=0;j<i;j++){ const y=flagged[j]; if(byKey[y].d*r.d<=0) continue; const A=daysOf[key], B=daysOf[y]; if(!A.size) continue; let ov=0; A.forEach(d=>{ if(B.has(d)) ov++; }); if(ov/A.size>=0.85){ with_=lab(y); break; } }
+    const dose=key==='i:staerke'||key==='i:fett';
+    const canTest=worse&&IX_CLASSES[c0]&&!active.has(key)&&!with_;
+    return `<div class="ix-row ${worse?'bad':'good'}"><div><b>${escHtml(r.label)}</b><small>${r.ne} Tage mit, ${r.nu} ohne · ${escHtml(r.lag&&r.lag.label||'')}${with_?` · kommt fast nur zusammen mit ${escHtml(with_)} vor – zuerst das prüfen`:''}${dose&&worse?' · Tipp: Menge eine Woche lang darunter halten':''}</small></div><span class="ix-res">${worse?'schlechter':'besser'} ${pmSign(r.d)} · ${tier}</span>${canTest?`<button type="button" class="pm-act" onclick="ixStartTest('${c0}')">${oiIcon('flask')} 14 Tage ohne testen</button>`:active.has(key)?'<span class="ix-test">Test läuft</span>':''}</div>`;
+  };
+  const list=(arr,t)=>arr.length?`<div class="ix-more"><b>${t}:</b> ${arr.map(k=>escHtml(lab(k))+(ins[k]?` (${ins[k].ne} T.)`:'')).join(' · ')}</div>`:'';
+  c.innerHTML=`<div class="card-title">${oiIcon('flask')} Inhalts- &amp; Zusatzstoffe</div>
+    <p class="oi-small" style="margin-top:0">Welche Bestandteile deiner Mahlzeiten mit Beschwerden zusammenhängen – über alle Lebensmittel hinweg, in denen sie stecken. Zusatzstoffe kennt die App von gescannten Produkten, Grundbestandteile aus der Lebensmittel-Bibliothek${getAiKey&&getAiKey()?', Restaurant-Essen schätzt die KI':''}.</p>
+    <div class="ix-cov">Zusammensetzung bekannt: Zusatzstoffe an ${kAdd}, FODMAP-Gruppen an ${kFod}, Mengen an ${kDose} von ${tot} Tagen</div>
+    ${flagged.length?flagged.map(row).join(''):'<div class="ix-empty">Noch keine Gruppe auffällig.</div>'}
+    ${list(plain,'Ohne klaren Effekt')}${list(none,'Noch zu wenig Daten')}
+    ${ixDoseTable(res,'starch')}${ixDoseTable(res,'fat')}
+    <p class="oi-small">Zusammenhänge sind Hinweise, keine Beweise. Zusatzstoffe stecken oft in stark verarbeitetem Essen – ob es am Stoff selbst liegt, zeigt erst der Weglass-Test. Für mehr Wissen: Produkte per Barcode scannen statt frei eintippen.</p>`;
+}
+function ixBuildCard(){
+  const ins=document.getElementById('screen-insights'); if(!ins||document.getElementById('ixCard')) return;
+  const c=document.createElement('div'); c.className='card ix-card'; c.id='ixCard';
+  const pm=document.getElementById('pmCard'); pm?pm.after(c):ins.appendChild(c);
+}
+(function(){
+  const _pr=pmRenderInsights; pmRenderInsights=function(){ const r=_pr.apply(this,arguments); try{ ixBuildCard(); ixRenderCard(); }catch(e){ console.warn(e); } return r; };
+  const _sv=save; save=function(){ const r=_sv.apply(this,arguments); clearTimeout(window._ixT); window._ixT=setTimeout(()=>{ ixBackfill(10); ixAiQueue(); },4000); return r; };
+  window.addEventListener('load',()=>setTimeout(()=>{ ixBackfill(25); ixAiQueue(); },6000));
 })();
 
 // ── EXPORT ────────────────────────────────────────────────────────────
